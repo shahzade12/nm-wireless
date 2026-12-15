@@ -1,1117 +1,602 @@
-<!DOCTYPE html>
-<html lang="en">
-
+﻿<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services — NM Wireless</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Josefin+Sans:wght@100;200;300;400&family=Cormorant+Garamond:ital,wght@1,300&display=swap"
-        rel="stylesheet">
-    <style>
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --black: #F5F5F0;
-            --deep: #EEEDE8;
-            --card: #FFFFFF;
-            --card2: #F0EFE9;
-            --violet: #B87FFF;
-            --vglow: rgba(184, 127, 255, 0.12);
-            --white: #1A1A18;
-            --gray: #3A3A36;
-            --border: rgba(120, 80, 180, 0.18);
-        }
-
-        body {
-            background: var(--black);
-            color: var(--white);
-            font-family: 'Josefin Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 500;
-            padding: 1.2rem 3rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            background: rgba(245, 245, 240, 0.92);
-            backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--border);
-            transition: padding .3s;
-        }
-
-        nav.scrolled {
-            padding: .9rem 3rem;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            text-decoration: none;
-        }
-
-        .nav-logo-text {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: 1.1rem;
-            letter-spacing: .12em;
-            text-indent: .12em;
-            color: var(--white);
-        }
-
-        .nav-logo-text span {
-            color: rgba(184, 127, 255, .65);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.6rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            color: var(--gray);
-            text-decoration: none;
-            transition: color .2s;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--white);
-        }
-
-        .nav-links .nav-book {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--violet);
-            padding: .48rem 1.1rem;
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 2px;
-            white-space: nowrap;
-            transition: background .25s, color .25s, box-shadow .25s;
-        }
-
-        .nav-links .nav-book:hover {
-            background: var(--violet);
-            color: var(--black);
-            box-shadow: 0 0 28px rgba(184, 127, 255, .4);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 6px;
-            flex-shrink: 0;
-        }
-
-        .hamburger span {
-            width: 22px;
-            height: 1.5px;
-            background: #1A1A18;
-            display: block;
-            transition: transform .3s, opacity .3s;
-        }
-
-        .hero {
-            padding: 11rem 5rem 7rem;
-            position: relative;
-            overflow: hidden;
-            background: var(--deep);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hero-orb {
-            position: absolute;
-            width: 600px;
-            height: 400px;
-            top: 0;
-            right: -60px;
-            background: radial-gradient(ellipse, rgba(184, 127, 255, .15) 0%, transparent 70%);
-            pointer-events: none;
-            animation: breathe 6s ease-in-out infinite;
-        }
-
-        .hero-orb2 {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            bottom: -60px;
-            left: 10%;
-            background: radial-gradient(ellipse, rgba(120, 60, 220, .1) 0%, transparent 70%);
-            pointer-events: none;
-            animation: breathe 8s ease-in-out 2s infinite;
-        }
-
-        @keyframes breathe {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: .5;
-                transform: scale(1.1);
-            }
-        }
-
-        .hero-grid {
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(rgba(120, 80, 180, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 80, 180, .06) 1px, transparent 1px);
-            background-size: 80px 80px;
-            mask-image: radial-gradient(ellipse at 30% 40%, black 10%, transparent 70%);
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: .6rem;
-            margin-bottom: 2rem;
-            animation: fadeUp .7s ease both;
-        }
-
-        .breadcrumb a {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--gray);
-            text-decoration: none;
-            transition: color .2s;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--violet);
-        }
-
-        .breadcrumb-sep {
-            color: var(--border);
-            font-size: 1.06rem;
-        }
-
-        .breadcrumb-cur {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--violet);
-        }
-
-        .hero-eyebrow {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .35em;
-            text-transform: uppercase;
-            color: var(--violet);
-            margin-bottom: 1.4rem;
-            display: flex;
-            align-items: center;
-            gap: .8rem;
-            animation: fadeUp .7s .1s ease both;
-        }
-
-        .hero-eyebrow::before {
-            content: '';
-            width: 20px;
-            height: 1px;
-            background: var(--violet);
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: clamp(2.8rem, 6vw, 6rem);
-            line-height: .95;
-            letter-spacing: .01em;
-            margin-bottom: 1.6rem;
-            animation: fadeUp .7s .2s ease both;
-        }
-
-        .hero-title em {
-            font-style: italic;
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(130, 60, 220, .7);
-        }
-
-        .hero-sub {
-            font-size: 1.06rem;
-            font-weight: 300;
-            color: #555250;
-            max-width: 420px;
-            line-height: 1.85;
-            letter-spacing: .04em;
-            animation: fadeUp .7s .3s ease both;
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .sec-label {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .3em;
-            text-transform: uppercase;
-            color: var(--violet);
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            margin-bottom: .8rem;
-        }
-
-        .sec-label::before {
-            content: '';
-            width: 18px;
-            height: 1px;
-            background: var(--violet);
-        }
-
-        .sec-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: clamp(1.8rem, 3.5vw, 3rem);
-            line-height: 1.05;
-            letter-spacing: .02em;
-        }
-
-        .btn-primary {
-            background: var(--violet);
-            color: var(--black);
-            padding: .85rem 2.2rem;
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.06rem;
-            font-weight: 400;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 0 30px rgba(184, 127, 255, .3);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 50px rgba(184, 127, 255, .5);
-        }
-
-        .btn-ghost {
-            color: var(--white);
-            padding: 1rem 2.2rem;
-            border: 1px solid var(--border);
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.02rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: border-color .2s, color .2s;
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--violet);
-            color: var(--violet);
-        }
-
-        footer {
-            background: #E5E4DF;
-            border-top: 1px solid var(--border);
-            padding: 4rem 5rem 2.5rem;
-        }
-
-        .footer-top {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand-desc {
-            font-size: 1.02rem;
-            color: var(--gray);
-            font-weight: 300;
-            line-height: 1.8;
-            margin-top: .9rem;
-            max-width: 240px;
-        }
-
-        .footer-tagline {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.05rem;
-            color: rgba(184, 127, 255, .45);
-            margin-top: .5rem;
-        }
-
-        .footer-col h4 {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .25em;
-            text-transform: uppercase;
-            color: var(--violet);
-            margin-bottom: 1.3rem;
-        }
-
-        .footer-col ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: .65rem;
-        }
-
-        .footer-col a {
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 1.02rem;
-            font-weight: 300;
-            letter-spacing: .04em;
-            transition: color .2s;
-        }
-
-        .footer-col a:hover {
-            color: var(--white);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border);
-            padding-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-copy {
-            font-size: 1.06rem;
-            color: var(--gray);
-            font-weight: 300;
-            letter-spacing: .07em;
-        }
-
-        .footer-copy span {
-            color: var(--violet);
-        }
-
-        .float-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--violet);
-            color: var(--black);
-            padding: .85rem 1.8rem;
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: .94rem;
-            font-weight: 400;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            text-decoration: none;
-            z-index: 400;
-            box-shadow: 0 8px 32px rgba(184, 127, 255, .4);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .float-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 48px rgba(184, 127, 255, .6);
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity .65s ease, transform .65s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .services-section {
-            padding: 7rem 5rem;
-            background: var(--black);
-        }
-
-        .services-intro {
-            margin-bottom: 4rem;
-        }
-
-        .cat-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-        }
-
-        .cat-card {
-            background: var(--card);
-            padding: 3.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: background .3s;
-        }
-
-        .cat-card:hover {
-            background: var(--card2);
-        }
-
-        .cat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: var(--violet);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform .5s ease;
-        }
-
-        .cat-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .cat-card.data-card {
-            grid-column: span 2;
-            background: linear-gradient(135deg, var(--card), #EAE8FF);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .cat-card-header {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .cat-icon {
-            width: 52px;
-            height: 52px;
-            min-width: 52px;
-            background: var(--vglow);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            transition: border-color .3s, background .3s;
-        }
-
-        .cat-card:hover .cat-icon {
-            border-color: rgba(184, 127, 255, .35);
-            background: rgba(184, 127, 255, .1);
-        }
-
-        .cat-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.35rem;
-            font-weight: 400;
-            letter-spacing: .03em;
-        }
-
-        .service-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            margin-bottom: 2rem;
-        }
-
-        .service-item {
-            display: flex;
-            align-items: center;
-            gap: .9rem;
-            padding: .75rem 0;
-            border-bottom: 1px solid rgba(184, 127, 255, .07);
-        }
-
-        .service-item:last-child {
-            border-bottom: none;
-        }
-
-        .cat-card:hover .service-item {
-            border-color: rgba(184, 127, 255, .12);
-        }
-
-        .si-dot {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: rgba(184, 127, 255, .5);
-            flex-shrink: 0;
-        }
-
-        .cat-card:hover .si-dot {
-            background: var(--violet);
-        }
-
-        .si-name {
-            font-size: 1.06rem;
-            font-weight: 300;
-            letter-spacing: .06em;
-            color: var(--white);
-        }
-
-        .si-desc {
-            font-size: 1rem;
-            color: var(--gray);
-            font-weight: 300;
-            margin-left: auto;
-            text-align: right;
-            letter-spacing: .03em;
-        }
-
-        .brands-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            margin-top: .5rem;
-        }
-
-        .brand-pill {
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            color: rgba(184, 127, 255, .5);
-            border: 1px solid rgba(184, 127, 255, .15);
-            padding: .3rem .7rem;
-            border-radius: 1px;
-            transition: border-color .2s, color .2s;
-        }
-
-        .cat-card:hover .brand-pill {
-            border-color: rgba(184, 127, 255, .3);
-            color: rgba(184, 127, 255, .75);
-        }
-
-        .data-headline {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: clamp(1.4rem, 2.5vw, 2rem);
-            line-height: 1.25;
-            color: var(--white);
-        }
-
-        .data-headline span {
-            color: var(--violet);
-        }
-
-        .data-body {
-            font-size: 1.1rem;
-            color: var(--gray);
-            line-height: 1.8;
-            font-weight: 300;
-        }
-
-        .data-right {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 1.5rem;
-        }
-
-        .diag-strip {
-            background: var(--deep);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 3.5rem 5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .diag-strip::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at 50% 50%, rgba(184, 127, 255, .05) 0%, transparent 65%);
-            pointer-events: none;
-        }
-
-        .diag-left {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .diag-icon {
-            width: 56px;
-            height: 56px;
-            min-width: 56px;
-            border: 1px solid var(--border);
-            background: var(--vglow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            flex-shrink: 0;
-        }
-
-        .diag-headline {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            font-weight: 400;
-            letter-spacing: .02em;
-            margin-bottom: .35rem;
-        }
-
-        .diag-sub {
-            font-size: 1.06rem;
-            color: var(--gray);
-            font-weight: 300;
-            letter-spacing: .05em;
-        }
-
-        @media(max-width:900px) {
-
-            nav,
-            nav.scrolled {
-                padding: 1rem 1.5rem !important;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                display: none !important;
-                position: fixed;
-                top: 61px;
-                left: 0;
-                right: 0;
-                width: 100%;
-                flex-direction: column;
-                align-items: flex-start;
-                background: rgba(245, 245, 240, .98);
-                backdrop-filter: blur(20px);
-                padding: 1.5rem 2rem;
-                gap: 1.2rem;
-                border-bottom: 1px solid var(--border);
-                z-index: 499;
-                margin: 0;
-            }
-
-            .nav-links.open {
-                display: flex !important;
-            }
-
-            .hamburger.open span:nth-child(1) {
-                transform: translateY(6.5px) rotate(45deg);
-            }
-
-            .hamburger.open span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .hamburger.open span:nth-child(3) {
-                transform: translateY(-6.5px) rotate(-45deg);
-            }
-
-            .hero {
-                padding: 8rem 1.5rem 5rem;
-            }
-
-            footer {
-                padding: 3rem 1.5rem 2rem;
-            }
-
-            .footer-top {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .footer-top>div:first-child {
-                grid-column: span 2;
-            }
-
-            .services-section {
-                padding: 4rem 1.5rem;
-            }
-
-            .cat-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .cat-card.data-card {
-                grid-column: span 1;
-                grid-template-columns: 1fr;
-            }
-
-            .diag-strip {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 2.5rem 1.5rem;
-            }
-
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair Services — Phones, Tablets, Laptops, Consoles &amp; Data Recovery · NM Wireless</title>
+  <meta name="description" content="Phone, tablet, laptop and console repair plus data recovery from NM Wireless in Brockville, Ontario. Walk in, book an appointment, or mail your device in from anywhere in Canada. Free diagnosis and a quote before any work.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='.6' stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%230ea5c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Repair Services — NM Wireless">
+  <meta property="og:description" content="Screens, batteries, ports, water damage, laptops, consoles and data recovery. In store in Brockville, Ontario, or by mail from anywhere in Canada.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* services.html — page-specific components (design-system tokens only). Behaviour: assets/js/services.js */
+    /* Hero: split layout with the CSS-3D device orbit */
+    .svc-hero .page-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+    .svc-hero .h1 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); }
+    .svc-hero .hero3d .float-chip--a { left: 0; top: 6%; }
+    .svc-hero .hero3d .float-chip--b { right: 0; bottom: 8%; }
+    .svc-hero { padding-bottom: clamp(36px, 5vw, 64px); }
+    .svc-hero .hero3d__float { left: 0; } /* the shared narrow-column shift is for the exploded phone's tags, not the orbit */
+    /* camera looks slightly down on the orbit so all five tiles and the core stay readable */
+    .svc-hero .hero3d__float { transform: rotateX(calc(var(--ty) - 16deg)) rotateY(var(--tx)); }
+    @media (min-width: 961px) {
+      .svc-hero .hero3d__ring { --r: 198px; width: 124px; height: 150px; }
+      .svc-hero .hero3d__tile svg { width: 44px; height: 44px; }
+      .svc-hero .hero3d__tile b { font-size: .92rem; }
+    }
+    /* Sticky jump bar: numbered chips, scroll-spy and a progress rail */
+    .svc-nav { position: sticky; top: calc(var(--header-h) + 8px); z-index: 20; }
+    html { scroll-padding-top: calc(var(--header-h) + 92px); } /* anchors land below the sticky jump bar */
+    .svc-nav .chip-bar { position: relative; top: auto; margin: 0; padding: 10px 12px 12px; overflow: hidden; }
+    .svc-nav .filter-row { position: relative; scroll-snap-type: x proximity; }
+    .svc-nav .filter-btn { display: inline-flex; align-items: center; gap: 8px; scroll-snap-align: center; }
+    .svc-nav .filter-btn svg { width: 16px; height: 16px; color: var(--accent, var(--violet-2)); }
+    .svc-nav .filter-btn .svc-no { font: 600 .7rem var(--font-display); letter-spacing: .08em; color: var(--muted); transition: color .2s; }
+    .svc-nav .filter-btn.is-active { color: #fff; background: rgba(var(--accent-rgb), 0.16); border-color: rgba(var(--accent-rgb), 0.55); box-shadow: 0 0 22px -8px rgba(var(--accent-rgb), 0.9); }
+    .svc-nav .filter-btn.is-active .svc-no { color: var(--accent); }
+    .svc-nav [href="#phone"] { --accent: var(--violet-2); --accent-rgb: 184, 127, 255; }
+    .svc-nav [href="#laptop"] { --accent: var(--cyan); --accent-rgb: 34, 211, 238; }
+    .svc-nav [href="#console"] { --accent: var(--pink); --accent-rgb: 244, 114, 182; }
+    .svc-nav [href="#data"] { --accent: var(--green); --accent-rgb: 52, 211, 153; }
+    .svc-rail { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.05); pointer-events: none; }
+    .svc-rail::after { content: ""; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--svc-p, 0)); background: linear-gradient(90deg, var(--violet-2), var(--cyan) 40%, var(--pink) 70%, var(--green)); box-shadow: 0 0 12px rgba(139, 92, 246, 0.8); }
+    /* Category sections: one accent per service */
+    .svc-sec { --accent: var(--violet-2); --accent-rgb: 184, 127, 255; }
+    .svc-sec--laptop { --accent: var(--cyan); --accent-rgb: 34, 211, 238; }
+    .svc-sec--console { --accent: var(--pink); --accent-rgb: 244, 114, 182; }
+    .svc-sec--data { --accent: var(--green); --accent-rgb: 52, 211, 153; }
+    .svc-sec .eyebrow { color: var(--accent); background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.28); }
+    .svc-sec .eyebrow::before { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .svc-copy { position: relative; isolation: isolate; }
+    .svc-num { position: absolute; z-index: -1; top: -.5em; right: 0; font: 700 clamp(7rem, 14vw, 12rem)/1 var(--font-display); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(var(--accent-rgb), 0.26); pointer-events: none; user-select: none; }
+    .split--flip > :first-child { order: 2; }
+    .svc-card { border-color: rgba(var(--accent-rgb), 0.26); background: radial-gradient(120% 70% at 50% 0%, rgba(var(--accent-rgb), 0.13), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)); }
+    .svc-card:hover { border-color: rgba(var(--accent-rgb), 0.45); box-shadow: 0 24px 60px -30px rgba(var(--accent-rgb), 0.7); }
+    .svc-card h3 { font-size: 1.5rem; margin-bottom: .4rem; }
+    .svc-card .service-list li span:first-child { color: var(--text); }
+    .svc-card .tag--accent { color: var(--accent); background: rgba(var(--accent-rgb), 0.12); border-color: rgba(var(--accent-rgb), 0.32); }
+    /* Signature visual at the top of each card */
+    .svc-visual { position: relative; height: 200px; margin: calc(-1 * clamp(28px, 3.6vw, 40px)) calc(-1 * clamp(28px, 3.6vw, 40px)) 1.6rem; display: grid; place-items: center; overflow: hidden; perspective: 700px; border-bottom: 1px solid rgba(var(--accent-rgb), 0.18); background: radial-gradient(closest-side at 50% 58%, rgba(var(--accent-rgb), 0.3), transparent 75%), linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent); }
+    .svc-visual::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 60%, #000, transparent 80%); mask-image: radial-gradient(ellipse 60% 70% at 50% 60%, #000, transparent 80%); pointer-events: none; }
+    .sv-chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font: 600 .72rem var(--font-display); letter-spacing: .04em; color: var(--text-2); background: rgba(12, 12, 23, 0.8); border: 1px solid rgba(var(--accent-rgb), 0.35); animation: float-y 6s ease-in-out infinite; }
+    .sv-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .sv-chip--1 { left: 8%; top: 18%; } .sv-chip--2 { right: 8%; top: 30%; animation-delay: -2s; } .sv-chip--3 { left: 12%; bottom: 15%; animation-delay: -4s; }
+    @keyframes sv-sway { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+    /* Phone: a crack across the screen heals once the card is on screen */
+    .sv-phone { position: relative; width: 84px; height: 160px; border-radius: 20px; padding: 6px; background: linear-gradient(145deg, #3a2d58, #120e1d); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.18), 0 30px 50px -18px rgba(0, 0, 0, 0.9), 0 0 50px -12px rgba(var(--accent-rgb), 0.8); transform: rotateY(-20deg) rotateX(10deg) rotateZ(4deg); animation: sv-sway 7s ease-in-out infinite; }
+    .sv-phone__screen { position: relative; height: 100%; border-radius: 15px; overflow: hidden; background: radial-gradient(circle at 50% 34%, rgba(139, 92, 246, 0.85), transparent 58%), radial-gradient(circle at 70% 88%, rgba(34, 211, 238, 0.5), transparent 46%), linear-gradient(180deg, #1c1238, #060611); transition: filter .8s 2.1s; }
+    .sv-phone__screen::before { content: ""; position: absolute; top: 6px; left: 50%; width: 26px; height: 7px; margin-left: -13px; border-radius: 6px; background: #000; }
+    .sv-crack { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .sv-crack path { fill: none; stroke: rgba(255, 255, 255, 0.92); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: -1; transition: stroke-dashoffset 1.3s var(--ease) 1.1s; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)); }
+    .js .svc-card:not(.is-visible) .sv-crack path { stroke-dashoffset: 0; }
+    .js .svc-card:not(.is-visible) .sv-phone__screen { filter: saturate(.3) brightness(.6); }
+    .sv-phone__ok { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; display: grid; place-items: center; background: rgba(52, 211, 153, 0.18); border: 1.5px solid var(--green); box-shadow: 0 0 20px rgba(52, 211, 153, 0.7); transition: transform .6s var(--ease) 2.2s, opacity .4s 2.2s; }
+    .sv-phone__ok svg { width: 18px; height: 18px; color: var(--green); }
+    .js .svc-card:not(.is-visible) .sv-phone__ok { transform: scale(.3); opacity: 0; }
+    /* Laptop: the lid opens and the screen boots */
+    .sv-laptop { position: relative; width: 220px; transform: rotateX(8deg); transform-style: preserve-3d; animation: sv-sway 8s ease-in-out infinite; }
+    .sv-laptop__lid { position: relative; width: 176px; height: 112px; margin: 0 auto; padding: 7px; border-radius: 12px 12px 4px 4px; background: linear-gradient(160deg, #23324a, #0b111c); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.16), 0 0 50px -12px rgba(var(--accent-rgb), 0.8); transform-origin: 50% 100%; transform: rotateX(-6deg); transition: transform 1.4s var(--ease) .5s; }
+    .js .svc-card:not(.is-visible) .sv-laptop__lid { transform: rotateX(-88deg); }
+    .sv-laptop__screen { height: 100%; border-radius: 6px; padding: 14px; display: grid; align-content: start; gap: 8px; background: radial-gradient(circle at 30% 20%, rgba(34, 211, 238, 0.4), transparent 60%), linear-gradient(180deg, #0b2233, #050912); }
+    .sv-bar { display: block; height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--cyan), rgba(34, 211, 238, 0.25)); transform-origin: 0 50%; transition: transform .8s var(--ease); }
+    .sv-bar:nth-child(1) { transition-delay: 1.5s; } .sv-bar:nth-child(2) { width: 72%; transition-delay: 1.7s; } .sv-bar:nth-child(3) { width: 46%; transition-delay: 1.9s; }
+    .js .svc-card:not(.is-visible) .sv-bar { transform: scaleX(0); }
+    .sv-laptop__base { position: relative; height: 12px; margin-top: -1px; border-radius: 3px 3px 12px 12px; background: linear-gradient(180deg, #3a4a66, #141c2b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 18px 30px -12px rgba(0, 0, 0, 0.9); }
+    .sv-laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 40px; height: 4px; margin-left: -20px; border-radius: 0 0 6px 6px; background: rgba(0, 0, 0, 0.45); }
+    /* Console: a controller whose drifting stick recentres; the HDMI port pulses */
+    .sv-pad { width: 220px; height: auto; overflow: visible; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 24px rgba(244, 114, 182, 0.35)); animation: sv-sway 7.5s ease-in-out infinite; }
+    .sv-pad__body { fill: url(#padGrad); stroke: rgba(255, 255, 255, 0.18); stroke-width: 1.5; }
+    .sv-pad__dpad { fill: rgba(255, 255, 255, 0.22); }
+    .sv-pad__btn { fill: rgba(255, 255, 255, 0.16); }
+    .sv-pad__btn--a { animation: sv-blink 3.2s ease-in-out infinite; } .sv-pad__btn--b { animation: sv-blink 3.2s ease-in-out -1.6s infinite; }
+    @keyframes sv-blink { 0%, 70%, 100% { fill: rgba(255, 255, 255, 0.16); } 80% { fill: #f472b6; } }
+    .sv-pad__ring { fill: #0b0a14; stroke: rgba(255, 255, 255, 0.2); stroke-width: 1.5; }
+    .sv-pad__stick { fill: #2c2440; stroke: var(--pink); stroke-width: 2; transition: transform 1.1s var(--ease) 1s; }
+    .js .svc-card:not(.is-visible) .sv-pad__stick--l { transform: translate(7px, -6px); }
+    .sv-port { position: absolute; z-index: 2; top: 14%; right: 9%; display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px 5px 8px; border-radius: 999px; font: 600 .72rem var(--font-display); letter-spacing: .04em; color: var(--text-2); background: rgba(12, 12, 23, 0.8); border: 1px solid rgba(244, 114, 182, 0.4); }
+    .sv-port i { position: relative; width: 22px; height: 9px; border-radius: 2px 2px 5px 5px; background: linear-gradient(#e5e7ef, #8a8ca1); box-shadow: inset 0 0 0 2px #2a2b38; }
+    .sv-port i::after { content: ""; position: absolute; inset: -5px; border-radius: 6px; border: 1.5px solid var(--pink); animation: ring-pulse 2.2s var(--ease) infinite; }
+    /* Data: a recovery ring that fills as the card scrolls in */
+    .sv-ring { position: relative; width: 140px; height: 140px; display: grid; place-items: center; }
+    .sv-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+    .sv-ring__track { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 9; }
+    .sv-ring__fill { fill: none; stroke: url(#ringGrad); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s var(--ease) .6s; filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.7)); }
+    .js .svc-card:not(.is-visible) .sv-ring__fill { stroke-dashoffset: 1; }
+    .sv-ring__label { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; }
+    .sv-ring__label svg.i { position: static; width: 30px; height: 30px; transform: none; color: #fff; filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.8)); }
+    .sv-ring__label small { font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+    .sv-ring::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed rgba(52, 211, 153, 0.3); animation: svc-rot 30s linear infinite; }
+    @keyframes svc-rot { to { rotate: 360deg; } }
+    /* Repair process */
+    .svc-process .steps { margin-top: clamp(32px, 5vw, 56px); }
+    .svc-process .row--center { margin-top: clamp(32px, 4vw, 48px); }
+    /* Option cards */
+    .option-card .icon-badge { margin-bottom: 1.1rem; }
+    .option-card { position: relative; }
+    .option-card .pill { position: absolute; top: clamp(28px, 3.6vw, 40px); right: clamp(28px, 3.6vw, 40px); margin: 0; }
+    .svc-sec--console .sv-chip--3 { left: 5%; bottom: 9%; }
+    @media (max-width: 960px) {
+      .svc-hero .page-hero-grid { grid-template-columns: 1fr; }
+      .split--flip > :first-child { order: 0; }
+      .svc-num { font-size: clamp(6rem, 22vw, 9rem); }
+    }
+    @media (max-width: 640px) {
+      .svc-hero .hero3d .float-chip { display: none; }
+      .svc-hero .hero3d { height: 290px; margin-top: -8px; }
+      .svc-hero .hero3d__ring { --r: 128px; width: 90px; height: 110px; }
+      .svc-hero .hero3d__tile { border-radius: 14px; gap: 6px; }
+      .svc-hero .hero3d__tile svg { width: 30px; height: 30px; }
+      .svc-hero .hero3d__tile b { font-size: .74rem; }
+      .svc-hero .hero3d__core { width: 70px; height: 70px; margin: -35px 0 0 -35px; font-size: 1rem; }
+      .svc-nav .filter-label, .svc-nav .filter-btn svg { display: none; }
+      .svc-nav .chip-bar { padding: 8px 8px 10px; }
+      .svc-visual { height: 180px; }
+      .sv-chip--3 { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sv-ring::before, .sv-pad__btn--a, .sv-pad__btn--b, .sv-port i::after, .sv-chip, .sv-phone, .sv-laptop, .sv-pad { animation: none !important; }
+      .svc-hero .hero3d__ring { transform: rotateX(-16deg); } /* still pose: Phones in front, the other four fanned out around the core */
+      .sv-crack path, .sv-phone__screen, .sv-phone__ok, .sv-laptop__lid, .sv-bar, .sv-pad__stick, .sv-ring__fill { transition-delay: 0s !important; }
+    }
+  </style>
 </head>
-
 <body>
-    <nav id="nav">
-        <a href="index.html" class="nav-logo">
-            <svg width="28" height="16" viewBox="0 0 72 38" fill="none">
-                <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.82)"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1"
-                    stroke-linecap="round" />
-                <circle cx="36" cy="4" r="3.5" fill="rgba(220,190,255,1)" />
-                <circle cx="4" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-                <circle cx="68" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-            </svg>
-            <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-        </a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html" class="active">Services</a></li>
-            <li><a href="custom-cases.html">Custom Cases</a></li>
-            <li><a href="store.html">Store</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="booking.html" class="nav-book">Book a Repair</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" onclick="toggleMobile()">
-            <span></span><span></span><span></span>
-        </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER (shared — keep identical on every page) ============ -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="NM Wireless — home">
+        <span class="brand-mark" aria-hidden="true">NM</span>
+        <span>NM Wireless<small>Repair Studio</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mail-in.html">Mail-In Repair<span class="nav-new">New</span></a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="parts.html">Parts</a></li>
+        <li><a href="store.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:+16135721015" aria-label="Call (613) 572-1015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="nav-phone-text">(613) 572-1015</span></a>
+        <a class="btn btn--primary btn--sm" href="booking.html" data-magnetic>Book Appointment</a>
+        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
     </nav>
+  </header>
 
-    <section class="hero">
-        <div class="hero-grid"></div>
-        <div class="hero-orb"></div>
-        <div class="hero-orb2"></div>
-        <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span
-                class="breadcrumb-cur">Services</span></div>
-        <div class="hero-eyebrow">What We Do</div>
-        <h1 class="hero-title">Every Device.<br><em>Every Problem.</em></h1>
-        <p class="hero-sub">Professional repair for phones, laptops, consoles, and more. Walk in or book online — we
-            handle the rest.</p>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero svc-hero">
+      <div class="orb orb--violet" aria-hidden="true"></div>
+      <div class="orb orb--cyan" aria-hidden="true"></div>
+      <div class="container page-hero-grid">
+        <div>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb" data-reveal>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Services</li>
+            </ol>
+          </nav>
+          <span class="eyebrow" data-reveal>What we do</span>
+          <h1 class="h1" data-split>Every device. <span class="grad-text">Every problem.</span></h1>
+          <p class="lead" data-reveal data-delay=".35">Professional repair for phones, tablets, laptops and consoles, plus data recovery. Walk into our Brockville studio, book a time, or mail your device in from anywhere in Canada.</p>
+          <div class="hero-actions" data-reveal data-delay=".5">
+            <a class="btn btn--primary btn--lg" href="booking.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book an appointment</a>
+            <a class="btn btn--ghost btn--lg" href="mail-in.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start a mail-in repair</a>
+          </div>
+          <div class="hero-badges" data-reveal data-delay=".65">
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Free diagnosis</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Quote before any work</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No fix, no fee</span>
+          </div>
+        </div>
+        <div class="hero3d" data-hero3d="orbit" data-items="smartphone:Phones|tablet:Tablets|laptop:Laptops|gamepad:Consoles|database:Data recovery" data-reveal="zoom" data-delay=".2" aria-hidden="true">
+          <div class="float-chip float-chip--a">
+            <span class="fc-icon"><svg class="i"><use href="#i-search"/></svg></span>
+            <span><b>Free diagnosis</b><small>On every repair</small></span>
+          </div>
+          <div class="float-chip float-chip--b">
+            <span class="fc-icon"><svg class="i"><use href="#i-award"/></svg></span>
+            <span><b>OEM-grade parts</b><small>Repair guarantee</small></span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="services-section">
-        <div class="services-intro reveal">
-            <div class="sec-label">Repair Services</div>
-            <h2 class="sec-title">What We Fix</h2>
-        </div>
-        <div class="cat-grid">
-            <div class="cat-card reveal">
-                <div class="cat-card-header">
-                    <div class="cat-icon">📱</div>
-                    <div class="cat-title">Phone Repair</div>
-                </div>
-                <div class="service-list">
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Screen Replacement</div>
-                        <div class="si-desc">All models</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Battery Replacement</div>
-                        <div class="si-desc">OEM grade</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Charging Port Repair</div>
-                        <div class="si-desc">USB-C · Lightning</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Water Damage Recovery</div>
-                        <div class="si-desc">Deep clean</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Camera Repair</div>
-                        <div class="si-desc">Front &amp; rear</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Speaker &amp; Mic Fix</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Back Glass Repair</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Software &amp; Factory Restore</div>
-                    </div>
-                </div>
-                <div class="brands-row">
-                    <div class="brand-pill">iPhone</div>
-                    <div class="brand-pill">Samsung</div>
-                    <div class="brand-pill">Google Pixel</div>
-                    <div class="brand-pill">OnePlus</div>
-                    <div class="brand-pill">LG</div>
-                    <div class="brand-pill">Motorola</div>
-                </div>
-            </div>
-            <div class="cat-card reveal">
-                <div class="cat-card-header">
-                    <div class="cat-icon">💻</div>
-                    <div class="cat-title">Laptop Repair</div>
-                </div>
-                <div class="service-list">
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Screen Replacement</div>
-                        <div class="si-desc">LCD · OLED</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Keyboard Repair</div>
-                        <div class="si-desc">Key &amp; full deck</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Charging Port Fix</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Virus &amp; Malware Removal</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">RAM &amp; Storage Upgrade</div>
-                        <div class="si-desc">SSD install</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Motherboard Diagnostics</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Fan &amp; Cooling Repair</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">OS Install &amp; Recovery</div>
-                        <div class="si-desc">Win · macOS</div>
-                    </div>
-                </div>
-                <div class="brands-row">
-                    <div class="brand-pill">MacBook</div>
-                    <div class="brand-pill">Dell</div>
-                    <div class="brand-pill">HP</div>
-                    <div class="brand-pill">Lenovo</div>
-                    <div class="brand-pill">ASUS</div>
-                    <div class="brand-pill">Surface</div>
-                </div>
-            </div>
-            <div class="cat-card reveal">
-                <div class="cat-card-header">
-                    <div class="cat-icon">🎮</div>
-                    <div class="cat-title">Console Repair</div>
-                </div>
-                <div class="service-list">
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">HDMI Port Repair</div>
-                        <div class="si-desc">PS5 · Xbox</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Disc Drive Fix</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Overheating &amp; Fan Repair</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Controller Repair</div>
-                        <div class="si-desc">Stick drift · buttons</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Bluetooth &amp; WiFi Issues</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Hard Drive Replacement</div>
-                    </div>
-                    <div class="service-item">
-                        <div class="si-dot"></div>
-                        <div class="si-name">Software &amp; Firmware Issues</div>
-                    </div>
-                </div>
-                <div class="brands-row">
-                    <div class="brand-pill">PS5</div>
-                    <div class="brand-pill">PS4</div>
-                    <div class="brand-pill">Xbox Series X/S</div>
-                    <div class="brand-pill">Xbox One</div>
-                    <div class="brand-pill">Switch</div>
-                </div>
-            </div>
-            <div class="cat-card data-card reveal">
-                <div class="data-left">
-                    <div class="cat-card-header" style="margin-bottom:1.5rem;">
-                        <div class="cat-icon">💾</div>
-                        <div class="cat-title">Data Recovery</div>
-                    </div>
-                    <div class="service-list">
-                        <div class="service-item">
-                            <div class="si-dot"></div>
-                            <div class="si-name">Deleted Photos &amp; Videos</div>
-                        </div>
-                        <div class="service-item">
-                            <div class="si-dot"></div>
-                            <div class="si-name">Corrupted Drive Recovery</div>
-                        </div>
-                        <div class="service-item">
-                            <div class="si-dot"></div>
-                            <div class="si-name">Water Damaged Device</div>
-                        </div>
-                        <div class="service-item">
-                            <div class="si-dot"></div>
-                            <div class="si-name">Failed OS / Won't Boot</div>
-                        </div>
-                        <div class="service-item">
-                            <div class="si-dot"></div>
-                            <div class="si-name">USB &amp; SD Card Recovery</div>
-                        </div>
-                    </div>
-                    <div class="brands-row" style="margin-top:1rem;">
-                        <div class="brand-pill">Phones</div>
-                        <div class="brand-pill">Laptops</div>
-                        <div class="brand-pill">USB Drives</div>
-                        <div class="brand-pill">Hard Drives</div>
-                        <div class="brand-pill">SD Cards</div>
-                    </div>
-                </div>
-                <div class="data-right">
-                    <div class="data-headline">"Think your data is<br><span>gone? It's not.</span>"</div>
-                    <p class="data-body">Before you give up on those photos, documents, or contacts — bring it to us. We
-                        recover data from devices most people think are beyond saving.</p>
-                    <div><a href="booking.html" class="btn-primary">Book Data Recovery</a></div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="svc-wrap">
+      <!-- ============ QUICK NAV (scroll-spy: assets/js/services.js) ============ -->
+      <div class="container svc-nav" data-svc-spy>
+        <nav class="chip-bar" aria-label="Service categories">
+          <div class="filter-row">
+            <span class="filter-label">Jump to</span>
+            <a class="filter-btn" href="#phone"><span class="svc-no" aria-hidden="true">01</span><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>Phones &amp; tablets</a>
+            <a class="filter-btn" href="#laptop"><span class="svc-no" aria-hidden="true">02</span><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg>Laptops</a>
+            <a class="filter-btn" href="#console"><span class="svc-no" aria-hidden="true">03</span><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg>Consoles</a>
+            <a class="filter-btn" href="#data"><span class="svc-no" aria-hidden="true">04</span><svg class="i" aria-hidden="true"><use href="#i-database"/></svg>Data recovery</a>
+          </div>
+          <span class="svc-rail" aria-hidden="true"></span>
+        </nav>
+      </div>
 
-    <div class="diag-strip reveal">
-        <div class="diag-left">
-            <div class="diag-icon">🔍</div>
-            <div>
-                <div class="diag-headline">Free Diagnosis on Every Repair</div>
-                <div class="diag-sub">We assess your device and give you a clear quote before touching anything. No fix,
-                    no fee.</div>
+      <!-- ============ 01 PHONES ============ -->
+      <section class="section svc-sec svc-sec--phone" id="phone" aria-labelledby="phone-title">
+        <div class="container">
+          <div class="split">
+            <div class="svc-copy">
+              <span class="svc-num" aria-hidden="true">01</span>
+              <span class="eyebrow" data-reveal>Phones &amp; tablets</span>
+              <h2 class="h2" id="phone-title" data-split>Cracked, drained or soaked? <span class="grad-text">Fixed.</span></h2>
+              <p class="lead" data-reveal>From a shattered screen to a phone that won't charge, we repair the everyday disasters, usually while you wait.</p>
+              <ul class="check-list mt-2" data-stagger=".08">
+                <li><strong>Most in-store phone repairs take <span class="nowrap">1–2 hours</span>.</strong> Grab a coffee and come back to a working phone.</li>
+                <li><strong>OEM and <span class="nowrap">OEM-grade</span> parts.</strong> No cheap knockoffs.</li>
+                <li><strong>Free diagnosis, quote first.</strong> You know the price before we start.</li>
+                <li><strong>Not in Brockville?</strong> Mail it in from anywhere in Canada.</li>
+              </ul>
+              <div class="row mt-2" data-reveal>
+                <a class="btn btn--primary" href="booking.html" data-magnetic>Book a phone repair</a>
+                <a class="link-arrow" href="mail-in.html">Or mail it in <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
             </div>
-        </div>
-        <a href="booking.html" class="btn-primary" style="white-space:nowrap;flex-shrink:0;">Book a Repair</a>
-    </div>
-    <a href="booking.html" class="float-btn">Book Now</a>
-
-    <footer>
-        <div class="footer-top">
-            <div>
-                <a href="index.html" class="nav-logo">
-                    <svg width="26" height="15" viewBox="0 0 72 38" fill="none">
-                        <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.75)"
-                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                        <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1" />
-                        <circle cx="36" cy="4" r="3" fill="rgba(220,190,255,1)" />
-                        <circle cx="4" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
-                        <circle cx="68" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
+            <article class="card card--feature svc-card" data-tilt="6" data-reveal="right">
+              <div class="svc-visual" aria-hidden="true">
+                <span class="sv-chip sv-chip--1">Screens</span>
+                <span class="sv-chip sv-chip--2">Batteries</span>
+                <span class="sv-chip sv-chip--3">Charging ports</span>
+                <div class="sv-phone">
+                  <div class="sv-phone__screen">
+                    <svg class="sv-crack" viewBox="0 0 72 148" preserveAspectRatio="none" focusable="false">
+                      <path pathLength="1" d="M54 18 44 40l7 15-16 22 7 17-15 26-6 12"/>
+                      <path pathLength="1" d="M44 40 26 46l-12-5"/>
+                      <path pathLength="1" d="M35 77l18 9 13-3"/>
+                      <path pathLength="1" d="M42 94 28 101"/>
                     </svg>
-                    <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-                </a>
-                <p class="footer-brand-desc">Brockville's premium tech repair studio. Phones, laptops, consoles — fixed
-                    fast, done right.</p>
-                <p class="footer-tagline">Your Device. Elevated.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Services</h4>
-                <ul>
-                    <li><a href="services.html">Phone Repair</a></li>
-                    <li><a href="services.html">Laptop Repair</a></li>
-                    <li><a href="services.html">Console Repair</a></li>
-                    <li><a href="services.html">Data Recovery</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Store</h4>
-                <ul>
-                    <li><a href="custom-cases.html">Custom Cases</a></li>
-                    <li><a href="store.html">Accessories</a></li>
-                    <li><a href="store.html">Screen Protectors</a></li>
-                    <li><a href="store.html">Chargers &amp; Cables</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="booking.html">Book a Repair</a></li>
-                    <li><a href="contact.html">Find Us</a></li>
-                </ul>
-            </div>
+                    <span class="sv-phone__ok"><svg class="i"><use href="#i-check"/></svg></span>
+                  </div>
+                </div>
+              </div>
+              <h3>Phone repair</h3>
+              <p>Screens, batteries, ports, cameras and more, for all the major brands.</p>
+              <ul class="service-list">
+                <li><span>Screen replacement</span><span>All models</span></li>
+                <li><span>Battery replacement</span><span>OEM grade</span></li>
+                <li><span>Charging port repair</span><span>USB-C · Lightning</span></li>
+                <li><span>Water damage recovery</span><span>Deep clean</span></li>
+                <li><span>Camera repair</span><span>Front &amp; rear</span></li>
+                <li><span>Speaker &amp; mic fix</span><span>Calls · audio</span></li>
+                <li><span>Back glass repair</span><span>Cracked rear glass</span></li>
+                <li><span>Software &amp; factory restore</span><span>Updates · resets</span></li>
+              </ul>
+              <div class="tag-list">
+                <span class="tag tag--accent">iPhone</span><span class="tag">Samsung</span><span class="tag">Google Pixel</span><span class="tag">OnePlus</span><span class="tag">LG</span><span class="tag">Motorola</span><span class="tag">iPad &amp; tablets</span>
+              </div>
+            </article>
+          </div>
         </div>
-        <div class="footer-bottom">
-            <div class="footer-copy">© 2025 <span>NM Wireless</span>. All rights reserved. Brockville, ON.</div>
-            <div class="footer-copy"><span>Your Device. Elevated.</span></div>
-        </div>
-    </footer>
-    <script>
-        window.addEventListener('scroll', () => { const n = document.getElementById('nav'); if (n) n.classList.toggle('scrolled', scrollY > 60); });
-        function toggleMobile() { const links = document.querySelector('.nav-links'); const btn = document.getElementById('hamburger'); links.classList.toggle('open'); btn.classList.toggle('open', links.classList.contains('open')); }
-        document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => { document.querySelector('.nav-links').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }); });
-        const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .08 });
-        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      </section>
 
-    </script>
+      <!-- ============ 02 LAPTOPS ============ -->
+      <section class="section section--alt svc-sec svc-sec--laptop" id="laptop" aria-labelledby="laptop-title">
+        <div class="container">
+          <div class="split split--flip">
+            <div class="svc-copy">
+              <span class="svc-num" aria-hidden="true">02</span>
+              <span class="eyebrow" data-reveal>Laptops</span>
+              <h2 class="h2" id="laptop-title" data-split>Slow, cracked or dead? <span class="grad-text">Back to work.</span></h2>
+              <p class="lead" data-reveal>Hardware and software, Windows and macOS. We find the real problem, explain it in plain English and quote it before we open anything up.</p>
+              <ul class="check-list mt-2" data-stagger=".08">
+                <li><strong>Upgrades as well as repairs.</strong> More RAM or a fast SSD can give an older laptop a second life.</li>
+                <li><strong>Cleaner and cooler.</strong> Fan and cooling repairs for laptops that overheat or sound like a jet engine.</li>
+                <li><strong>Turnaround confirmed with your quote.</strong> We'll tell you how long it will take before we start.</li>
+                <li><strong>No fix, no fee.</strong> If we can't fix it, you don't pay for the repair.</li>
+              </ul>
+              <div class="row mt-2" data-reveal>
+                <a class="btn btn--primary" href="booking.html" data-magnetic>Book a laptop repair</a>
+                <a class="link-arrow" href="mail-in.html">Or mail it in <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+            <article class="card card--feature svc-card" data-tilt="6" data-reveal="left">
+              <div class="svc-visual" aria-hidden="true">
+                <span class="sv-chip sv-chip--1">Windows</span>
+                <span class="sv-chip sv-chip--2">macOS</span>
+                <span class="sv-chip sv-chip--3">SSD upgrades</span>
+                <div class="sv-laptop">
+                  <div class="sv-laptop__lid"><div class="sv-laptop__screen"><span class="sv-bar"></span><span class="sv-bar"></span><span class="sv-bar"></span></div></div>
+                  <div class="sv-laptop__base"></div>
+                </div>
+              </div>
+              <h3>Laptop repair</h3>
+              <p>Screens, keyboards, ports, cooling, upgrades and clean installs.</p>
+              <ul class="service-list">
+                <li><span>Screen replacement</span><span>LCD · OLED</span></li>
+                <li><span>Keyboard repair</span><span>Single key &amp; full deck</span></li>
+                <li><span>Charging port fix</span><span>Won't charge</span></li>
+                <li><span>Virus &amp; malware removal</span><span>Clean-up</span></li>
+                <li><span>RAM &amp; storage upgrade</span><span>SSD install</span></li>
+                <li><span>Motherboard diagnostics</span><span>Won't power on</span></li>
+                <li><span>Fan &amp; cooling repair</span><span>Overheating · noise</span></li>
+                <li><span>OS install &amp; recovery</span><span>Windows · macOS</span></li>
+              </ul>
+              <div class="tag-list">
+                <span class="tag tag--accent">MacBook</span><span class="tag">Dell</span><span class="tag">HP</span><span class="tag">Lenovo</span><span class="tag">ASUS</span><span class="tag">Surface</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 CONSOLES ============ -->
+      <section class="section svc-sec svc-sec--console" id="console" aria-labelledby="console-title">
+        <div class="container">
+          <div class="split">
+            <div class="svc-copy">
+              <span class="svc-num" aria-hidden="true">03</span>
+              <span class="eyebrow" data-reveal>Consoles &amp; controllers</span>
+              <h2 class="h2" id="console-title" data-split>No signal? Stick drift? <span class="grad-text">Game on.</span></h2>
+              <p class="lead" data-reveal>HDMI ports, disc drives, overheating and controllers for PlayStation, Xbox and Nintendo Switch.</p>
+              <ul class="check-list mt-2" data-stagger=".08">
+                <li><strong>HDMI port repair for PS5 and Xbox.</strong> One of the most common console problems, fixed properly.</li>
+                <li><strong>Controllers too.</strong> Stick drift and dead buttons fixed instead of replaced.</li>
+                <li><strong>Free diagnosis, quote first.</strong> No surprises on your bill.</li>
+                <li><strong>Ship it in.</strong> Consoles can be mailed in from anywhere in Canada.</li>
+              </ul>
+              <div class="row mt-2" data-reveal>
+                <a class="btn btn--primary" href="booking.html" data-magnetic>Book a console repair</a>
+                <a class="link-arrow" href="mail-in.html">Or mail it in <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+            <article class="card card--feature svc-card" data-tilt="6" data-reveal="right">
+              <div class="svc-visual" aria-hidden="true">
+                <span class="sv-chip sv-chip--1">Stick drift</span>
+                <span class="sv-chip sv-chip--3">Overheating</span>
+                <span class="sv-port"><i></i>HDMI</span>
+                <svg class="sv-pad" viewBox="0 0 240 150" focusable="false">
+                  <defs><linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2b52"/><stop offset="1" stop-color="#140f1f"/></linearGradient></defs>
+                  <path class="sv-pad__body" d="M64 20h112c28 0 42 16 50 46l9 38c6 25-6 42-25 42-14 0-22-8-30-20l-9-14H69l-9 14c-8 12-16 20-30 20-19 0-31-17-25-42l9-38c8-30 22-46 50-46z"/>
+                  <path class="sv-pad__dpad" d="M55 50h12v14h14v12H67v14H55V76H41V64h14z"/>
+                  <circle class="sv-pad__btn sv-pad__btn--a" cx="182" cy="52" r="7"/>
+                  <circle class="sv-pad__btn" cx="198" cy="70" r="7"/>
+                  <circle class="sv-pad__btn sv-pad__btn--b" cx="182" cy="88" r="7"/>
+                  <circle class="sv-pad__btn" cx="166" cy="70" r="7"/>
+                  <circle class="sv-pad__ring" cx="92" cy="104" r="17"/>
+                  <circle class="sv-pad__stick sv-pad__stick--l" cx="92" cy="104" r="10"/>
+                  <circle class="sv-pad__ring" cx="148" cy="104" r="17"/>
+                  <circle class="sv-pad__stick" cx="148" cy="104" r="10"/>
+                </svg>
+              </div>
+              <h3>Console repair</h3>
+              <p>Ports, drives, cooling, wireless and firmware problems.</p>
+              <ul class="service-list">
+                <li><span>HDMI port repair</span><span>PS5 · Xbox</span></li>
+                <li><span>Disc drive fix</span><span>Won't read or eject</span></li>
+                <li><span>Overheating &amp; fan repair</span><span>Shutdowns · noise</span></li>
+                <li><span>Controller repair</span><span>Stick drift · buttons</span></li>
+                <li><span>Bluetooth &amp; Wi-Fi issues</span><span>Pairing · connection</span></li>
+                <li><span>Hard drive replacement</span><span>Storage</span></li>
+                <li><span>Software &amp; firmware issues</span><span>Updates · boot errors</span></li>
+              </ul>
+              <div class="tag-list">
+                <span class="tag tag--accent">PS5</span><span class="tag">PS4</span><span class="tag">Xbox Series X/S</span><span class="tag">Xbox One</span><span class="tag">Nintendo Switch</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 DATA RECOVERY ============ -->
+      <section class="section section--alt svc-sec svc-sec--data" id="data" aria-labelledby="data-title">
+        <div class="container">
+          <div class="split split--flip">
+            <div class="svc-copy">
+              <span class="svc-num" aria-hidden="true">04</span>
+              <span class="eyebrow" data-reveal>Data recovery</span>
+              <h2 class="h2" id="data-title" data-split>Think your data is gone? <span class="grad-text">It's not.</span></h2>
+              <p class="lead" data-reveal>Before you give up on those photos, documents or contacts, bring the device to us. We recover data from devices most people think are beyond saving.</p>
+              <ul class="check-list mt-2" data-stagger=".08">
+                <li><strong>Phones, laptops, drives and cards.</strong> Even when the device won't turn on.</li>
+                <li><strong>Water damage too.</strong> The sooner you bring it in, the better the odds.</li>
+                <li><strong>Free diagnosis, quote first.</strong> No fix, no fee.</li>
+              </ul>
+              <div class="row mt-2" data-reveal>
+                <a class="btn btn--primary" href="booking.html" data-magnetic>Book data recovery</a>
+                <a class="link-arrow" href="contact.html">Ask us a question <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+            <article class="card card--feature svc-card" data-tilt="6" data-reveal="left">
+              <div class="svc-visual" aria-hidden="true">
+                <span class="sv-chip sv-chip--1">Photos</span>
+                <span class="sv-chip sv-chip--2">Contacts</span>
+                <span class="sv-chip sv-chip--3">Documents</span>
+                <div class="sv-ring">
+                  <svg viewBox="0 0 140 140" focusable="false">
+                    <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+                    <circle class="sv-ring__track" cx="70" cy="70" r="60"/>
+                    <circle class="sv-ring__fill" cx="70" cy="70" r="60" pathLength="1"/>
+                  </svg>
+                  <span class="sv-ring__label"><svg class="i"><use href="#i-image"/></svg><small>Recovery</small></span>
+                </div>
+              </div>
+              <h3>Data recovery</h3>
+              <p>Photos, contacts and files from dead, damaged or corrupted storage.</p>
+              <ul class="service-list">
+                <li><span>Deleted photos &amp; videos</span><span>Phones · cameras</span></li>
+                <li><span>Corrupted drive recovery</span><span>HDD · SSD</span></li>
+                <li><span>Water-damaged device</span><span>Phones · laptops</span></li>
+                <li><span>Failed OS / won't boot</span><span>Get your files back</span></li>
+                <li><span>USB &amp; SD card recovery</span><span>Flash storage</span></li>
+              </ul>
+              <div class="tag-list">
+                <span class="tag tag--accent">Phones</span><span class="tag">Laptops</span><span class="tag">USB drives</span><span class="tag">Hard drives</span><span class="tag">SD cards</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ FREE DIAGNOSIS · HOW EVERY REPAIR WORKS ============ -->
+    <section class="section section-glow svc-process" aria-labelledby="diag-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>How every repair works</span>
+          <h2 class="h2" id="diag-title" data-split>Free diagnosis <span class="grad-text">on every repair.</span></h2>
+          <p class="lead" data-reveal>We assess your device and give you a clear quote before touching anything. Nothing happens until you say yes, and if we can't fix it, you don't pay for the repair.</p>
+        </div>
+        <div class="steps" data-stagger=".12">
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3>Free diagnosis</h3>
+            <p>We find the real problem first, at no cost to you.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></div>
+            <h3>Clear quote</h3>
+            <p>You get the price up front. Nothing is repaired until you approve it.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></div>
+            <h3>Expert repair</h3>
+            <p>Done with care, using OEM and <span class="nowrap">OEM-grade</span> parts.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></div>
+            <h3>Tested &amp; guaranteed</h3>
+            <p>Checked before it goes back to you, and backed by our repair guarantee.</p>
+          </div>
+        </div>
+        <div class="row row--center" data-reveal>
+          <a class="btn btn--primary btn--lg" href="booking.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book a repair</a>
+          <a class="btn btn--ghost btn--lg" href="mail-in.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start a mail-in repair</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TWO WAYS ============ -->
+    <section class="section section--alt" aria-labelledby="ways-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Every repair, two ways</span>
+          <h2 class="h2" id="ways-title" data-split>Drop it off, or <span class="grad-text">ship it in.</span></h2>
+          <p class="lead" data-reveal>Every service on this page is available in store and by mail. Same technicians, same parts, same guarantee.</p>
+        </div>
+        <div class="grid grid-2" data-stagger=".12">
+          <article class="card card--feature option-card" data-tilt="6">
+            <div class="icon-badge icon-badge--cyan tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></div>
+            <h3 class="h3">In-store repair</h3>
+            <p>Visit the studio at 92 King St West, Brockville. Walk in, or book a time so we're ready for you.</p>
+            <ul class="check-list">
+              <li>Most phone repairs done in <span class="nowrap">1–2 hours</span></li>
+              <li>Free diagnosis, quote before any work</li>
+              <li>Open Monday to Saturday</li>
+            </ul>
+            <a class="btn btn--ghost" href="booking.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book an appointment</a>
+          </article>
+          <article class="card card--feature card--highlight option-card" data-tilt="6">
+            <span class="pill">Canada-wide</span>
+            <div class="icon-badge tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg></div>
+            <h3 class="h3">Mail-in repair</h3>
+            <p>Send your device from anywhere in Canada. We diagnose it, send you a quote, repair it once you approve and ship it back.</p>
+            <ul class="check-list">
+              <li>Printable packing slip with your reference number</li>
+              <li>Quote approved by you before any work starts</li>
+              <li>Return shipping confirmed with your quote</li>
+            </ul>
+            <a class="btn btn--primary" href="mail-in.html" data-magnetic>Start a mail-in repair <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal="zoom">
+          <span class="eyebrow">Not sure what's wrong?</span>
+          <h2 class="h2">Tell us the problem. <span class="grad-text">We'll find the fix.</span></h2>
+          <p class="lead">Call or text <a href="tel:+16135721015">(613) 572-1015</a>, book a time to visit, or start a mail-in repair from anywhere in Canada.</p>
+          <div class="row">
+            <a class="btn btn--light btn--lg" href="booking.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book an appointment</a>
+            <a class="btn btn--ghost btn--lg" href="mail-in.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start mail-in repair</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (shared — keep identical on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">NM</span><span>NM Wireless<small>Repair Studio</small></span></a>
+          <p>Phones, tablets, laptops and consoles repaired fast and done right, in Brockville or by mail from anywhere in Canada.</p>
+          <div class="row mt-2">
+            <a class="btn btn--primary btn--sm" href="mail-in.html">Mail-in repair</a>
+            <a class="btn btn--ghost btn--sm" href="booking.html">Book</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Repair</h4>
+          <ul>
+            <li><a href="mail-in.html">Mail-in repair</a></li>
+            <li><a href="booking.html">Book an appointment</a></li>
+            <li><a href="services.html#phone">Phone &amp; tablet repair</a></li>
+            <li><a href="services.html#laptop">Laptop repair</a></li>
+            <li><a href="services.html#console">Console repair</a></li>
+            <li><a href="services.html#data">Data recovery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="parts.html">Replacement parts</a></li>
+            <li><a href="store.html">Accessories</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit &amp; contact</h4>
+          <address>
+            92 King St West<br>Brockville, ON K6V 3P9<br>Canada<br>
+            <a href="tel:+16135721015">(613) 572-1015</a><br>
+            <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>
+          </address>
+          <ul class="info-list small mt-1">
+            <li data-days="1-5"><b>Mon – Fri</b><span>9AM – 6PM</span></li>
+            <li data-days="6"><b>Saturday</b><span>9AM – 3PM</span></li>
+            <li data-days="0"><b>Sunday</b><span>Closed</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> NM Wireless. All rights reserved. Brockville, Ontario.</span>
+        <span>Your device. Fixed right.</span>
+        <span class="footer-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+        <span class="footer-credit">Aerial imagery: DRAPE 2024 © King’s Printer for Ontario, 2024. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario" target="_blank" rel="noopener">Open Government Licence – Ontario</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile quick-action bar (shared) -->
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <a href="mail-in.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Mail-in</a>
+    <a class="is-primary" href="booking.html"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book</a>
+  </nav>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="assets/js/aerialmap.js" defer></script>
+  <script src="assets/js/services.js" defer></script>
 </body>
-
 </html>

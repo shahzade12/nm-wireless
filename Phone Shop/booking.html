@@ -1,1338 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-CA" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book a Repair — NM Wireless</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Josefin+Sans:wght@100;200;300;400&family=Cormorant+Garamond:ital,wght@1,300&display=swap"
-        rel="stylesheet">
-    <style>
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --black: #F5F5F0;
-            --deep: #EEEDE8;
-            --card: #FFFFFF;
-            --card2: #F0EFE9;
-            --violet: #B87FFF;
-            --vglow: rgba(184, 127, 255, 0.12);
-            --white: #1A1A18;
-            --gray: #3A3A36;
-            --border: rgba(120, 80, 180, 0.18);
-        }
-
-        body {
-            background: var(--black);
-            color: var(--white);
-            font-family: 'Josefin Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 500;
-            padding: 1.2rem 3rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            background: rgba(245, 245, 240, 0.92);
-            backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--border);
-            transition: padding .3s;
-        }
-
-        nav.scrolled {
-            padding: .9rem 3rem;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            text-decoration: none;
-        }
-
-        .nav-logo-text {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: 1.1rem;
-            letter-spacing: .12em;
-            text-indent: .12em;
-            color: var(--white);
-        }
-
-        .nav-logo-text span {
-            color: rgba(184, 127, 255, .65);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.6rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            color: var(--gray);
-            text-decoration: none;
-            transition: color .2s;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--white);
-        }
-
-        .nav-links .nav-book {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--violet);
-            padding: .48rem 1.1rem;
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 2px;
-            white-space: nowrap;
-            transition: background .25s, color .25s, box-shadow .25s;
-        }
-
-        .nav-links .nav-book:hover {
-            background: var(--violet);
-            color: var(--black);
-            box-shadow: 0 0 28px rgba(184, 127, 255, .4);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 6px;
-            flex-shrink: 0;
-        }
-
-        .hamburger span {
-            width: 22px;
-            height: 1.5px;
-            background: #1A1A18;
-            display: block;
-            transition: transform .3s, opacity .3s;
-        }
-
-        .hero {
-            padding: 11rem 5rem 7rem;
-            position: relative;
-            overflow: hidden;
-            background: var(--deep);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hero-orb {
-            position: absolute;
-            width: 600px;
-            height: 400px;
-            top: 0;
-            right: -60px;
-            background: radial-gradient(ellipse, rgba(184, 127, 255, .15) 0%, transparent 70%);
-            pointer-events: none;
-            animation: breathe 6s ease-in-out infinite;
-        }
-
-        .hero-orb2 {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            bottom: -60px;
-            left: 10%;
-            background: radial-gradient(ellipse, rgba(120, 60, 220, .1) 0%, transparent 70%);
-            pointer-events: none;
-            animation: breathe 8s ease-in-out 2s infinite;
-        }
-
-        @keyframes breathe {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: .5;
-                transform: scale(1.1);
-            }
-        }
-
-        .hero-grid {
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(rgba(120, 80, 180, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 80, 180, .06) 1px, transparent 1px);
-            background-size: 80px 80px;
-            mask-image: radial-gradient(ellipse at 30% 40%, black 10%, transparent 70%);
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: .6rem;
-            margin-bottom: 2rem;
-            animation: fadeUp .7s ease both;
-        }
-
-        .breadcrumb a {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--gray);
-            text-decoration: none;
-            transition: color .2s;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--violet);
-        }
-
-        .breadcrumb-sep {
-            color: var(--border);
-            font-size: 1.06rem;
-        }
-
-        .breadcrumb-cur {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--violet);
-        }
-
-        .hero-eyebrow {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .35em;
-            text-transform: uppercase;
-            color: var(--violet);
-            margin-bottom: 1.4rem;
-            display: flex;
-            align-items: center;
-            gap: .8rem;
-            animation: fadeUp .7s .1s ease both;
-        }
-
-        .hero-eyebrow::before {
-            content: '';
-            width: 20px;
-            height: 1px;
-            background: var(--violet);
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: clamp(2.8rem, 6vw, 6rem);
-            line-height: .95;
-            letter-spacing: .01em;
-            margin-bottom: 1.6rem;
-            animation: fadeUp .7s .2s ease both;
-        }
-
-        .hero-title em {
-            font-style: italic;
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(130, 60, 220, .7);
-        }
-
-        .hero-sub {
-            font-size: 1.06rem;
-            font-weight: 300;
-            color: #555250;
-            max-width: 420px;
-            line-height: 1.85;
-            letter-spacing: .04em;
-            animation: fadeUp .7s .3s ease both;
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .sec-label {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .3em;
-            text-transform: uppercase;
-            color: var(--violet);
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            margin-bottom: .8rem;
-        }
-
-        .sec-label::before {
-            content: '';
-            width: 18px;
-            height: 1px;
-            background: var(--violet);
-        }
-
-        .sec-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: clamp(1.8rem, 3.5vw, 3rem);
-            line-height: 1.05;
-            letter-spacing: .02em;
-        }
-
-        .btn-primary {
-            background: var(--violet);
-            color: var(--black);
-            padding: .85rem 2.2rem;
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.06rem;
-            font-weight: 400;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 0 30px rgba(184, 127, 255, .3);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 50px rgba(184, 127, 255, .5);
-        }
-
-        .btn-ghost {
-            color: var(--white);
-            padding: 1rem 2.2rem;
-            border: 1px solid var(--border);
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.02rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: border-color .2s, color .2s;
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--violet);
-            color: var(--violet);
-        }
-
-        footer {
-            background: #E5E4DF;
-            border-top: 1px solid var(--border);
-            padding: 4rem 5rem 2.5rem;
-        }
-
-        .footer-top {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand-desc {
-            font-size: 1.02rem;
-            color: var(--gray);
-            font-weight: 300;
-            line-height: 1.8;
-            margin-top: .9rem;
-            max-width: 240px;
-        }
-
-        .footer-tagline {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.05rem;
-            color: rgba(184, 127, 255, .45);
-            margin-top: .5rem;
-        }
-
-        .footer-col h4 {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .25em;
-            text-transform: uppercase;
-            color: var(--violet);
-            margin-bottom: 1.3rem;
-        }
-
-        .footer-col ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: .65rem;
-        }
-
-        .footer-col a {
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 1.02rem;
-            font-weight: 300;
-            letter-spacing: .04em;
-            transition: color .2s;
-        }
-
-        .footer-col a:hover {
-            color: var(--white);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border);
-            padding-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-copy {
-            font-size: 1.06rem;
-            color: var(--gray);
-            font-weight: 300;
-            letter-spacing: .07em;
-        }
-
-        .footer-copy span {
-            color: var(--violet);
-        }
-
-        .float-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--violet);
-            color: var(--black);
-            padding: .85rem 1.8rem;
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: .94rem;
-            font-weight: 400;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            text-decoration: none;
-            z-index: 400;
-            box-shadow: 0 8px 32px rgba(184, 127, 255, .4);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .float-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 48px rgba(184, 127, 255, .6);
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity .65s ease, transform .65s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .booking {
-            padding: 7rem 5rem;
-            background: var(--black);
-        }
-
-        .booking-inner {
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        .progress-wrap {
-            margin-bottom: 3.5rem;
-        }
-
-        .progress-steps {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            margin-bottom: 1rem;
-        }
-
-        .prog-step {
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            flex: 1;
-        }
-
-        .prog-step:last-child {
-            flex: 0;
-        }
-
-        .prog-dot {
-            width: 36px;
-            height: 36px;
-            min-width: 36px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .1em;
-            color: var(--gray);
-            transition: all .4s ease;
-            background: var(--card);
-        }
-
-        .prog-dot.active {
-            border-color: var(--violet);
-            color: var(--violet);
-            box-shadow: 0 0 16px rgba(184, 127, 255, .25);
-        }
-
-        .prog-dot.done {
-            border-color: var(--violet);
-            background: var(--violet);
-            color: var(--black);
-        }
-
-        .prog-line {
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-            margin: 0 .5rem;
-            transition: background .4s;
-        }
-
-        .prog-line.done {
-            background: var(--violet);
-        }
-
-        .prog-labels {
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .prog-label {
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            color: var(--gray);
-            transition: color .3s;
-        }
-
-        .prog-label.active {
-            color: var(--violet);
-        }
-
-        .form-step {
-            display: none;
-        }
-
-        .form-step.active {
-            display: block;
-            animation: fadeUp .5s ease both;
-        }
-
-        .step-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            font-weight: 400;
-            letter-spacing: .02em;
-            margin-bottom: .5rem;
-        }
-
-        .step-sub {
-            font-size: 1.02rem;
-            color: var(--gray);
-            font-weight: 300;
-            letter-spacing: .05em;
-            margin-bottom: 2.5rem;
-            line-height: 1.7;
-        }
-
-        .device-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            margin-bottom: 2rem;
-        }
-
-        .device-opt {
-            background: var(--card);
-            padding: 1.5rem 1rem;
-            text-align: center;
-            cursor: pointer;
-            transition: background .2s;
-            border: 2px solid transparent;
-        }
-
-        .device-opt:hover {
-            background: var(--card2);
-        }
-
-        .device-opt.selected {
-            background: var(--card2);
-            border-color: var(--violet);
-        }
-
-        .device-emoji {
-            font-size: 1.8rem;
-            display: block;
-            margin-bottom: .6rem;
-        }
-
-        .device-label {
-            font-size: .94rem;
-            font-weight: 300;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            color: var(--gray);
-        }
-
-        .device-opt.selected .device-label {
-            color: var(--violet);
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: .5rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.2rem;
-            margin-bottom: 0;
-        }
-
-        .form-row .form-group {
-            margin-bottom: 0;
-        }
-
-        .form-label {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--gray);
-        }
-
-        .form-input,
-        .form-select,
-        .form-textarea {
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: .9rem 1rem;
-            color: var(--white);
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.04rem;
-            font-weight: 300;
-            outline: none;
-            width: 100%;
-            appearance: none;
-            letter-spacing: .04em;
-            transition: border-color .2s, box-shadow .2s;
-        }
-
-        .form-input:focus,
-        .form-select:focus,
-        .form-textarea:focus {
-            border-color: var(--violet);
-            box-shadow: 0 0 0 3px rgba(184, 127, 255, .07);
-        }
-
-        .form-input::placeholder,
-        .form-textarea::placeholder {
-            color: rgba(122, 116, 144, .4);
-        }
-
-        .form-select option {
-            background: var(--card);
-        }
-
-        .form-textarea {
-            resize: vertical;
-            min-height: 100px;
-            line-height: 1.7;
-        }
-
-        .time-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            margin-top: .5rem;
-        }
-
-        .time-opt {
-            background: var(--card);
-            padding: 1rem;
-            text-align: center;
-            cursor: pointer;
-            transition: background .2s;
-            border: 2px solid transparent;
-        }
-
-        .time-opt:hover {
-            background: var(--card2);
-        }
-
-        .time-opt.selected {
-            background: var(--card2);
-            border-color: var(--violet);
-        }
-
-        .time-label {
-            font-size: 1.06rem;
-            font-weight: 300;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--gray);
-        }
-
-        .time-opt.selected .time-label {
-            color: var(--violet);
-        }
-
-        .time-sub {
-            font-size: 1rem;
-            color: rgba(122, 116, 144, .5);
-            margin-top: .2rem;
-            font-weight: 300;
-        }
-
-        .form-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 2.5rem;
-            gap: 1rem;
-        }
-
-        .btn-back {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--gray);
-            padding: .85rem 2rem;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.06rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: border-color .2s, color .2s;
-        }
-
-        .btn-back:hover {
-            border-color: rgba(184, 127, 255, .3);
-            color: var(--white);
-        }
-
-        .btn-next {
-            background: var(--violet);
-            color: var(--black);
-            border: none;
-            padding: .85rem 2.8rem;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.02rem;
-            font-weight: 400;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 0 28px rgba(184, 127, 255, .3);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .btn-next:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 48px rgba(184, 127, 255, .5);
-        }
-
-        .confirm-summary {
-            background: var(--card);
-            border: 1px solid var(--border);
-            margin-bottom: 2rem;
-            overflow: hidden;
-        }
-
-        .confirm-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 1.1rem 1.5rem;
-            border-bottom: 1px solid var(--border);
-            gap: 2rem;
-        }
-
-        .confirm-row:last-child {
-            border-bottom: none;
-        }
-
-        .confirm-key {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--gray);
-            flex-shrink: 0;
-        }
-
-        .confirm-val {
-            font-size: 1.02rem;
-            font-weight: 300;
-            color: var(--white);
-            letter-spacing: .04em;
-            text-align: right;
-        }
-
-        .booking-success {
-            display: none;
-            text-align: center;
-            padding: 4rem 2rem;
-        }
-
-        .booking-success.show {
-            display: block;
-            animation: fadeUp .6s ease both;
-        }
-
-        .success-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 400;
-            letter-spacing: .03em;
-            margin-bottom: .8rem;
-        }
-
-        .success-sub {
-            font-size: 1.04rem;
-            color: var(--gray);
-            font-weight: 300;
-            line-height: 1.85;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-
-        .success-note {
-            display: inline-block;
-            margin-top: 2rem;
-            font-size: .94rem;
-            font-weight: 300;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            color: rgba(184, 127, 255, .5);
-            border: 1px solid var(--border);
-            padding: .5rem 1.2rem;
-        }
-
-        .info-strip {
-            background: var(--deep);
-            border-top: 1px solid var(--border);
-            padding: 5rem;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background-color: var(--deep);
-        }
-
-        .info-col {
-            padding: 3rem;
-            border: 1px solid var(--border);
-            border-top: none;
-            border-bottom: none;
-            border-left: none;
-        }
-
-        .info-col:last-child {
-            border-right: none;
-        }
-
-        .info-icon {
-            font-size: 1.6rem;
-            margin-bottom: 1.2rem;
-            display: block;
-        }
-
-        .info-title-h {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            font-weight: 400;
-            letter-spacing: .03em;
-            margin-bottom: 1rem;
-        }
-
-        .info-item {
-            font-size: 1.06rem;
-            color: var(--gray);
-            font-weight: 300;
-            line-height: 1.8;
-            letter-spacing: .04em;
-        }
-
-        .info-item span {
-            color: var(--white);
-        }
-
-        .hours-list {
-            display: flex;
-            flex-direction: column;
-            gap: .4rem;
-        }
-
-        .hour-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 1rem;
-            font-weight: 300;
-        }
-
-        .hour-day {
-            color: var(--gray);
-        }
-
-        .hour-time {
-            color: var(--violet);
-        }
-
-        @media(max-width:900px) {
-
-            nav,
-            nav.scrolled {
-                padding: 1rem 1.5rem !important;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                display: none !important;
-                position: fixed;
-                top: 61px;
-                left: 0;
-                right: 0;
-                width: 100%;
-                flex-direction: column;
-                align-items: flex-start;
-                background: rgba(245, 245, 240, .98);
-                backdrop-filter: blur(20px);
-                padding: 1.5rem 2rem;
-                gap: 1.2rem;
-                border-bottom: 1px solid var(--border);
-                z-index: 499;
-                margin: 0;
-            }
-
-            .nav-links.open {
-                display: flex !important;
-            }
-
-            .hamburger.open span:nth-child(1) {
-                transform: translateY(6.5px) rotate(45deg);
-            }
-
-            .hamburger.open span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .hamburger.open span:nth-child(3) {
-                transform: translateY(-6.5px) rotate(-45deg);
-            }
-
-            .hero {
-                padding: 8rem 1.5rem 5rem;
-            }
-
-            footer {
-                padding: 3rem 1.5rem 2rem;
-            }
-
-            .footer-top {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .footer-top>div:first-child {
-                grid-column: span 2;
-            }
-
-            .device-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .info-strip {
-                grid-template-columns: 1fr;
-                padding: 3rem 1.5rem;
-            }
-
-            .info-col {
-                border: none;
-                border-bottom: 1px solid var(--border);
-                padding: 2rem 0;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Repair Appointment — NM Wireless · Brockville, ON</title>
+  <meta name="description" content="Book an in-store repair appointment at NM Wireless, 92 King St West, Brockville. Pick a day and time, get a free diagnosis and a quote before any work. Most phone repairs take 1–2 hours.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='.6' stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%230ea5c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Book a Repair Appointment — NM Wireless">
+  <meta property="og:description" content="Pick a time to visit our Brockville studio. Free diagnosis, a quote before any work, and most phone repairs done in 1–2 hours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* booking.html — page-only touches (design-system variables only) */
+    .bk-hero3d .hero3d__card > svg.i { position: absolute; top: 29px; left: 33px; width: 20px; height: 20px; color: var(--violet-2); }
+    .bk-hero3d .hero3d__card:first-child > svg.i { color: #fff; }
+    .bk-hero3d .hero3d__card .open-status { position: absolute; top: 22px; right: 20px; font-size: .74rem; }
+    @media (min-width: 961px) { .bk-hero3d .hero3d__deck { width: 360px; height: 220px; } .bk-hero3d .hero3d__card b { font-size: 1.4rem; } }
+    .chips--5 .chip span { justify-content: flex-start; padding-top: 18px; }
+    .chips--5 .chip small { text-wrap: balance; }
+    .form-success a[href^="tel:"] { white-space: nowrap; }
+    .hero-badges span .nowrap { display: contents; } /* no flex gap inside "1–2 hours" */
+    @media (min-width: 641px) and (max-width: 1100px) { /* 3 + 2 with no empty cell */
+      .chips--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .chips--5 .chip { grid-column: span 2; }
+      .chips--5 .chip:nth-child(n+4) { grid-column: span 3; }
+    }
+    @media (max-width: 640px) {
+      .chips--even { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .chips--even .chip span { padding: 10px 6px; }
+      .bk-reach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .bk-reach .btn { justify-content: center; padding-inline: 8px; }
+      .chips--stack { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .chips--stack .chip span { justify-content: space-between; padding-inline: 18px; }
+      .bk-hero3d .hero3d__deck { left: -56px; width: min(256px, 64vw); height: 180px; }
+      .bk-hero3d .hero3d__card { padding: 18px 20px; }
+      .chips--5 .chip:last-child:nth-child(odd) span { justify-content: center; padding: 14px; }
+      .bk-hero3d .hero3d__card .open-status { top: 18px; right: 14px; font-size: .68rem; }
+      .bk-hero3d .float-chip--b { right: 0; }
+      /* progress: keep the four bars, name only the current step (no 2-line wraps) */
+      .form-progress li { font-size: 0; }
+      .form-progress li.is-active { font-size: .74rem; white-space: nowrap; }
+      .form-progress li:last-child.is-active { text-align: right; }
+    }
+    .bk-steps .steps-rider { display: none; } /* the rolling parcel belongs to mail-in; in-store keeps the light trail only */
+  </style>
 </head>
-
 <body>
-    <nav id="nav">
-        <a href="index.html" class="nav-logo">
-            <svg width="28" height="16" viewBox="0 0 72 38" fill="none">
-                <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.82)"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1"
-                    stroke-linecap="round" />
-                <circle cx="36" cy="4" r="3.5" fill="rgba(220,190,255,1)" />
-                <circle cx="4" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-                <circle cx="68" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-            </svg>
-            <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-        </a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="custom-cases.html">Custom Cases</a></li>
-            <li><a href="store.html">Store</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="booking.html" class="nav-book">Book a Repair</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger"
-            onclick="toggleMobile()"><span></span><span></span><span></span></button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER (shared — keep identical on every page) ============ -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="NM Wireless — home">
+        <span class="brand-mark" aria-hidden="true">NM</span>
+        <span>NM Wireless<small>Repair Studio</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mail-in.html">Mail-In Repair<span class="nav-new">New</span></a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="parts.html">Parts</a></li>
+        <li><a href="store.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:+16135721015" aria-label="Call (613) 572-1015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="nav-phone-text">(613) 572-1015</span></a>
+        <a class="btn btn--primary btn--sm" href="booking.html" data-magnetic>Book Appointment</a>
+        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
     </nav>
+  </header>
 
-    <section class="hero">
-        <div class="hero-grid"></div>
-        <div class="hero-orb"></div>
-        <div class="hero-orb2"></div>
-        <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span
-                class="breadcrumb-cur">Book a Repair</span></div>
-        <div class="hero-eyebrow">Same-Day Service Available</div>
-        <h1 class="hero-title">Book Your<br><em>Repair.</em></h1>
-        <p class="hero-sub">Free diagnosis included. Tell us about your device and we'll have it ready faster than you
-            think.</p>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero">
+      <div class="orb orb--violet" aria-hidden="true"></div>
+      <div class="orb orb--cyan" aria-hidden="true"></div>
+      <div class="container page-hero-grid">
+        <div>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb" data-reveal>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Book an appointment</li>
+            </ol>
+          </nav>
+          <span class="eyebrow" data-reveal>In-store · Brockville studio</span>
+          <h1 class="h1" data-split>Book your <span class="grad-text">repair.</span></h1>
+          <p class="lead" data-reveal data-delay=".35">Pick a day and a time window that suits you and tell us what's wrong, so we're ready for you when you arrive. We'll confirm your time by text or email.</p>
+          <div class="hero-actions" data-reveal data-delay=".5">
+            <a class="btn btn--primary btn--lg" href="#book" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Choose a time</a>
+            <a class="btn btn--ghost btn--lg" href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>(613) 572-1015</a>
+          </div>
+          <div class="hero-badges" data-reveal data-delay=".65">
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Free diagnosis</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Quote before any work</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Most phone repairs in <span class="nowrap">1–2 hours</span></span>
+          </div>
+        </div>
+
+        <div class="hero3d bk-hero3d" data-hero3d="stack" data-reveal="zoom" data-delay=".2" aria-hidden="true">
+          <div class="hero3d__card"><svg class="i"><use href="#i-calendar"/></svg><span class="open-status" data-open-status>Open Mon – Sat</span><b>Your repair visit</b><small>Free diagnosis · quote first</small></div>
+          <div class="hero3d__card"><svg class="i"><use href="#i-clock"/></svg><b>Mon – Fri</b><small>9AM – 6PM</small></div>
+          <div class="hero3d__card"><svg class="i"><use href="#i-clock"/></svg><b>Saturday</b><small>9AM – 3PM</small></div>
+          <div class="hero3d__card"><svg class="i"><use href="#i-clock"/></svg><b>Sunday</b><small>Closed</small></div>
+          <div class="float-chip float-chip--a"><span class="fc-icon"><svg class="i"><use href="#i-message"/></svg></span><span><b>Confirmed by text or email</b><small>We'll set the exact time with you</small></span></div>
+          <div class="float-chip float-chip--b"><span class="fc-icon"><svg class="i"><use href="#i-shield"/></svg></span><span><b>No fix, no fee</b><small>You approve the quote first</small></span></div>
+        </div>
+      </div>
     </section>
 
-    <section class="booking">
-        <div class="booking-inner">
-            <div class="progress-wrap reveal">
-                <div class="progress-steps">
-                    <div class="prog-step">
-                        <div class="prog-dot active" id="dot1">01</div>
-                        <div class="prog-line" id="line1"></div>
-                    </div>
-                    <div class="prog-step">
-                        <div class="prog-dot" id="dot2">02</div>
-                        <div class="prog-line" id="line2"></div>
-                    </div>
-                    <div class="prog-step">
-                        <div class="prog-dot" id="dot3">03</div>
-                    </div>
-                </div>
-                <div class="prog-labels">
-                    <span class="prog-label active" id="lbl1">Your Device</span>
-                    <span class="prog-label" id="lbl2">Your Info</span>
-                    <span class="prog-label" id="lbl3">Confirm</span>
-                </div>
-            </div>
+    <!-- ============ BOOKING FORM + INFO ============ -->
+    <section class="section section--tight" id="book" aria-labelledby="book-title">
+      <div class="container">
+        <h2 class="sr-only" id="book-title">Appointment request form</h2>
+        <div class="split split--top split--form">
+          <div class="form-card" data-reveal="left">
+            <form data-form="booking" data-subject="Repair Appointment Request" data-stepper novalidate>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+              <ol class="form-progress">
+                <li>Device</li>
+                <li>Date &amp; time</li>
+                <li>Your details</li>
+                <li>Review</li>
+              </ol>
 
-            <div class="form-step active reveal" id="step1">
-                <div class="step-title">Tell us about your device.</div>
-                <p class="step-sub">Select your device type and describe the issue.</p>
-                <div class="device-grid" id="deviceGrid">
-                    <div class="device-opt" onclick="selectDevice(this,'Phone')"><span class="device-emoji">📱</span>
-                        <div class="device-label">Phone</div>
+              <!-- STEP 1: Device & issue -->
+              <div class="form-step">
+                <h3 class="form-step-title">What needs fixing?</h3>
+                <p class="form-step-sub">Pick your device and tell us what's going on. A rough idea is fine — we diagnose it for free.</p>
+                <div class="form-grid">
+                  <div class="field field--full chips-field">
+                    <span class="field-label">Device type<span class="req">*</span></span>
+                    <div class="chips chips--cards chips--5">
+                      <label class="chip"><input type="radio" name="device" value="phone" required><span><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>Phone<small>iPhone, Galaxy, Pixel</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="tablet"><span><svg class="i" aria-hidden="true"><use href="#i-tablet"/></svg>Tablet<small>iPad, Galaxy Tab</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="laptop"><span><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg>Laptop<small>MacBook, Windows</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="console"><span><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg>Console<small>PS5, Xbox, Switch</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="other"><span><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg>Other<small>Something else</small></span></label>
                     </div>
-                    <div class="device-opt" onclick="selectDevice(this,'Laptop')"><span class="device-emoji">💻</span>
-                        <div class="device-label">Laptop</div>
-                    </div>
-                    <div class="device-opt" onclick="selectDevice(this,'Console')"><span class="device-emoji">🎮</span>
-                        <div class="device-label">Console</div>
-                    </div>
-                    <div class="device-opt" onclick="selectDevice(this,'Other')"><span class="device-emoji">🔧</span>
-                        <div class="device-label">Other</div>
-                    </div>
-                </div>
-                <div class="form-row" style="margin-bottom:1.2rem;">
-                    <div class="form-group"><label class="form-label">Brand</label><input type="text" class="form-input"
-                            placeholder="e.g. Apple, Samsung, Sony" id="brand"></div>
-                    <div class="form-group"><label class="form-label">Model</label><input type="text" class="form-input"
-                            placeholder="e.g. iPhone 15, Galaxy S24" id="model"></div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Issue Type</label>
-                    <select class="form-select" id="issueType">
-                        <option value="">Select the issue</option>
-                        <option>Cracked / Broken Screen</option>
-                        <option>Battery Draining Fast</option>
-                        <option>Won't Turn On</option>
-                        <option>Water Damage</option>
-                        <option>Charging Port Issue</option>
-                        <option>Data Recovery</option>
-                        <option>Camera Not Working</option>
-                        <option>Speaker / Mic Issue</option>
-                        <option>Software / Speed Issue</option>
-                        <option>HDMI Port (Console)</option>
-                        <option>Overheating</option>
-                        <option>Controller Issue</option>
-                        <option>Other</option>
+                  </div>
+                  <div class="field">
+                    <label for="bk-brand">Brand</label>
+                    <input id="bk-brand" name="brand" type="text" placeholder="e.g. Apple, Samsung, Sony" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="bk-model">Model</label>
+                    <input id="bk-model" name="model" type="text" placeholder="e.g. iPhone 15, Galaxy S24" autocomplete="off">
+                  </div>
+                  <div class="field field--full">
+                    <label for="bk-issue">Issue<span class="req">*</span></label>
+                    <select id="bk-issue" name="issue" required data-error="Please choose the closest match — pick “Other” if you're not sure.">
+                      <option value="">Select the issue</option>
+                      <option>Cracked / broken screen</option>
+                      <option>Battery draining fast</option>
+                      <option>Won't turn on</option>
+                      <option>Water damage</option>
+                      <option>Charging port issue</option>
+                      <option>Data recovery</option>
+                      <option>Camera not working</option>
+                      <option>Speaker / mic issue</option>
+                      <option>Software / speed issue</option>
+                      <option>HDMI port (console)</option>
+                      <option>Overheating</option>
+                      <option>Controller issue</option>
+                      <option>Other / not sure</option>
                     </select>
+                  </div>
+                  <div class="field field--full">
+                    <label for="bk-details">Anything else we should know?</label>
+                    <textarea id="bk-details" name="details" placeholder="How it happened, what you've noticed, anything you've already tried…" maxlength="1000"></textarea>
+                  </div>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Describe the Issue</label>
-                    <textarea class="form-textarea"
-                        placeholder="Tell us anything extra — how it happened, what you've noticed, etc."
-                        id="issueDesc"></textarea>
+                <div class="form-actions">
+                  <span class="form-note">Step 1 of 4 · takes about a minute</span>
+                  <button type="button" class="btn btn--primary" data-step-next>Next: date &amp; time <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
                 </div>
-                <div class="form-nav">
-                    <div></div><button class="btn-next" onclick="goStep(2)">Next — Your Info →</button>
+              </div>
+
+              <!-- STEP 2: Date & time -->
+              <div class="form-step">
+                <h3 class="form-step-title">When suits you?</h3>
+                <p class="form-step-sub">Choose a preferred day and time window. We'll confirm the exact time with you.</p>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="bk-date">Preferred date<span class="req">*</span></label>
+                    <input id="bk-date" name="date" type="date" required data-min-today data-error="Please choose a date — today or later.">
+                  </div>
+                  <div class="field field--full chips-field">
+                    <span class="field-label">Preferred time<span class="req">*</span></span>
+                    <div class="chips chips--stack">
+                      <label class="chip"><input type="radio" name="time_window" value="morning" required><span>Morning <small>9AM – 12PM</small></span></label>
+                      <label class="chip"><input type="radio" name="time_window" value="afternoon"><span>Afternoon <small>12PM – 4PM</small></span></label>
+                      <label class="chip"><input type="radio" name="time_window" value="evening"><span>Late afternoon <small>4PM – 6PM</small></span></label>
+                    </div>
+                    <span class="hint day-hours" data-day-hours aria-live="polite"></span>
+                    <span class="hint">Saturday 9AM – 3PM, closed Sunday. Windows outside the chosen day's hours are greyed out.</span>
+                  </div>
                 </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn--ghost" data-step-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+                  <button type="button" class="btn btn--primary" data-step-next>Next: your details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+
+              <!-- STEP 3: Your details -->
+              <div class="form-step">
+                <h3 class="form-step-title">How do we reach you?</h3>
+                <p class="form-step-sub">We'll use this only to confirm your appointment and update you on the repair.</p>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="bk-first">First name<span class="req">*</span></label>
+                    <input id="bk-first" name="first_name" type="text" required autocomplete="given-name">
+                  </div>
+                  <div class="field">
+                    <label for="bk-last">Last name<span class="req">*</span></label>
+                    <input id="bk-last" name="last_name" type="text" required autocomplete="family-name">
+                  </div>
+                  <div class="field">
+                    <label for="bk-phone">Phone<span class="req">*</span></label>
+                    <input id="bk-phone" name="phone" type="tel" pattern="\D*(\d\D*){10,15}" data-error="Enter a 10-digit phone number, e.g. 613 555 0123." required autocomplete="tel" inputmode="tel" placeholder="Mobile number">
+                  </div>
+                  <div class="field">
+                    <label for="bk-email">Email<span class="req">*</span></label>
+                    <input id="bk-email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" data-error="Enter a valid email address, e.g. you@example.com." required autocomplete="email" inputmode="email" placeholder="you@example.com">
+                  </div>
+                  <div class="field field--full chips-field">
+                    <span class="field-label">Best way to confirm<span class="req">*</span></span>
+                    <div class="chips chips--even">
+                      <label class="chip"><input type="radio" name="contact_pref" value="text" required><span><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Text</span></label>
+                      <label class="chip"><input type="radio" name="contact_pref" value="call"><span><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</span></label>
+                      <label class="chip"><input type="radio" name="contact_pref" value="email"><span><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</span></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn--ghost" data-step-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+                  <button type="button" class="btn btn--primary" data-step-next>Review request <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+
+              <!-- STEP 4: Review -->
+              <div class="form-step">
+                <h3 class="form-step-title">Everything look right?</h3>
+                <p class="form-step-sub">Check your details, then send. This is a request — we'll confirm your time by text or email.</p>
+                <ul class="summary-list" data-summary></ul>
+                <div class="callout mt-2">
+                  <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+                  <p>Pressing <strong>Request appointment</strong> opens your email app with everything filled in — just hit send. Prefer to talk? Call or text <a href="tel:+16135721015">(613) 572-1015</a>.</p>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn--ghost" data-step-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+                  <button type="submit" class="btn btn--primary btn--lg" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Request appointment</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success" data-form-success hidden>
+              <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <h3>Your appointment request is ready</h3>
+              <p data-success-mode="mail">Your email app should have opened with everything filled in — just press <strong>Send</strong>. Nothing opened? Copy the details and email them to <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>, or call <a href="tel:+16135721015">(613) 572-1015</a>.</p>
+              <p data-success-mode="sent" hidden>Got it — your request is with us. We'll confirm your time by text or email.</p>
+              <div class="ref-code" data-ref></div>
+              <p class="small muted mt-1">We'll confirm your time by text or email. Keep this reference handy when you come in.</p>
+              <div class="row">
+                <button type="button" class="btn btn--ghost" data-resend>Open email again</button>
+                <button type="button" class="btn btn--ghost" data-copy-details>Copy details</button>
+                <button type="button" class="btn btn--ghost" data-form-reset>Start over</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ASIDE -->
+          <aside class="sticky-aside" aria-label="Visit and contact information">
+            <div class="card" data-reveal="right">
+              <div class="aside-head">
+                <h3>Opening hours</h3>
+                <span class="open-status" data-open-status>Open Mon – Sat</span>
+              </div>
+              <ul class="info-list">
+                <li data-days="1-5"><b>Mon – Fri</b><span>9AM – 6PM</span></li>
+                <li data-days="6"><b>Saturday</b><span>9AM – 3PM</span></li>
+                <li data-days="0"><b>Sunday</b><span>Closed</span></li>
+              </ul>
+              <address class="aside-addr">92 King St West<br>Brockville, ON K6V 3P9</address>
+              <div class="row">
+                <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=92+King+St+West+Brockville+ON+K6V+3P9" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-navigation"/></svg>Get directions</a>
+                <button type="button" class="btn btn--ghost btn--sm copy-btn" data-copy="address"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+              </div>
             </div>
 
-            <div class="form-step" id="step2">
-                <div class="step-title">How do we reach you?</div>
-                <p class="step-sub">We'll confirm your appointment and send a reminder before your visit.</p>
-                <div class="form-row" style="margin-bottom:1.2rem;">
-                    <div class="form-group"><label class="form-label">First Name</label><input type="text"
-                            class="form-input" placeholder="John" id="fname"></div>
-                    <div class="form-group"><label class="form-label">Last Name</label><input type="text"
-                            class="form-input" placeholder="Smith" id="lname"></div>
-                </div>
-                <div class="form-row" style="margin-bottom:1.2rem;">
-                    <div class="form-group"><label class="form-label">Phone Number</label><input type="tel"
-                            class="form-input" placeholder="(613) 000-0000" id="phone"></div>
-                    <div class="form-group"><label class="form-label">Email Address</label><input type="email"
-                            class="form-input" placeholder="john@email.com" id="email"></div>
-                </div>
-                <div class="form-group"><label class="form-label">Preferred Date</label><input type="date"
-                        class="form-input" id="date"></div>
-                <div class="form-group">
-                    <label class="form-label">Preferred Time</label>
-                    <div class="time-grid">
-                        <div class="time-opt" onclick="selectTime(this,'Morning')">
-                            <div class="time-label">Morning</div>
-                            <div class="time-sub">9AM – 12PM</div>
-                        </div>
-                        <div class="time-opt" onclick="selectTime(this,'Afternoon')">
-                            <div class="time-label">Afternoon</div>
-                            <div class="time-sub">12PM – 4PM</div>
-                        </div>
-                        <div class="time-opt" onclick="selectTime(this,'Evening')">
-                            <div class="time-label">Evening</div>
-                            <div class="time-sub">4PM – 7PM</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-nav"><button class="btn-back" onclick="goStep(1)">← Back</button><button
-                        class="btn-next" onclick="goStep(3)">Next — Confirm →</button></div>
+            <div class="card" data-reveal="right" data-delay=".1">
+              <h3>Rather talk it through?</h3>
+              <div class="row mt-1 bk-reach">
+                <a class="btn btn--ghost btn--sm" href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+                <a class="btn btn--ghost btn--sm" href="sms:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Text</a>
+                <a class="btn btn--ghost btn--sm" href="mailto:nmwirelessinfo@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+              </div>
+              <h3 class="mt-2">What to bring</h3>
+              <ul class="check-list small">
+                <li>Your device</li>
+                <li>The charger, if it's a charging or power issue</li>
+                <li>Your passcode, so we can test it after the repair</li>
+                <li>A recent backup of your data, if you can</li>
+              </ul>
             </div>
 
-            <div class="form-step" id="step3">
-                <div class="step-title">Everything look right?</div>
-                <p class="step-sub">Review your booking details below. Hit confirm and we'll be in touch.</p>
-                <div class="confirm-summary">
-                    <div class="confirm-row">
-                        <div class="confirm-key">Device</div>
-                        <div class="confirm-val" id="sum-device">—</div>
-                    </div>
-                    <div class="confirm-row">
-                        <div class="confirm-key">Issue</div>
-                        <div class="confirm-val" id="sum-issue">—</div>
-                    </div>
-                    <div class="confirm-row">
-                        <div class="confirm-key">Name</div>
-                        <div class="confirm-val" id="sum-name">—</div>
-                    </div>
-                    <div class="confirm-row">
-                        <div class="confirm-key">Contact</div>
-                        <div class="confirm-val" id="sum-contact">—</div>
-                    </div>
-                    <div class="confirm-row">
-                        <div class="confirm-key">Appointment</div>
-                        <div class="confirm-val" id="sum-appt">—</div>
-                    </div>
-                </div>
-                <div class="form-nav"><button class="btn-back" onclick="goStep(2)">← Back</button><button
-                        class="btn-next" onclick="confirmBooking()">Confirm Booking ✓</button></div>
+            <div class="card card--highlight" data-reveal="right" data-delay=".2" data-tilt="6">
+              <div class="icon-badge tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg></div>
+              <h3>Can't make it in? Mail it to us.</h3>
+              <p>Ship your device from anywhere in Canada. We diagnose it, quote you, fix it once you approve and send it back.</p>
+              <a class="link-arrow" href="mail-in.html">Start a mail-in repair <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-
-            <div class="booking-success" id="bookingSuccess">
-                <div style="font-size:2.5rem;margin-bottom:1.5rem;">✓</div>
-                <div class="success-title">Booking Confirmed.</div>
-                <p class="success-sub">We've received your repair request and will reach out shortly to finalise your
-                    appointment. See you soon.</p>
-                <div class="success-note">Free diagnosis included with every visit</div>
-            </div>
+          </aside>
         </div>
+      </div>
     </section>
 
-    <div class="info-strip reveal">
-        <div class="info-col"><span class="info-icon">📍</span>
-            <div class="info-title-h">Find Us</div>
-            <div class="info-item"><span>NM Wireless</span><br>92 King St West<br>Brockville, Ontario<br>Canada</div>
+    <!-- ============ WHAT HAPPENS NEXT ============ -->
+    <section class="section section--alt section-glow" aria-labelledby="next-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>No surprises</span>
+          <h2 class="h2" id="next-title" data-split>Straight answers. <span class="grad-text">Fair repairs.</span></h2>
+          <p class="lead" data-reveal>Booking just reserves your spot. You decide on the repair after we've looked at it.</p>
         </div>
-        <div class="info-col"><span class="info-icon">🕐</span>
-            <div class="info-title-h">Hours</div>
-            <div class="hours-list">
-                <div class="hour-row"><span class="hour-day">Mon – Fri</span><span class="hour-time">9AM – 7PM</span>
-                </div>
-                <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">10AM – 6PM</span>
-                </div>
-                <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time">11AM – 4PM</span>
-                </div>
-            </div>
+        <div class="steps bk-steps" data-stagger=".12">
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+            <h3>Request a time</h3>
+            <p>Pick a day and a time window above and tell us what's wrong. It takes about a minute.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg></div>
+            <h3>We confirm it</h3>
+            <p>We confirm the exact time with you by text or email, whichever you prefer.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3>Free diagnosis &amp; quote</h3>
+            <p>We find out exactly what's wrong, at no charge, and give you a clear price before we start.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></div>
+            <h3>You approve, we repair</h3>
+            <p>Nothing happens until you say yes, and no fix, no fee. Most in-store phone repairs take <span class="nowrap">1–2 hours</span>; we'll give you a time when you drop off.</p>
+          </div>
         </div>
-        <div class="info-col"><span class="info-icon">📞</span>
-            <div class="info-title-h">Contact</div>
-            <div class="info-item"><span>(613) 572-1015</span><br><a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>
-            </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal="zoom">
+          <span class="eyebrow">Not in Brockville?</span>
+          <h2 class="h2">Ship it in from <span class="grad-text">anywhere in Canada.</span></h2>
+          <p class="lead">Same technicians, same quality parts, same guarantee — we fix it and send it straight back to you.</p>
+          <div class="row">
+            <a class="btn btn--light btn--lg" href="mail-in.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start mail-in repair</a>
+            <a class="btn btn--ghost btn--lg" href="tel:+16135721015" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (613) 572-1015</a>
+          </div>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (shared — keep identical on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">NM</span><span>NM Wireless<small>Repair Studio</small></span></a>
+          <p>Phones, tablets, laptops and consoles repaired fast and done right, in Brockville or by mail from anywhere in Canada.</p>
+          <div class="row mt-2">
+            <a class="btn btn--primary btn--sm" href="mail-in.html">Mail-in repair</a>
+            <a class="btn btn--ghost btn--sm" href="booking.html">Book</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Repair</h4>
+          <ul>
+            <li><a href="mail-in.html">Mail-in repair</a></li>
+            <li><a href="booking.html">Book an appointment</a></li>
+            <li><a href="services.html#phone">Phone &amp; tablet repair</a></li>
+            <li><a href="services.html#laptop">Laptop repair</a></li>
+            <li><a href="services.html#console">Console repair</a></li>
+            <li><a href="services.html#data">Data recovery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="parts.html">Replacement parts</a></li>
+            <li><a href="store.html">Accessories</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit &amp; contact</h4>
+          <address>
+            92 King St West<br>Brockville, ON K6V 3P9<br>Canada<br>
+            <a href="tel:+16135721015">(613) 572-1015</a><br>
+            <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>
+          </address>
+          <ul class="info-list small mt-1">
+            <li data-days="1-5"><b>Mon – Fri</b><span>9AM – 6PM</span></li>
+            <li data-days="6"><b>Saturday</b><span>9AM – 3PM</span></li>
+            <li data-days="0"><b>Sunday</b><span>Closed</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> NM Wireless. All rights reserved. Brockville, Ontario.</span>
+        <span>Your device. Fixed right.</span>
+        <span class="footer-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+        <span class="footer-credit">Aerial imagery: DRAPE 2024 © King’s Printer for Ontario, 2024. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario" target="_blank" rel="noopener">Open Government Licence – Ontario</a></span>
+      </div>
     </div>
-    <a href="booking.html" class="float-btn">Book Now</a>
+  </footer>
 
-    <footer>
-        <div class="footer-top">
-            <div>
-                <a href="index.html" class="nav-logo"><svg width="26" height="15" viewBox="0 0 72 38" fill="none">
-                        <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.75)"
-                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                        <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1" />
-                        <circle cx="36" cy="4" r="3" fill="rgba(220,190,255,1)" />
-                        <circle cx="4" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
-                        <circle cx="68" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
-                    </svg>
-                    <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-                </a>
-                <p class="footer-brand-desc">Brockville's premium tech repair studio. Phones, laptops, consoles — fixed
-                    fast, done right.</p>
-                <p class="footer-tagline">Your Device. Elevated.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Services</h4>
-                <ul>
-                    <li><a href="services.html">Phone Repair</a></li>
-                    <li><a href="services.html">Laptop Repair</a></li>
-                    <li><a href="services.html">Console Repair</a></li>
-                    <li><a href="services.html">Data Recovery</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Store</h4>
-                <ul>
-                    <li><a href="custom-cases.html">Custom Cases</a></li>
-                    <li><a href="store.html">Accessories</a></li>
-                    <li><a href="store.html">Screen Protectors</a></li>
-                    <li><a href="store.html">Chargers &amp; Cables</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="booking.html">Book a Repair</a></li>
-                    <li><a href="contact.html">Find Us</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="footer-copy">© 2025 <span>PremiumFixTech</span>. All rights reserved. Brockville, ON.</div>
-            <div class="footer-copy"><span>Your Device. Elevated.</span></div>
-        </div>
-    </footer>
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-    <script>
-        window.addEventListener('scroll', () => { const n = document.getElementById('nav'); if (n) n.classList.toggle('scrolled', scrollY > 60); });
-        function toggleMobile() { const links = document.querySelector('.nav-links'); const btn = document.getElementById('hamburger'); links.classList.toggle('open'); btn.classList.toggle('open', links.classList.contains('open')); }
-        document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => { document.querySelector('.nav-links').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }); });
-        const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .08 });
-        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  <!-- Mobile quick-action bar (shared) -->
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <a href="mail-in.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Mail-in</a>
+    <a class="is-primary" href="booking.html"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book</a>
+  </nav>
 
-        let selectedDevice = '', selectedTime = '';
-        function selectDevice(el, val) { document.querySelectorAll('.device-opt').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); selectedDevice = val; }
-        function selectTime(el, val) { document.querySelectorAll('.time-opt').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); selectedTime = val; }
-        function goStep(n) {
-            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-            document.getElementById('step' + n).classList.add('active');
-            for (let i = 1; i <= 3; i++) {
-                const dot = document.getElementById('dot' + i); const lbl = document.getElementById('lbl' + i);
-                dot.classList.remove('active', 'done'); lbl.classList.remove('active');
-                if (i < n) { dot.classList.add('done'); dot.textContent = '✓'; }
-                else if (i === n) { dot.classList.add('active'); dot.textContent = '0' + i; lbl.classList.add('active'); }
-                else { dot.textContent = '0' + i; }
-                if (i < 3) { const line = document.getElementById('line' + i); line.classList.toggle('done', i < n); }
-            }
-            if (n === 3) buildSummary();
-            document.querySelector('.booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        function buildSummary() {
-            const brand = document.getElementById('brand').value || '—';
-            const model = document.getElementById('model').value || '—';
-            const issue = document.getElementById('issueType').value || '—';
-            const fname = document.getElementById('fname').value || '';
-            const lname = document.getElementById('lname').value || '';
-            const phone = document.getElementById('phone').value || '—';
-            const email = document.getElementById('email').value || '—';
-            const date = document.getElementById('date').value || '—';
-            document.getElementById('sum-device').textContent = (selectedDevice || '—') + ' · ' + brand + ' ' + model;
-            document.getElementById('sum-issue').textContent = issue;
-            document.getElementById('sum-name').textContent = (fname + ' ' + lname).trim() || '—';
-            document.getElementById('sum-contact').textContent = phone + ' · ' + email;
-            document.getElementById('sum-appt').textContent = date !== '—' ? (date + ' · ' + (selectedTime || 'Time TBD')) : '—';
-        }
-        function confirmBooking() {
-            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-            document.querySelector('.progress-wrap').style.display = 'none';
-            document.getElementById('bookingSuccess').classList.add('show');
-        }
-    </script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="assets/js/aerialmap.js" defer></script>
 </body>
-
 </html>

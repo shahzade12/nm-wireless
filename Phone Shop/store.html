@@ -1,211 +1,307 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-CA" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Store — NM Wireless</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Josefin+Sans:wght@100;200;300;400&family=Cormorant+Garamond:ital,wght@1,300&display=swap"
-        rel="stylesheet">
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        :root {
-            --black: #F5F5F0; --deep: #EEEDE8; --card: #FFFFFF; --card2: #F0EFE9;
-            --violet: #B87FFF; --vglow: rgba(184,127,255,0.12); --white: #1A1A18;
-            --gray: #3A3A36; --border: rgba(120,80,180,0.18);
-        }
-        body { background: var(--black); color: var(--white); font-family: 'Josefin Sans', sans-serif; overflow-x: hidden; }
-
-        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 1.2rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; background: rgba(245,245,240,0.92); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); transition: padding .3s; }
-        nav.scrolled { padding: .9rem 3rem; }
-        .nav-logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
-        .nav-logo-text { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.1rem; letter-spacing: .12em; text-indent: .12em; color: var(--white); }
-        .nav-logo-text span { color: rgba(184,127,255,.65); }
-        .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
-        .nav-links a { font-size: 1rem; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; color: var(--gray); text-decoration: none; transition: color .2s; white-space: nowrap; }
-        .nav-links a:hover, .nav-links a.active { color: var(--white); }
-        .nav-links .nav-book { background: transparent; border: 1px solid var(--border); color: var(--violet); padding: .48rem 1.1rem; font-size: 1rem; font-weight: 300; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; border-radius: 2px; white-space: nowrap; transition: background .25s, color .25s, box-shadow .25s; }
-        .nav-links .nav-book:hover { background: var(--violet); color: var(--black); box-shadow: 0 0 28px rgba(184,127,255,.4); }
-        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; flex-shrink: 0; }
-        .hamburger span { width: 22px; height: 1.5px; background: #1A1A18; display: block; transition: transform .3s, opacity .3s; }
-
-        .hero { padding: 11rem 5rem 7rem; position: relative; overflow: hidden; background: var(--deep); border-bottom: 1px solid var(--border); }
-        .hero-orb { position: absolute; width: 600px; height: 400px; top: 0; right: -60px; background: radial-gradient(ellipse, rgba(184,127,255,.15) 0%, transparent 70%); pointer-events: none; animation: breathe 6s ease-in-out infinite; }
-        .hero-orb2 { position: absolute; width: 300px; height: 300px; bottom: -60px; left: 10%; background: radial-gradient(ellipse, rgba(120,60,220,.1) 0%, transparent 70%); pointer-events: none; animation: breathe 8s ease-in-out 2s infinite; }
-        .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(120,80,180,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(120,80,180,.06) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at 30% 40%, black 10%, transparent 70%); }
-        @keyframes breathe { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.1)} }
-        .breadcrumb { display: flex; align-items: center; gap: .6rem; margin-bottom: 2rem; animation: fadeUp .7s ease both; }
-        .breadcrumb a { font-size: .92rem; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: var(--gray); text-decoration: none; transition: color .2s; }
-        .breadcrumb a:hover { color: var(--violet); }
-        .breadcrumb-sep { color: var(--border); font-size: 1.06rem; }
-        .breadcrumb-cur { font-size: .92rem; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: var(--violet); }
-        .hero-eyebrow { font-size: .92rem; font-weight: 300; letter-spacing: .35em; text-transform: uppercase; color: var(--violet); margin-bottom: 1.4rem; display: flex; align-items: center; gap: .8rem; animation: fadeUp .7s .1s ease both; }
-        .hero-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--violet); }
-        .hero-title { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(2.8rem,6vw,6rem); line-height: .95; letter-spacing: .01em; margin-bottom: 1.6rem; animation: fadeUp .7s .2s ease both; }
-        .hero-title em { font-style: italic; color: transparent; -webkit-text-stroke: 1px rgba(130,60,220,.7); }
-        .hero-sub { font-size: 1.06rem; font-weight: 300; color: #555250; max-width: 420px; line-height: 1.85; letter-spacing: .04em; animation: fadeUp .7s .3s ease both; }
-        @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-
-        .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); }
-        .brand-card { background: var(--card); padding: 4rem 3.5rem; text-decoration: none; display: flex; flex-direction: column; gap: 1.2rem; position: relative; overflow: hidden; transition: background .3s; }
-        .brand-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--violet); transform: scaleX(0); transform-origin: left; transition: transform .5s ease; }
-        .brand-card:hover::before { transform: scaleX(1); }
-        .brand-card:hover { background: var(--card2); }
-        .brand-card-icon { font-size: 2.8rem; line-height: 1; }
-        .brand-card-name { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 400; color: var(--white); letter-spacing: .02em; }
-        .brand-card-models { font-size: .92rem; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: var(--violet); margin-top: -.4rem; }
-        .brand-card-desc { font-size: 1.04rem; color: var(--gray); font-weight: 300; line-height: 1.85; flex: 1; max-width: 340px; }
-        .brand-card-link { font-size: 1rem; font-weight: 300; letter-spacing: .22em; text-transform: uppercase; color: var(--white); display: flex; align-items: center; gap: .6rem; margin-top: .5rem; transition: gap .2s; }
-        .brand-card:hover .brand-card-link { gap: 1.1rem; }
-        .brand-card-link::after { content: '→'; color: var(--violet); }
-        .brand-card-glow { position: absolute; right: -40px; bottom: -40px; width: 220px; height: 220px; background: radial-gradient(ellipse, rgba(184,127,255,.1) 0%, transparent 70%); pointer-events: none; }
-
-        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .float-btn { position: fixed; bottom: 2rem; right: 2rem; background: var(--violet); color: var(--black); padding: .85rem 1.8rem; border-radius: 2px; font-family: 'Josefin Sans', sans-serif; font-size: .94rem; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; z-index: 400; box-shadow: 0 8px 32px rgba(184,127,255,.4); transition: transform .2s, box-shadow .2s; }
-        .float-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 48px rgba(184,127,255,.6); }
-
-        footer { background: #E5E4DF; border-top: 1px solid var(--border); padding: 4rem 5rem 2.5rem; }
-        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-        .footer-brand-desc { font-size: 1.02rem; color: var(--gray); font-weight: 300; line-height: 1.8; margin-top: .9rem; max-width: 240px; }
-        .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: rgba(184,127,255,.45); margin-top: .5rem; }
-        .footer-col h4 { font-size: .92rem; font-weight: 300; letter-spacing: .25em; text-transform: uppercase; color: var(--violet); margin-bottom: 1.3rem; }
-        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
-        .footer-col a { color: var(--gray); text-decoration: none; font-size: 1.02rem; font-weight: 300; letter-spacing: .04em; transition: color .2s; }
-        .footer-col a:hover { color: var(--white); }
-        .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .footer-copy { font-size: 1.06rem; color: var(--gray); font-weight: 300; letter-spacing: .07em; }
-        .footer-copy span { color: var(--violet); }
-
-        @media(max-width:900px) {
-            nav, nav.scrolled { padding: 1rem 1.5rem !important; }
-            .hamburger { display: flex; }
-            .nav-links { display: none !important; position: fixed; top: 61px; left: 0; right: 0; width: 100%; flex-direction: column; align-items: flex-start; background: rgba(245,245,240,.98); backdrop-filter: blur(20px); padding: 1.5rem 2rem; gap: 1.2rem; border-bottom: 1px solid var(--border); z-index: 499; margin: 0; }
-            .nav-links.open { display: flex !important; }
-            .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-            .hero { padding: 8rem 1.5rem 5rem; }
-            footer { padding: 3rem 1.5rem 2rem; }
-            .footer-top { grid-template-columns: 1fr 1fr; }
-            .footer-top>div:first-child { grid-column: span 2; }
-            .brand-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone Accessories Shop — iPhone &amp; Samsung | NM Wireless</title>
+  <meta name="description" content="Cases, screen protectors, camera glass, chargers, MagSafe and wireless charging, audio and power banks for iPhone and Samsung Galaxy at NM Wireless, 92 King St West, Brockville, ON.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='.6' stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%230ea5c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Accessories Shop — NM Wireless">
+  <meta property="og:description" content="Cases, screen protectors, chargers, audio and power banks for iPhone and Samsung Galaxy. Screen protectors installed in-store.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* store.html — page-specific (uses design-system variables) */
+    .fit-card .info-list { margin-top: .75rem; }
+  </style>
 </head>
-
 <body>
-    <nav id="nav">
-        <a href="index.html" class="nav-logo">
-            <svg width="28" height="16" viewBox="0 0 72 38" fill="none">
-                <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.82)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1" stroke-linecap="round" />
-                <circle cx="36" cy="4" r="3.5" fill="rgba(220,190,255,1)" />
-                <circle cx="4" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-                <circle cx="68" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-            </svg>
-            <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-        </a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="custom-cases.html">Custom Cases</a></li>
-            <li><a href="store.html" class="active">Store</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="booking.html" class="nav-book">Book a Repair</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER (shared — keep identical on every page) ============ -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="NM Wireless — home">
+        <span class="brand-mark" aria-hidden="true">NM</span>
+        <span>NM Wireless<small>Repair Studio</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mail-in.html">Mail-In Repair<span class="nav-new">New</span></a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="parts.html">Parts</a></li>
+        <li><a href="store.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:+16135721015" aria-label="Call (613) 572-1015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="nav-phone-text">(613) 572-1015</span></a>
+        <a class="btn btn--primary btn--sm" href="booking.html" data-magnetic>Book Appointment</a>
+        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
     </nav>
+  </header>
 
-    <section class="hero">
-        <div class="hero-grid"></div>
-        <div class="hero-orb"></div>
-        <div class="hero-orb2"></div>
-        <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-cur">Store</span></div>
-        <div class="hero-eyebrow">Shop by Brand</div>
-        <h1 class="hero-title">Your Device.<br><em>Fully Equipped.</em></h1>
-        <p class="hero-sub">Cases, screen protectors, camera glass, chargers, and more — sourced direct for every model.</p>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero page-hero--center">
+      <div class="orb orb--violet" aria-hidden="true"></div>
+      <div class="orb orb--cyan" aria-hidden="true"></div>
+      <div class="orb orb--pink" aria-hidden="true"></div>
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb" data-reveal>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Shop</li>
+          </ol>
+        </nav>
+        <span class="eyebrow" data-reveal>Accessories shop</span>
+        <h1 class="h1" data-split>Your device. <span class="grad-text">Fully equipped.</span></h1>
+        <p class="lead" data-reveal data-delay=".35">Cases, screen protectors, camera glass, chargers and more for every model we carry. Pick your brand, find your gear and ask us about it. We'll confirm stock and price.</p>
+        <div class="hero-actions" data-reveal data-delay=".5">
+          <a class="btn btn--primary btn--lg" href="store-iphone.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>Shop iPhone</a>
+          <a class="btn btn--ghost btn--lg" href="store-samsung.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>Shop Samsung</a>
+        </div>
+        <div class="hero-badges" data-reveal data-delay=".65">
+          <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>iPhone 11 – 17 Pro Max</span>
+          <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Galaxy S · A · Z series</span>
+          <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Screen protectors installed in-store</span>
+        </div>
+      </div>
     </section>
 
-    <section style="padding:6rem 5rem;background:var(--black);">
-        <div class="brand-grid reveal">
-            <a href="store-iphone.html" class="brand-card">
-                <div class="brand-card-glow"></div>
-                <div class="brand-card-icon">📱</div>
-                <div class="brand-card-name">iPhone</div>
-                <div class="brand-card-models">iPhone 11 — 17 Pro Max</div>
-                <p class="brand-card-desc">Cases, screen protectors, camera lens guards, chargers, adapters, MagSafe accessories, audio, and power banks — for every iPhone model.</p>
-                <span class="brand-card-link">Shop iPhone</span>
-            </a>
-            <a href="store-samsung.html" class="brand-card">
-                <div class="brand-card-glow"></div>
-                <div class="brand-card-icon">◈</div>
-                <div class="brand-card-name">Samsung</div>
-                <div class="brand-card-models">Galaxy S · A · Z Series</div>
-                <p class="brand-card-desc">Cases, screen protectors, camera lens guards, chargers, cables, wireless charging, audio, and power banks — for every Galaxy model.</p>
-                <span class="brand-card-link">Shop Samsung</span>
-            </a>
+    <!-- ============ SHOP BY BRAND ============ -->
+    <section class="section" aria-labelledby="brands-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Shop by brand</span>
+          <h2 class="h2" id="brands-title" data-split>Pick your <span class="grad-text">phone.</span></h2>
         </div>
+        <div class="brand-tiles brand-tiles--2" data-stagger=".12">
+          <a class="card brand-tile" href="store-iphone.html" data-tilt="10">
+            <span class="brand-glyph tilt-pop" aria-hidden="true">i</span>
+            <h3>iPhone</h3>
+            <p class="tile-range">iPhone 11 – 17 Pro Max</p>
+            <p>Cases, screen protectors, camera lens guards, chargers, adapters, MagSafe accessories, audio and power banks for every iPhone model.</p>
+            <span class="link-arrow">Shop iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="card brand-tile card--highlight" href="store-samsung.html" data-tilt="10">
+            <span class="brand-glyph tilt-pop" aria-hidden="true">S</span>
+            <h3>Samsung Galaxy</h3>
+            <p class="tile-range">Galaxy S · A · Z series</p>
+            <p>Cases, screen protectors, camera lens guards, chargers, cables, wireless charging, audio and power banks for every Galaxy model.</p>
+            <span class="link-arrow">Shop Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <a href="contact.html" class="float-btn">Contact Us</a>
+    <!-- ============ CATEGORIES ============ -->
+    <section class="section section--alt" aria-labelledby="cats-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>What we carry</span>
+          <h2 class="h2" id="cats-title" data-split>All the <span class="grad-text">essentials.</span></h2>
+          <p class="lead" data-reveal>Jump straight to a category for your brand.</p>
+        </div>
+        <div class="grid grid-4" data-stagger=".08">
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg></div>
+            <h3>Cases</h3>
+            <p>Slim, clear, rugged armour and wallet folio cases cut for your exact model.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=cases#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=cases#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge icon-badge--cyan tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></div>
+            <h3>Screen protectors</h3>
+            <p>9H tempered, privacy and curved-edge glass, installed in-store for a bubble-free fit.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=screen#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=screen#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge icon-badge--pink tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></div>
+            <h3>Camera protectors</h3>
+            <p>Tempered glass lens guards that keep your camera free of scratches and cracks.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=camera#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=camera#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge icon-badge--green tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></div>
+            <h3>Chargers &amp; cables</h3>
+            <p>Fast USB-C wall adapters, car chargers and braided cables.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=chargers#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=chargers#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge icon-badge--amber tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg></div>
+            <h3>MagSafe &amp; wireless</h3>
+            <p>MagSafe chargers, mounts and grips, plus Qi wireless charging pads.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=chargers#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=chargers#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></div>
+            <h3>Audio</h3>
+            <p>Wireless earbuds, over-ear Bluetooth headphones, wired earphones and adapters.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=audio#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=audio#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge icon-badge--cyan tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></div>
+            <h3>Power banks</h3>
+            <p>Slim, MagSafe, wireless and high-capacity travel banks.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=power#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=power#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="card cat-card" data-tilt="8">
+            <div class="icon-badge icon-badge--pink tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+            <h3>Accessories</h3>
+            <p>Grips, ring stands, car mounts, cleaning kits and Samsung DeX cables.</p>
+            <div class="row">
+              <a class="link-arrow" href="store-iphone.html?cat=accessories#catalog">iPhone <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" href="store-samsung.html?cat=accessories#catalog">Samsung <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-        <div class="footer-top">
-            <div>
-                <a href="index.html" class="nav-logo"><svg width="26" height="15" viewBox="0 0 72 38" fill="none">
-                        <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.75)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                        <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1" />
-                        <circle cx="36" cy="4" r="3" fill="rgba(220,190,255,1)" />
-                        <circle cx="4" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
-                        <circle cx="68" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
-                    </svg>
-                    <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-                </a>
-                <p class="footer-brand-desc">Brockville's premium tech repair studio. Phones, laptops, consoles — fixed fast, done right.</p>
-                <p class="footer-tagline">Your Device. Elevated.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Services</h4>
-                <ul>
-                    <li><a href="services.html">Phone Repair</a></li>
-                    <li><a href="services.html">Laptop Repair</a></li>
-                    <li><a href="services.html">Console Repair</a></li>
-                    <li><a href="services.html">Data Recovery</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Store</h4>
-                <ul>
-                    <li><a href="store-iphone.html">iPhone Store</a></li>
-                    <li><a href="store-samsung.html">Samsung Store</a></li>
-                    <li><a href="custom-cases.html">Custom Cases</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="booking.html">Book a Repair</a></li>
-                    <li><a href="contact.html">Find Us</a></li>
-                </ul>
-            </div>
+    <!-- ============ FITTED IN STORE ============ -->
+    <section class="section" aria-labelledby="fit-title">
+      <div class="container split">
+        <div>
+          <span class="eyebrow" data-reveal>Fitted for you</span>
+          <h2 class="h2" id="fit-title" data-split>Need it fitted? <span class="grad-text">We'll install it.</span></h2>
+          <p class="lead" data-reveal>We install screen protectors in store, so you get edge-to-edge glass with no bubbles, dust or crooked edges.</p>
+          <ul class="check-list mt-2" data-stagger=".08">
+            <li><strong>Exact fit.</strong> Glass and cases cut for your specific model and variant.</li>
+            <li><strong>Ask first.</strong> Tap <em>Ask about this</em> on any item and we'll confirm stock and price.</li>
+            <li><strong>Pick up or ship.</strong> Collect in Brockville, or ask us about shipping.</li>
+          </ul>
+          <div class="row mt-3" data-reveal>
+            <a class="btn btn--primary" href="store-iphone.html?cat=screen#catalog" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>iPhone screen protectors</a>
+            <a class="btn btn--ghost" href="store-samsung.html?cat=screen#catalog" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Galaxy screen protectors</a>
+          </div>
         </div>
-        <div class="footer-bottom">
-            <div class="footer-copy">© 2025 <span>NM Wireless</span>. All rights reserved. Brockville, ON.</div>
-            <div class="footer-copy"><span>Your Device. Elevated.</span></div>
+        <div class="card card--feature card--highlight fit-card" data-reveal="right" data-tilt="6">
+          <div class="icon-badge tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></div>
+          <h3>Visit the studio</h3>
+          <p>92 King St West, Brockville. Walk in any day of the week.</p>
+          <p class="mt-1"><span class="open-status" data-open-status>Open Mon – Sat</span></p>
+          <ul class="info-list">
+            <li data-days="1-5"><b>Mon – Fri</b><span>9AM – 6PM</span></li>
+            <li data-days="6"><b>Saturday</b><span>9AM – 3PM</span></li>
+            <li data-days="0"><b>Sunday</b><span>Closed</span></li>
+          </ul>
+          <div class="row mt-2">
+            <a class="btn btn--ghost btn--sm" href="contact.html#visit"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+            <a class="btn btn--ghost btn--sm" href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+            <a class="btn btn--ghost btn--sm" href="sms:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Text</a>
+          </div>
         </div>
-    </footer>
-    <script>
-        window.addEventListener('scroll', () => { const n = document.getElementById('nav'); if (n) n.classList.toggle('scrolled', scrollY > 60); });
-        function toggleMobile() { const links = document.querySelector('.nav-links'); const btn = document.getElementById('hamburger'); links.classList.toggle('open'); btn.classList.toggle('open', links.classList.contains('open')); }
-        document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => { document.querySelector('.nav-links').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }); });
-        const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .08 });
-        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-    </script>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal="zoom">
+          <span class="eyebrow">Questions? Ask a real person</span>
+          <h2 class="h2">Looking for something <span class="grad-text">specific?</span></h2>
+          <p class="lead">Don't see your model or the exact item you want? Call, text or email and we'll tell you what we can get for you.</p>
+          <div class="row">
+            <a class="btn btn--light btn--lg" href="tel:+16135721015" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (613) 572-1015</a>
+            <a class="btn btn--ghost btn--lg" href="contact.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Message us</a>
+            <a class="btn btn--ghost btn--lg" href="contact.html#visit" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Visit the studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (shared — keep identical on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">NM</span><span>NM Wireless<small>Repair Studio</small></span></a>
+          <p>Phones, tablets, laptops and consoles repaired fast and done right, in Brockville or by mail from anywhere in Canada.</p>
+          <div class="row mt-2">
+            <a class="btn btn--primary btn--sm" href="mail-in.html">Mail-in repair</a>
+            <a class="btn btn--ghost btn--sm" href="booking.html">Book</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Repair</h4>
+          <ul>
+            <li><a href="mail-in.html">Mail-in repair</a></li>
+            <li><a href="booking.html">Book an appointment</a></li>
+            <li><a href="services.html#phone">Phone &amp; tablet repair</a></li>
+            <li><a href="services.html#laptop">Laptop repair</a></li>
+            <li><a href="services.html#console">Console repair</a></li>
+            <li><a href="services.html#data">Data recovery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="parts.html">Replacement parts</a></li>
+            <li><a href="store.html">Accessories</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit &amp; contact</h4>
+          <address>
+            92 King St West<br>Brockville, ON K6V 3P9<br>Canada<br>
+            <a href="tel:+16135721015">(613) 572-1015</a><br>
+            <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>
+          </address>
+          <ul class="info-list small mt-1">
+            <li data-days="1-5"><b>Mon – Fri</b><span>9AM – 6PM</span></li>
+            <li data-days="6"><b>Saturday</b><span>9AM – 3PM</span></li>
+            <li data-days="0"><b>Sunday</b><span>Closed</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> NM Wireless. All rights reserved. Brockville, Ontario.</span>
+        <span>Your device. Fixed right.</span>
+        <span class="footer-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+        <span class="footer-credit">Aerial imagery: DRAPE 2024 © King’s Printer for Ontario, 2024. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario" target="_blank" rel="noopener">Open Government Licence – Ontario</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile quick-action bar (shared) -->
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <a href="mail-in.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Mail-in</a>
+    <a class="is-primary" href="booking.html"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book</a>
+  </nav>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="assets/js/aerialmap.js" defer></script>
 </body>
 </html>

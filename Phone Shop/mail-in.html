@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail-In Repair from Anywhere in Canada · NM Wireless</title>
+  <meta name="description" content="Mail your phone, tablet, laptop or game console to NM Wireless from anywhere in Canada. Free diagnosis, a quote before any work, no fix no fee, and your device shipped back to your door.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='.6' stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%230ea5c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mail-In Repair · NM Wireless">
+  <meta property="og:description" content="Ship your device in from anywhere in Canada. Free diagnosis, a quote before any work, and it comes back to your door fixed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* mail-in.html — page-specific layout helpers (design-system variables only) */
+    #mi-postal { text-transform: uppercase; }
+    .aside-steps { list-style: none; counter-reset: as; display: grid; gap: 14px; margin-top: 1rem; }
+    .aside-steps li { counter-increment: as; position: relative; padding-left: 40px; color: var(--text-2); font-size: .94rem; }
+    .aside-steps li::before { content: counter(as); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #0b0b14; font: 700 .75rem/1 var(--font-display); }
+    .aside-steps b { color: var(--text); font-weight: 600; }
+    .ship-label--sm { padding: 20px 22px; }
+    .ship-label--sm address { font-size: 1rem; }
+    .ship-label--sm .barcode { height: 30px; }
+    .ship-label-note { margin-top: 14px; font-family: var(--font-body); font-size: .85rem; line-height: 1.5; color: #45434f; }
+    .ship-label-note b { color: #14131a; white-space: nowrap; }
+    .edit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: .85rem; color: var(--muted); }
+    .form-success .ref-label { margin-top: 1.4rem; }
+    .form-success .ref-code { margin-top: .5rem; }
+    .success-next { max-width: 480px; margin: 2.2rem auto 0; padding: 22px 24px; text-align: left; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+    .success-next h4 { font-size: 1.05rem; margin-bottom: .9rem; }
+    .success-next a { color: var(--violet-2); text-decoration: underline; text-underline-offset: 3px; }
+    /* Selected choice cards: keep the fill dark so the gradient only draws the border (the shared rule's translucent
+       padding-box layer let the border gradient flood the whole card and washed out the small text). */
+    .chips--cards .chip input:checked + span { background: linear-gradient(160deg, rgba(139, 92, 246, 0.26), rgba(34, 211, 238, 0.09)) padding-box, linear-gradient(#16141f, #16141f) padding-box, var(--grad) border-box; }
+    .chips--cards .chip input:checked + span small { color: var(--text-2); }
+    /* Success: drop-off customers get studio directions instead of shipping steps (the form keeps its values) */
+    .success-next--dropoff { display: none; }
+    .split--form:has(#mi-send option[value="dropoff"]:checked) .success-next--ship { display: none; }
+    .split--form:has(#mi-send option[value="dropoff"]:checked) .success-next--dropoff { display: block; }
+
+    /* Hero: the shipping box on a lit 3D pedestal */
+    @media (min-width: 961px) { .page-hero .h1 { font-size: clamp(3rem, 4.5vw, 4.15rem); } }
+    /* Four hero badges: a tidy 2 x 2 block instead of three plus one orphan */
+    @media (min-width: 961px) { .page-hero .hero-badges { display: grid; grid-template-columns: repeat(2, max-content); } }
+    .mi-stage { --box-s: clamp(172px, 14.8vw, 212px); min-height: clamp(500px, 42vw, 600px); }
+    .mi-stage .box3d-orbit { width: calc(var(--box-s) * 2); height: calc(var(--box-s) * 2); border-color: rgba(184, 127, 255, 0.22); }
+    .mi-halo { position: absolute; left: 50%; top: 50%; width: calc(var(--box-s) * 2.9); height: calc(var(--box-s) * 2.9); margin: calc(var(--box-s) * -1.45); border-radius: 50%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(139, 92, 246, 0.42), rgba(109, 40, 217, 0.18) 45%, rgba(34, 211, 238, 0.07) 68%, transparent);
+      transform: translateZ(-360px) scale(1.33); filter: blur(10px); animation: mi-breathe 7s ease-in-out infinite; }
+    @keyframes mi-breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+    .mi-floor { position: absolute; left: 50%; top: 50%; width: calc(var(--box-s) * 1.9); height: calc(var(--box-s) * 1.9); margin: calc(var(--box-s) * -0.95); border-radius: 50%; pointer-events: none;
+      transform: translateY(calc(var(--box-s) * 0.74)) rotateX(76deg);
+      background: radial-gradient(closest-side, rgba(196, 161, 255, 0.5), rgba(139, 92, 246, 0.28) 34%, rgba(34, 211, 238, 0.1) 62%, transparent 74%); }
+    .mi-floor::before { content: ""; position: absolute; inset: 21%; border-radius: 50%; border: 2px solid rgba(214, 190, 255, 0.75); box-shadow: 0 0 22px rgba(139, 92, 246, 0.85), inset 0 0 22px rgba(139, 92, 246, 0.5); }
+    .mi-floor::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; animation: spin 7s linear infinite;
+      background: conic-gradient(from 0deg, transparent 0 4%, rgba(34, 211, 238, 0.95) 12%, transparent 22% 50%, rgba(196, 161, 255, 0.95) 62%, transparent 72%);
+      -webkit-mask: radial-gradient(closest-side, transparent 95%, #000 96.5%, #000 99%, transparent 100%); mask: radial-gradient(closest-side, transparent 95%, #000 96.5%, #000 99%, transparent 100%); }
+    .mi-floor i { position: absolute; inset: 21%; border-radius: 50%; border: 1px solid rgba(184, 127, 255, 0.6); opacity: 0; animation: mi-ripple 4.2s cubic-bezier(.2, .7, .3, 1) infinite; }
+    .mi-floor i + i { animation-delay: -2.1s; border-color: rgba(34, 211, 238, 0.55); }
+    @keyframes mi-ripple { 0% { transform: scale(.7); opacity: 0; } 20% { opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+    .mi-sparks { position: absolute; inset: 0; pointer-events: none; }
+    .mi-sparks i { position: absolute; left: var(--x); bottom: var(--y); width: var(--d, 4px); height: var(--d, 4px); border-radius: 50%; background: #e9dcff; box-shadow: 0 0 10px 2px rgba(184, 127, 255, 0.85); opacity: 0; animation: mi-rise var(--t, 6s) ease-in var(--dl, 0s) infinite; }
+    .mi-sparks i:nth-child(1) { --x: 30%; --y: 22%; --t: 6.5s; }
+    .mi-sparks i:nth-child(2) { --x: 64%; --y: 20%; --t: 5.4s; --dl: -2s; --d: 3px; }
+    .mi-sparks i:nth-child(3) { --x: 42%; --y: 18%; --t: 7.2s; --dl: -4s; background: #cffafe; box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.8); }
+    .mi-sparks i:nth-child(4) { --x: 72%; --y: 30%; --t: 6s; --dl: -1s; --d: 5px; }
+    .mi-sparks i:nth-child(5) { --x: 22%; --y: 34%; --t: 5.8s; --dl: -3.2s; --d: 3px; background: #cffafe; box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.8); }
+    .mi-sparks i:nth-child(6) { --x: 55%; --y: 16%; --t: 6.8s; --dl: -5s; }
+    .mi-sparks i:nth-child(7) { --x: 80%; --y: 44%; --t: 7.5s; --dl: -2.6s; --d: 3px; }
+    .mi-sparks i:nth-child(8) { --x: 16%; --y: 50%; --t: 6.2s; --dl: -4.4s; --d: 3px; }
+    @keyframes mi-rise { 0% { transform: translate3d(0, 0, 40px); opacity: 0; } 15% { opacity: .95; } 100% { transform: translate3d(10px, -190px, 40px); opacity: 0; } }
+    .page-hero .float-chip--a { top: 0; left: 0; }
+    .page-hero .float-chip--b { bottom: 0; right: 0; }
+    @media (max-width: 960px) {
+      .mi-stage { --box-s: 172px; min-height: 500px; }
+      .sticky-aside .ship-label--sm { display: none; } /* the full ship-to label + route map is right below */
+    }
+    @media (max-width: 640px) {
+      .form-progress { gap: 5px; }
+      .form-progress li { font-size: .6rem; letter-spacing: .02em; }
+      .mi-stage { --box-s: 138px; min-height: 430px; }
+      .page-hero .float-chip--a { top: 0; }
+      .page-hero .float-chip--b { bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mi-halo, .mi-floor::after { animation: none !important; }
+      .mi-floor i, .mi-sparks { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER (shared — keep identical on every page) ============ -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="NM Wireless — home">
+        <span class="brand-mark" aria-hidden="true">NM</span>
+        <span>NM Wireless<small>Repair Studio</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mail-in.html">Mail-In Repair<span class="nav-new">New</span></a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="parts.html">Parts</a></li>
+        <li><a href="store.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:+16135721015" aria-label="Call (613) 572-1015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="nav-phone-text">(613) 572-1015</span></a>
+        <a class="btn btn--primary btn--sm" href="booking.html" data-magnetic>Book Appointment</a>
+        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero">
+      <div class="orb orb--violet" aria-hidden="true"></div>
+      <div class="orb orb--cyan" aria-hidden="true"></div>
+      <div class="container page-hero-grid">
+        <div>
+          <ol class="breadcrumb" data-reveal>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Mail-in repair</li>
+          </ol>
+          <span class="eyebrow" data-reveal>Mail-in repair · Canada-wide</span>
+          <h1 class="h1" data-split>Ship it in. <span class="grad-text">Get it back fixed.</span></h1>
+          <p class="lead" data-reveal data-delay=".35">Not near Brockville? Send us your phone, tablet, laptop or console from anywhere in Canada. We diagnose it for free, send you a quote, and only repair it once you say yes. Then it comes straight back to your door.</p>
+          <div class="hero-actions" data-reveal data-delay=".5">
+            <a class="btn btn--primary btn--lg" href="#start" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start my mail-in request</a>
+            <a class="btn btn--ghost btn--lg" href="#how">How it works</a>
+          </div>
+          <div class="hero-badges" data-reveal data-delay=".65">
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Free diagnosis</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Quote before any work</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No fix, no fee</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Repair guarantee</span>
+          </div>
+        </div>
+
+        <div class="box3d-stage mi-stage" data-reveal="zoom" data-delay=".2" data-tilt="12" aria-hidden="true">
+          <div class="mi-halo"></div>
+          <div class="mi-floor"><i></i><i></i></div>
+          <div class="box3d-orbit"></div>
+          <div class="mi-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="box3d">
+            <div class="box3d__face box3d__face--front"><div class="box3d__label">NM WIRELESS<br>MAIL-IN REPAIR<i></i></div></div>
+            <div class="box3d__face box3d__face--back"></div>
+            <div class="box3d__face box3d__face--right"><div class="box3d__label">NM WIRELESS<br>MAIL-IN REPAIR<i></i></div></div>
+            <div class="box3d__face box3d__face--left"></div>
+            <div class="box3d__face box3d__face--top"></div>
+            <div class="box3d__face box3d__face--bottom"></div>
+          </div>
+          <div class="box3d-shadow"></div>
+          <div class="float-chip float-chip--a"><span class="fc-icon"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Coast to coast</b><small>Ship from anywhere in Canada</small></span></div>
+          <div class="float-chip float-chip--b"><span class="fc-icon"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>You approve first</b><small>Nothing happens without a yes</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section section--alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>How mail-in works</span>
+          <h2 class="h2" data-split>Five steps. <span class="grad-text">Zero guesswork.</span></h2>
+          <p class="lead" data-reveal>The same technicians, parts and guarantee as our Brockville studio. The only difference is the trip in the mail.</p>
+        </div>
+        <div class="steps steps--5" data-stagger=".12">
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></div>
+            <h3>Request online</h3>
+            <p>Fill in the short form below. You get a reference number and a printable packing slip.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg></div>
+            <h3>Pack it safely</h3>
+            <p>Back up, remove your SIM and case, and pad the device well in a sturdy box with the slip inside.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></div>
+            <h3>Ship it</h3>
+            <p>Send it with any carrier you like, using a tracked service. Keep your tracking number.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3>Free diagnosis &amp; quote</h3>
+            <p>We inspect it and send you a clear quote. Nothing happens until you approve it.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></div>
+            <h3>Fixed &amp; shipped back</h3>
+            <p>We repair it, test it and ship it back to your door. Return shipping is confirmed with your quote.</p>
+          </div>
+        </div>
+        <div class="row row--center mt-3" data-reveal>
+          <a class="btn btn--primary btn--lg" href="#start" data-magnetic>Start my mail-in request <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#packing">Packing guide</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT YOU CAN SEND ============ -->
+    <section class="section section-glow">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>What you can send</span>
+          <h2 class="h2" data-split>If it powers on, <span class="grad-text">it can ship in.</span></h2>
+          <p class="lead" data-reveal>Phones, tablets, laptops, consoles and controllers. Not sure if yours qualifies? Ask us before you ship.</p>
+        </div>
+        <div class="grid grid-3" data-stagger=".1">
+          <article class="card" data-tilt="8">
+            <div class="icon-badge tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg></div>
+            <h3>Phones</h3>
+            <p>Screens, batteries, charging ports, cameras, speakers and mics, back glass, water damage and software restores.</p>
+            <div class="tag-list"><span class="tag">iPhone</span><span class="tag">Samsung</span><span class="tag">Google Pixel</span><span class="tag">OnePlus</span><span class="tag">Motorola</span><span class="tag">LG</span></div>
+          </article>
+          <article class="card" data-tilt="8">
+            <div class="icon-badge icon-badge--cyan tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-tablet"/></svg></div>
+            <h3>Tablets</h3>
+            <p>Cracked glass and displays, worn-out batteries, charging ports and software problems.</p>
+            <div class="tag-list"><span class="tag">iPad</span><span class="tag">Samsung Galaxy Tab</span><span class="tag">Other tablets</span></div>
+          </article>
+          <article class="card" data-tilt="8">
+            <div class="icon-badge icon-badge--green tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg></div>
+            <h3>Laptops</h3>
+            <p>Screens, keyboards, charging ports, RAM and SSD upgrades, fans and cooling, motherboard diagnostics and OS recovery.</p>
+            <div class="tag-list"><span class="tag">MacBook</span><span class="tag">Dell</span><span class="tag">HP</span><span class="tag">Lenovo</span><span class="tag">ASUS</span><span class="tag">Surface</span></div>
+          </article>
+          <article class="card" data-tilt="8">
+            <div class="icon-badge icon-badge--pink tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg></div>
+            <h3>Game consoles &amp; controllers</h3>
+            <p>HDMI ports, disc drives, overheating and fans, hard drives, Wi-Fi and Bluetooth, firmware, plus controller stick drift and buttons.</p>
+            <div class="tag-list"><span class="tag">PS5</span><span class="tag">PS4</span><span class="tag">Xbox Series X|S</span><span class="tag">Xbox One</span><span class="tag">Switch</span></div>
+          </article>
+          <article class="card" data-tilt="8">
+            <div class="icon-badge icon-badge--amber tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-database"/></svg></div>
+            <h3>Data recovery &amp; everything else</h3>
+            <p>Photos and files from dead or water-damaged phones and laptops, USB drives, hard drives and SD cards. Something else? Ask us first.</p>
+            <a class="link-arrow" href="sms:+16135721015">Text us a photo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card card--highlight" data-tilt="8">
+            <span class="pill">Every mail-in</span>
+            <h3>Free diagnosis, quote first</h3>
+            <ul class="check-list mt-1">
+              <li>Free diagnosis on every device</li>
+              <li>A clear quote before any work</li>
+              <li>No fix, no fee</li>
+              <li>OEM and OEM-grade parts</li>
+            </ul>
+            <a class="link-arrow" href="#start">Start my request <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAIL-IN FORM ============ -->
+    <section class="section section--alt" id="start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Mail-in request · 2 min</span>
+          <h2 class="h2" id="start-title" data-split>Start your <span class="grad-text">mail-in repair.</span></h2>
+          <p class="lead" data-reveal>Tell us about the device and where to send it back. You'll get a reference number and a packing slip to print.</p>
+        </div>
+        <div class="split split--top split--form">
+          <div class="form-card" data-reveal="left">
+            <form data-form="mailin" data-subject="Mail-In Repair Request" data-stepper novalidate>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+              <ol class="form-progress">
+                <li>Device</li>
+                <li>Issue</li>
+                <li>Address</li>
+                <li>Shipping</li>
+                <li>Review</li>
+              </ol>
+
+              <!-- STEP 1: Device -->
+              <div class="form-step">
+                <h3 class="form-step-title">What are you sending?</h3>
+                <p class="form-step-sub">Pick the device type and tell us the make and model.</p>
+                <div class="form-grid">
+                  <div class="field field--full chips-field">
+                    <span class="field-label">Device type<span class="req">*</span></span>
+                    <div class="chips chips--cards chips--5">
+                      <label class="chip"><input type="radio" name="device" value="phone" data-text="Phone" required><span><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>Phone<small>iPhone, Android</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="tablet" data-text="Tablet"><span><svg class="i" aria-hidden="true"><use href="#i-tablet"/></svg>Tablet<small>iPad, Galaxy Tab</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="laptop" data-text="Laptop"><span><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg>Laptop<small>MacBook, Windows</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="console" data-text="Console or controller"><span><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg>Console<small>Or controller</small></span></label>
+                      <label class="chip"><input type="radio" name="device" value="other" data-text="Other"><span><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg>Other<small>Ask us</small></span></label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="mi-brand">Brand</label>
+                    <input id="mi-brand" name="brand" type="text" list="mi-brand-list" placeholder="e.g. Apple, Samsung, Sony" autocomplete="off">
+                    <datalist id="mi-brand-list">
+                      <option value="Apple"></option>
+                      <option value="Samsung"></option>
+                      <option value="Google"></option>
+                      <option value="OnePlus"></option>
+                      <option value="Motorola"></option>
+                      <option value="LG"></option>
+                      <option value="Sony PlayStation"></option>
+                      <option value="Microsoft Xbox"></option>
+                      <option value="Microsoft Surface"></option>
+                      <option value="Nintendo"></option>
+                      <option value="Dell"></option>
+                      <option value="HP"></option>
+                      <option value="Lenovo"></option>
+                      <option value="ASUS"></option>
+                      <option value="Acer"></option>
+                    </datalist>
+                  </div>
+                  <div class="field">
+                    <label for="mi-model">Model<span class="req">*</span></label>
+                    <input id="mi-model" name="model" type="text" required placeholder="e.g. iPhone 13 Pro, PS5" autocomplete="off" data-error="Tell us the model — your best guess is fine.">
+                  </div>
+                  <div class="field field--full">
+                    <label for="mi-serial">Serial number / IMEI</label>
+                    <input id="mi-serial" name="serial" type="text" placeholder="Optional" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="mi-serial-hint">
+                    <span class="hint" id="mi-serial-hint">Optional. Helps us identify your device when it arrives.</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <span class="form-note">Step 1 of 5</span>
+                  <button type="button" class="btn btn--primary" data-step-next>Next: the issue <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+
+              <!-- STEP 2: Issue -->
+              <div class="form-step">
+                <h3 class="form-step-title">What's wrong with it?</h3>
+                <p class="form-step-sub">A rough idea is fine. We confirm everything with a free diagnosis.</p>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="mi-issue">Main issue<span class="req">*</span></label>
+                    <select id="mi-issue" name="issue" required data-error="Choose the closest match, or pick “Other”.">
+                      <option value="">Select the main issue</option>
+                      <option value="screen">Cracked or broken screen</option>
+                      <option value="battery">Battery drains fast or swells</option>
+                      <option value="no-power">Won't turn on or won't charge</option>
+                      <option value="charging-port">Charging port</option>
+                      <option value="water">Water or liquid damage</option>
+                      <option value="camera">Camera</option>
+                      <option value="audio">Speaker or microphone</option>
+                      <option value="buttons">Buttons</option>
+                      <option value="back-glass">Back glass</option>
+                      <option value="software">Software, freezing or boot loop</option>
+                      <option value="data">Data recovery</option>
+                      <option value="hdmi">HDMI port (console)</option>
+                      <option value="overheating">Overheating or loud fan</option>
+                      <option value="drift">Controller stick drift</option>
+                      <option value="other">Other / not sure</option>
+                    </select>
+                  </div>
+                  <div class="field field--full">
+                    <label for="mi-details">Describe the problem<span class="req">*</span></label>
+                    <textarea id="mi-details" name="details" required placeholder="What happened, when it started, and anything you've already tried." data-error="A sentence or two helps us prepare the right parts." maxlength="1000"></textarea>
+                  </div>
+                  <div class="field field--full chips-field">
+                    <span class="field-label">Has it been opened or repaired before?<span class="req">*</span></span>
+                    <div class="chips">
+                      <label class="chip"><input type="radio" name="prior_repair" value="no" data-text="Never opened" required><span>No</span></label>
+                      <label class="chip"><input type="radio" name="prior_repair" value="yes" data-text="Yes, opened or repaired before"><span>Yes</span></label>
+                      <label class="chip"><input type="radio" name="prior_repair" value="unsure" data-text="Not sure"><span>Not sure</span></label>
+                    </div>
+                  </div>
+                  <div class="field field--full" data-show-when="device=console">
+                    <label for="mi-console-items">What are you sending?<span class="req">*</span></label>
+                    <select id="mi-console-items" name="console_items" required>
+                      <option value="">Select one</option>
+                      <option value="console">Console only</option>
+                      <option value="controllers">Controller(s) only</option>
+                      <option value="both">Console and controller(s)</option>
+                    </select>
+                    <span class="hint">Fixing controller drift? You only need to send the controller.</span>
+                  </div>
+                  <div class="field--full callout callout--warn">
+                    <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>
+                    <div><strong>Never send your passcode by email or in the box.</strong> If we need it to test the repair, we'll ask you directly.</div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn--ghost" data-step-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+                  <button type="button" class="btn btn--primary" data-step-next>Next: your address <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+
+              <!-- STEP 3: You & return address -->
+              <div class="form-step">
+                <h3 class="form-step-title">You &amp; your return address</h3>
+                <p class="form-step-sub">Where should we send it back? We'll also use these details to send your quote.</p>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="mi-first">First name<span class="req">*</span></label>
+                    <input id="mi-first" name="first_name" type="text" required autocomplete="given-name">
+                  </div>
+                  <div class="field">
+                    <label for="mi-last">Last name<span class="req">*</span></label>
+                    <input id="mi-last" name="last_name" type="text" required autocomplete="family-name">
+                  </div>
+                  <div class="field">
+                    <label for="mi-email">Email<span class="req">*</span></label>
+                    <input id="mi-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" data-error="Enter a valid email address.">
+                  </div>
+                  <div class="field">
+                    <label for="mi-phone">Phone<span class="req">*</span></label>
+                    <input id="mi-phone" name="phone" type="tel" pattern="\D*(\d\D*){10,15}" required autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" data-error="Enter a 10-digit phone number we can call or text, e.g. 613 555 0123.">
+                  </div>
+                  <div class="field field--full">
+                    <label for="mi-street">Street address<span class="req">*</span></label>
+                    <input id="mi-street" name="street" type="text" required autocomplete="address-line1" placeholder="Street, apartment or unit">
+                  </div>
+                  <div class="field">
+                    <label for="mi-city">City / town<span class="req">*</span></label>
+                    <input id="mi-city" name="city" type="text" required autocomplete="address-level2">
+                  </div>
+                  <div class="field">
+                    <label for="mi-province">Province / territory<span class="req">*</span></label>
+                    <select id="mi-province" name="province" required autocomplete="address-level1">
+                      <option value="">Select</option>
+                      <option value="AB">Alberta</option>
+                      <option value="BC">British Columbia</option>
+                      <option value="MB">Manitoba</option>
+                      <option value="NB">New Brunswick</option>
+                      <option value="NL">Newfoundland and Labrador</option>
+                      <option value="NS">Nova Scotia</option>
+                      <option value="NT">Northwest Territories</option>
+                      <option value="NU">Nunavut</option>
+                      <option value="ON">Ontario</option>
+                      <option value="PE">Prince Edward Island</option>
+                      <option value="QC">Quebec</option>
+                      <option value="SK">Saskatchewan</option>
+                      <option value="YT">Yukon</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="mi-postal">Postal code<span class="req">*</span></label>
+                    <input id="mi-postal" name="postal" type="text" required autocomplete="postal-code" autocapitalize="characters" maxlength="7" placeholder="A1A 1A1" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]" data-error="Enter a valid postal code, e.g. A1A 1A1">
+                  </div>
+                  <div class="field">
+                    <label for="mi-country">Country</label>
+                    <input id="mi-country" name="country" type="text" value="Canada" readonly autocomplete="country-name">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn--ghost" data-step-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+                  <button type="button" class="btn btn--primary" data-step-next>Next: shipping <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+
+              <!-- STEP 4: Shipping & consent -->
+              <div class="form-step">
+                <h3 class="form-step-title">Shipping &amp; consent</h3>
+                <p class="form-step-sub">How it's getting to us, how you'd like it back, and how we should reach you.</p>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="mi-send">How will you send it?<span class="req">*</span></label>
+                    <select id="mi-send" name="send_method" required>
+                      <option value="">Select a carrier</option>
+                      <option value="canada-post">Canada Post</option>
+                      <option value="purolator">Purolator</option>
+                      <option value="ups">UPS</option>
+                      <option value="fedex">FedEx</option>
+                      <option value="dropoff">Drop off in person instead</option>
+                      <option value="unsure">Not sure yet</option>
+                    </select>
+                  </div>
+                  <div class="field--full callout" data-show-when="send_method=dropoff">
+                    <svg class="i" aria-hidden="true"><use href="#i-store"/></svg>
+                    <div><strong>Dropping it off?</strong> You're welcome at 92 King St West, Brockville, during opening hours, and you pick it up from the studio once it's fixed, so there's nothing to ship either way. You can also <a class="link-arrow" href="booking.html">book a time</a> so we're ready for you.</div>
+                  </div>
+                  <div class="field field--full chips-field" data-show-when="send_method=|canada-post|purolator|ups|fedex|unsure">
+                    <span class="field-label">Return shipping<span class="req">*</span></span>
+                    <div class="chips chips--cards chips--2">
+                      <label class="chip"><input type="radio" name="return_shipping" value="standard" data-text="Standard (cost confirmed with quote)" required><span><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Standard<small>Cost confirmed with your quote</small></span></label>
+                      <label class="chip"><input type="radio" name="return_shipping" value="expedited" data-text="Expedited (cost confirmed with quote)"><span><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Expedited<small>Faster · cost confirmed with your quote</small></span></label>
+                    </div>
+                  </div>
+                  <div class="field field--full chips-field" data-show-when="send_method=|canada-post|purolator|ups|fedex|unsure">
+                    <span class="field-label">What's in the box?</span>
+                    <div class="chips">
+                      <label class="chip"><input type="checkbox" name="in_box" value="Device only"><span>Device only</span></label>
+                      <label class="chip"><input type="checkbox" name="in_box" value="Charger / cable"><span>Charger / cable</span></label>
+                      <label class="chip"><input type="checkbox" name="in_box" value="Case"><span>Case</span></label>
+                      <label class="chip"><input type="checkbox" name="in_box" value="Controller(s)"><span>Controller(s)</span></label>
+                      <label class="chip"><input type="checkbox" name="in_box" value="Other"><span>Other</span></label>
+                    </div>
+                  </div>
+                  <div class="field field--full chips-field">
+                    <span class="field-label">Best way to reach you<span class="req">*</span></span>
+                    <div class="chips">
+                      <label class="chip"><input type="radio" name="contact_pref" value="email" required><span><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</span></label>
+                      <label class="chip"><input type="radio" name="contact_pref" value="text"><span><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Text</span></label>
+                      <label class="chip"><input type="radio" name="contact_pref" value="call"><span><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</span></label>
+                    </div>
+                  </div>
+                  <div class="field field--full">
+                    <label class="check"><input type="checkbox" name="agree_backup" data-label="Data backed up / risk understood" required> <span>I've backed up my data, or I understand data may be lost during repair.<span class="req">*</span></span></label>
+                    <label class="check"><input type="checkbox" name="agree_terms" data-label="Agreed to quote &amp; return terms" required> <span>I understand NM Wireless will send a quote before any repair work, and the device will be returned once the repair is done or the quote is declined.<span class="req">*</span></span></label>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn--ghost" data-step-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+                  <button type="button" class="btn btn--primary" data-step-next>Review request <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+
+              <!-- STEP 5: Review -->
+              <div class="form-step">
+                <h3 class="form-step-title">Review &amp; submit</h3>
+                <p class="form-step-sub">Check everything looks right. You can jump back to any step.</p>
+                <ul class="summary-list" data-summary></ul>
+                <div class="edit-row">
+                  <span>Edit:</span>
+                  <button type="button" class="btn btn--ghost btn--sm" data-step-goto="0">Device</button>
+                  <button type="button" class="btn btn--ghost btn--sm" data-step-goto="1">Issue</button>
+                  <button type="button" class="btn btn--ghost btn--sm" data-step-goto="2">Address</button>
+                  <button type="button" class="btn btn--ghost btn--sm" data-step-goto="3">Shipping</button>
+                </div>
+                <p class="form-note mt-2">Submitting opens your email app with this request filled in, ready to send to nmwirelessinfo@gmail.com. You'll then get your reference number and a packing slip to print.</p>
+                <div class="form-actions">
+                  <button type="button" class="btn btn--ghost" data-step-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+                  <button type="submit" class="btn btn--primary btn--lg" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Submit &amp; get my packing slip</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success" data-form-success hidden>
+              <div class="success-parcel" data-success-parcel aria-hidden="true"></div>
+              <h3>Your mail-in request is ready</h3>
+              <p data-success-mode="mail">Your email app should have opened with everything filled in — just press <strong>Send</strong>. Nothing opened? Copy the details and email them to <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>, or call <a href="tel:+16135721015">(613) 572-1015</a>.</p>
+              <p data-success-mode="sent" hidden>Got it — we'll be in touch by your preferred contact method.</p>
+              <p class="small muted ref-label">Your reference number</p>
+              <div class="ref-code" data-ref></div>
+              <div class="row">
+                <button type="button" class="btn btn--primary" data-print-slip><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg>Print packing slip</button>
+                <button type="button" class="btn btn--ghost" data-resend>Open email again</button>
+                <button type="button" class="btn btn--ghost" data-copy-details>Copy details</button>
+                <button type="button" class="btn btn--ghost" data-form-reset>Start over</button>
+              </div>
+              <div class="success-next success-next--ship">
+                <h4>What to do next</h4>
+                <ul class="check-list">
+                  <li>Print the packing slip and put it <strong>inside</strong> the box.</li>
+                  <li>Write your reference number on the <strong>outside</strong> of the box.</li>
+                  <li>Ship it to the address in <a href="#ship-to">Ship to</a>, using a tracked service.</li>
+                  <li>Keep your tracking number until your device is back with you.</li>
+                </ul>
+              </div>
+              <div class="success-next success-next--dropoff">
+                <h4>Dropping it off instead</h4>
+                <ul class="check-list">
+                  <li>Bring your device to <strong>92 King St West, Brockville</strong>: Mon–Fri 9AM–6PM, Sat 9AM–3PM (closed Sunday).</li>
+                  <li>Bring the packing slip, or just give us your reference number.</li>
+                  <li>Want us ready for you? <a href="booking.html">Book a time</a>.</li>
+                  <li>We run the free diagnosis and give you a quote before any work.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sticky-aside" aria-label="Mail-in help" data-reveal="right">
+            <div class="card">
+              <h3>What happens next</h3>
+              <ol class="aside-steps">
+                <li><b>We confirm</b> your request by your preferred contact method.</li>
+                <li><b>You ship it</b> with the packing slip inside.</li>
+                <li><b>Free diagnosis</b> once it arrives, then a clear quote.</li>
+                <li><b>You approve</b> and we repair, test and ship it back to you.</li>
+              </ol>
+            </div>
+            <div class="ship-label ship-label--sm">
+              <address data-address="block">NM Wireless<br>92 King St West<br>Brockville, ON K6V 3P9<br>Canada</address>
+              <button type="button" class="btn btn--ghost btn--sm copy-btn" data-copy="address" aria-label="Copy shipping address"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+              <div class="barcode" aria-hidden="true"></div>
+            </div>
+            <div class="card">
+              <div class="aside-head">
+                <h3>Questions first?</h3>
+                <span class="open-status" data-open-status>Open Mon – Sat</span>
+              </div>
+              <div class="stack mt-1">
+                <a class="btn btn--ghost btn--block" href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (613) 572-1015</a>
+                <a class="btn btn--ghost btn--block" href="sms:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Text us a photo</a>
+                <a class="btn btn--ghost btn--block" href="mailto:nmwirelessinfo@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHIP TO ============ -->
+    <section class="section" id="ship-to">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow" data-reveal>Ship-to address</span>
+            <h2 class="h2" data-split>Where to <span class="grad-text">send it.</span></h2>
+            <p class="lead" data-reveal>Send your device to our Brockville studio with any carrier. Use a tracked service so you can follow it all the way to our bench.</p>
+            <ul class="check-list mt-2" data-stagger=".08">
+              <li>Put the printed packing slip <strong>inside</strong> the box.</li>
+              <li>Write your reference number on the <strong>outside</strong>.</li>
+              <li>Keep your tracking number until your device is back home.</li>
+            </ul>
+          </div>
+          <div data-reveal="flip">
+            <figure class="route-map" data-route-map aria-label="Parcels travelling from across Canada to our Brockville studio">
+              <div class="route-map__card">
+                <div class="ship-label" data-tilt="6">
+                  <address data-address="block">NM Wireless<br>92 King St West<br>Brockville, ON K6V 3P9<br>Canada</address>
+                  <button type="button" class="btn btn--ghost btn--sm copy-btn" data-copy="address" aria-label="Copy shipping address"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+                  <div class="barcode" aria-hidden="true"></div>
+                  <p class="ship-label-note">Write your reference number (e.g. <b>MI-7KQ2XA</b>) on the outside of the box.</p>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PACKING GUIDE ============ -->
+    <section class="section section--alt" id="packing">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Packing guide</span>
+          <h2 class="h2" data-split>Pack it like <span class="grad-text">it matters.</span></h2>
+          <p class="lead" data-reveal>A few minutes of packing keeps your device safe on the road and gets your repair started faster.</p>
+        </div>
+        <div class="grid grid-2" data-stagger=".12">
+          <article class="card card--feature" data-tilt="6">
+            <div class="icon-badge icon-badge--green tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h3 class="h3">Do</h3>
+            <ul class="check-list mt-1">
+              <li>Back up your data before you ship.</li>
+              <li>Remove your SIM card, memory card and case.</li>
+              <li>Include the charger only if the problem is charging or power.</li>
+              <li>Wrap the device in bubble wrap with at least 5 cm of padding on every side.</li>
+              <li>Use a sturdy box, not a padded envelope.</li>
+              <li>Ship with a tracked service, and consider insurance for valuable devices.</li>
+            </ul>
+          </article>
+          <article class="card card--feature" data-tilt="6">
+            <div class="icon-badge icon-badge--pink tilt-pop"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></div>
+            <h3 class="h3">Don't</h3>
+            <ul class="check-list x-list mt-1">
+              <li>Don't put your passcode in the box or in an email.</li>
+              <li>Don't ship it loose in an envelope.</li>
+              <li>Don't include accessories we don't need for the repair.</li>
+              <li>Don't ship a swollen battery without calling us first.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="callout callout--warn mt-3" data-reveal>
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div><strong>Swollen or damaged battery? Call before you ship.</strong> Carriers restrict shipping damaged lithium batteries. Call or text <a href="tel:+16135721015">(613) 572-1015</a> first and we'll tell you the safest way to get it to us.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-glow" id="faq">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Mail-in FAQ</span>
+          <h2 class="h2" data-split>Good questions, <span class="grad-text">straight answers.</span></h2>
+        </div>
+        <div class="faq" data-stagger=".06">
+          <details>
+            <summary>Where do I ship my device?</summary>
+            <div class="faq-body">
+              <p>To NM Wireless, 92 King St West, Brockville, ON K6V 3P9, Canada. The full address is in the <a class="link-arrow" href="#ship-to">Ship to</a> section, with a button to copy it.</p>
+              <p>Put the printed packing slip inside the box and write your reference number on the outside.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Do I have to pay anything before I ship?</summary>
+            <div class="faq-body">
+              <p>No. Diagnosis is free, and you don't pay for a repair until you've seen and approved the quote. You arrange shipping to us with the carrier of your choice; return shipping is confirmed with your quote.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How long does a mail-in repair take?</summary>
+            <div class="faq-body">
+              <p>It depends on the device, the repair and the parts it needs, plus shipping each way. We'll tell you what to expect with your quote, before any work starts.</p>
+              <p>Your quote comes by your preferred contact method: email, text or call.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if it can't be fixed?</summary>
+            <div class="faq-body">
+              <p>No fix, no fee: you don't pay for a repair we can't complete. We ship your device back to you, and we confirm the return shipping cost with you before it goes out.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Is my data safe?</summary>
+            <div class="faq-body">
+              <p>We handle every device with care, and most repairs don't touch your data. Any repair carries some risk, though, so please back up first. If recovering data is the goal, choose "Data recovery" as the issue so we know to protect it.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Should I include my passcode?</summary>
+            <div class="faq-body">
+              <p>No. Never write your passcode on a note in the box or send it by email. If we need it to test the repair, we'll ask you directly.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Should I insure my parcel? Is it tracked?</summary>
+            <div class="faq-body">
+              <p>Always use a tracked service, and consider adding insurance or a declared value for valuable devices. Keep your tracking number until your device is back. How we ship it back to you is confirmed with your quote.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I drop it off instead?</summary>
+            <div class="faq-body">
+              <p>Yes. Our studio is at 92 King St West, Brockville, open Mon–Fri 9AM–6PM and Sat 9AM–3PM (closed Sunday). <a class="link-arrow" href="booking.html">Book an appointment</a> so we're ready for you.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal="zoom">
+          <span class="eyebrow">Talk to a real person</span>
+          <h2 class="h2">Prefer to <span class="grad-text">talk first?</span></h2>
+          <p class="lead">Text us a photo of the damage or give us a call. We'll tell you whether mail-in makes sense for your device.</p>
+          <div class="row">
+            <a class="btn btn--light btn--lg" href="tel:+16135721015" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (613) 572-1015</a>
+            <a class="btn btn--ghost btn--lg" href="sms:+16135721015" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Text us</a>
+            <a class="btn btn--ghost btn--lg" href="mailto:nmwirelessinfo@gmail.com" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (shared — keep identical on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">NM</span><span>NM Wireless<small>Repair Studio</small></span></a>
+          <p>Phones, tablets, laptops and consoles repaired fast and done right, in Brockville or by mail from anywhere in Canada.</p>
+          <div class="row mt-2">
+            <a class="btn btn--primary btn--sm" href="mail-in.html">Mail-in repair</a>
+            <a class="btn btn--ghost btn--sm" href="booking.html">Book</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Repair</h4>
+          <ul>
+            <li><a href="mail-in.html">Mail-in repair</a></li>
+            <li><a href="booking.html">Book an appointment</a></li>
+            <li><a href="services.html#phone">Phone &amp; tablet repair</a></li>
+            <li><a href="services.html#laptop">Laptop repair</a></li>
+            <li><a href="services.html#console">Console repair</a></li>
+            <li><a href="services.html#data">Data recovery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="parts.html">Replacement parts</a></li>
+            <li><a href="store.html">Accessories</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit &amp; contact</h4>
+          <address>
+            92 King St West<br>Brockville, ON K6V 3P9<br>Canada<br>
+            <a href="tel:+16135721015">(613) 572-1015</a><br>
+            <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>
+          </address>
+          <ul class="info-list small mt-1">
+            <li data-days="1-5"><b>Mon – Fri</b><span>9AM – 6PM</span></li>
+            <li data-days="6"><b>Saturday</b><span>9AM – 3PM</span></li>
+            <li data-days="0"><b>Sunday</b><span>Closed</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> NM Wireless. All rights reserved. Brockville, Ontario.</span>
+        <span>Your device. Fixed right.</span>
+        <span class="footer-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+        <span class="footer-credit">Aerial imagery: DRAPE 2024 © King’s Printer for Ontario, 2024. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario" target="_blank" rel="noopener">Open Government Licence – Ontario</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile quick-action bar (shared) -->
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <a href="mail-in.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Mail-in</a>
+    <a class="is-primary" href="booking.html"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book</a>
+  </nav>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="assets/js/aerialmap.js" defer></script>
+</body>
+</html>

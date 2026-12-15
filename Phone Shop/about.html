@@ -1,981 +1,573 @@
-<!DOCTYPE html>
-<html lang="en">
-
+﻿<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About — NM Wireless</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Josefin+Sans:wght@100;200;300;400&family=Cormorant+Garamond:ital,wght@1,300&display=swap"
-        rel="stylesheet">
-    <style>
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --black: #F5F5F0;
-            --deep: #EEEDE8;
-            --card: #FFFFFF;
-            --card2: #F0EFE9;
-            --violet: #B87FFF;
-            --vglow: rgba(184, 127, 255, 0.12);
-            --white: #1A1A18;
-            --gray: #3A3A36;
-            --border: rgba(120, 80, 180, 0.18);
-        }
-
-        body {
-            background: var(--black);
-            color: var(--white);
-            font-family: 'Josefin Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 500;
-            padding: 1.2rem 3rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            background: rgba(245, 245, 240, 0.92);
-            backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--border);
-            transition: padding .3s;
-        }
-
-        nav.scrolled {
-            padding: .9rem 3rem;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            text-decoration: none;
-        }
-
-        .nav-logo-text {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: 1.1rem;
-            letter-spacing: .12em;
-            text-indent: .12em;
-            color: var(--white);
-        }
-
-        .nav-logo-text span {
-            color: rgba(184, 127, 255, .65);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.6rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            color: var(--gray);
-            text-decoration: none;
-            transition: color .2s;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--white);
-        }
-
-        .nav-links .nav-book {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--violet);
-            padding: .48rem 1.1rem;
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 2px;
-            white-space: nowrap;
-            transition: background .25s, color .25s, box-shadow .25s;
-        }
-
-        .nav-links .nav-book:hover {
-            background: var(--violet);
-            color: var(--black);
-            box-shadow: 0 0 28px rgba(184, 127, 255, .4);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 6px;
-            flex-shrink: 0;
-        }
-
-        .hamburger span {
-            width: 22px;
-            height: 1.5px;
-            background: #1A1A18;
-            display: block;
-            transition: transform .3s, opacity .3s;
-        }
-
-        .hero {
-            padding: 11rem 5rem 7rem;
-            position: relative;
-            overflow: hidden;
-            background: var(--deep);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hero-orb {
-            position: absolute;
-            width: 600px;
-            height: 400px;
-            top: 0;
-            right: -60px;
-            background: radial-gradient(ellipse, rgba(184, 127, 255, .15) 0%, transparent 70%);
-            pointer-events: none;
-            animation: breathe 6s ease-in-out infinite;
-        }
-
-        .hero-orb2 {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            bottom: -60px;
-            left: 10%;
-            background: radial-gradient(ellipse, rgba(120, 60, 220, .1) 0%, transparent 70%);
-            pointer-events: none;
-            animation: breathe 8s ease-in-out 2s infinite;
-        }
-
-        @keyframes breathe {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: .5;
-                transform: scale(1.1);
-            }
-        }
-
-        .hero-grid {
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(rgba(120, 80, 180, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 80, 180, .06) 1px, transparent 1px);
-            background-size: 80px 80px;
-            mask-image: radial-gradient(ellipse at 30% 40%, black 10%, transparent 70%);
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: .6rem;
-            margin-bottom: 2rem;
-            animation: fadeUp .7s ease both;
-        }
-
-        .breadcrumb a {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--gray);
-            text-decoration: none;
-            transition: color .2s;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--violet);
-        }
-
-        .breadcrumb-sep {
-            color: var(--border);
-            font-size: 1.06rem;
-        }
-
-        .breadcrumb-cur {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: var(--violet);
-        }
-
-        .hero-eyebrow {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .35em;
-            text-transform: uppercase;
-            color: var(--violet);
-            margin-bottom: 1.4rem;
-            display: flex;
-            align-items: center;
-            gap: .8rem;
-            animation: fadeUp .7s .1s ease both;
-        }
-
-        .hero-eyebrow::before {
-            content: '';
-            width: 20px;
-            height: 1px;
-            background: var(--violet);
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: clamp(2.8rem, 6vw, 6rem);
-            line-height: .95;
-            letter-spacing: .01em;
-            margin-bottom: 1.6rem;
-            animation: fadeUp .7s .2s ease both;
-        }
-
-        .hero-title em {
-            font-style: italic;
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(130, 60, 220, .7);
-        }
-
-        .hero-sub {
-            font-size: 1.06rem;
-            font-weight: 300;
-            color: #555250;
-            max-width: 420px;
-            line-height: 1.85;
-            letter-spacing: .04em;
-            animation: fadeUp .7s .3s ease both;
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .sec-label {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .3em;
-            text-transform: uppercase;
-            color: var(--violet);
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            margin-bottom: .8rem;
-        }
-
-        .sec-label::before {
-            content: '';
-            width: 18px;
-            height: 1px;
-            background: var(--violet);
-        }
-
-        .sec-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: clamp(1.8rem, 3.5vw, 3rem);
-            line-height: 1.05;
-            letter-spacing: .02em;
-        }
-
-        .btn-primary {
-            background: var(--violet);
-            color: var(--black);
-            padding: .85rem 2.2rem;
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.06rem;
-            font-weight: 400;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 0 30px rgba(184, 127, 255, .3);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 50px rgba(184, 127, 255, .5);
-        }
-
-        footer {
-            background: #E5E4DF;
-            border-top: 1px solid var(--border);
-            padding: 4rem 5rem 2.5rem;
-        }
-
-        .footer-top {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand-desc {
-            font-size: 1.02rem;
-            color: var(--gray);
-            font-weight: 300;
-            line-height: 1.8;
-            margin-top: .9rem;
-            max-width: 240px;
-        }
-
-        .footer-tagline {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.05rem;
-            color: rgba(184, 127, 255, .45);
-            margin-top: .5rem;
-        }
-
-        .footer-col h4 {
-            font-size: .92rem;
-            font-weight: 300;
-            letter-spacing: .25em;
-            text-transform: uppercase;
-            color: var(--violet);
-            margin-bottom: 1.3rem;
-        }
-
-        .footer-col ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: .65rem;
-        }
-
-        .footer-col a {
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 1.02rem;
-            font-weight: 300;
-            letter-spacing: .04em;
-            transition: color .2s;
-        }
-
-        .footer-col a:hover {
-            color: var(--white);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border);
-            padding-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-copy {
-            font-size: 1.06rem;
-            color: var(--gray);
-            font-weight: 300;
-            letter-spacing: .07em;
-        }
-
-        .footer-copy span {
-            color: var(--violet);
-        }
-
-        .float-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--violet);
-            color: var(--black);
-            padding: .85rem 1.8rem;
-            border-radius: 2px;
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: .94rem;
-            font-weight: 400;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            text-decoration: none;
-            z-index: 400;
-            box-shadow: 0 8px 32px rgba(184, 127, 255, .4);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .float-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 48px rgba(184, 127, 255, .6);
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity .65s ease, transform .65s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .story {
-            padding: 7rem 5rem;
-            background: var(--black);
-        }
-
-        .story-inner {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 7rem;
-            align-items: start;
-        }
-
-        .story-body {
-            font-size: 1.05rem;
-            color: var(--gray);
-            line-height: 1.9;
-            font-weight: 300;
-            margin-top: 1.2rem;
-        }
-
-        .story-body p {
-            margin-bottom: 1.2rem;
-        }
-
-        .story-quote {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.5rem;
-            color: var(--white);
-            line-height: 1.4;
-            border-left: 2px solid var(--violet);
-            padding-left: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .story-quote span {
-            color: var(--violet);
-        }
-
-        .values {
-            padding: 7rem 5rem;
-            background: var(--deep);
-            border-top: 1px solid var(--border);
-        }
-
-        .values-head {
-            margin-bottom: 4rem;
-        }
-
-        .values-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-        }
-
-        .value-card {
-            background: var(--card);
-            padding: 3rem 2.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: background .3s;
-        }
-
-        .value-card:hover {
-            background: var(--card2);
-        }
-
-        .value-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: var(--violet);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform .5s ease;
-        }
-
-        .value-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .value-icon {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-
-        .value-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            font-weight: 400;
-            letter-spacing: .03em;
-            margin-bottom: .8rem;
-        }
-
-        .value-desc {
-            font-size: 1.02rem;
-            color: var(--gray);
-            line-height: 1.8;
-            font-weight: 300;
-        }
-
-        .stats-section {
-            padding: 7rem 5rem;
-            background: var(--black);
-            border-top: 1px solid var(--border);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-        }
-
-        .stat-card {
-            background: var(--card);
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-
-        .stat-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            font-weight: 400;
-            line-height: 1;
-            color: var(--white);
-        }
-
-        .stat-unit {
-            font-size: 1.02rem;
-            color: var(--violet);
-            font-weight: 300;
-            letter-spacing: .12em;
-            display: inline;
-        }
-
-        .stat-label {
-            font-size: .94rem;
-            font-weight: 300;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            color: var(--gray);
-            margin-top: .7rem;
-        }
-
-        .mission {
-            padding: 7rem 5rem;
-            background: var(--deep);
-            border-top: 1px solid var(--border);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .mission-orb {
-            position: absolute;
-            width: 500px;
-            height: 300px;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(ellipse, rgba(184, 127, 255, .08) 0%, transparent 65%);
-            pointer-events: none;
-        }
-
-        .mission-quote {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: clamp(1.6rem, 3.5vw, 2.8rem);
-            font-weight: 400;
-            line-height: 1.3;
-            max-width: 700px;
-            margin: 0 auto 2.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .mission-quote span {
-            color: var(--violet);
-        }
-
-        .mission-attr {
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: .3em;
-            text-transform: uppercase;
-            color: var(--gray);
-            position: relative;
-            z-index: 1;
-        }
-
-        @media(max-width:900px) {
-
-            nav,
-            nav.scrolled {
-                padding: 1rem 1.5rem !important;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                display: none !important;
-                position: fixed;
-                top: 61px;
-                left: 0;
-                right: 0;
-                width: 100%;
-                flex-direction: column;
-                align-items: flex-start;
-                background: rgba(245, 245, 240, .98);
-                backdrop-filter: blur(20px);
-                padding: 1.5rem 2rem;
-                gap: 1.2rem;
-                border-bottom: 1px solid var(--border);
-                z-index: 499;
-                margin: 0;
-            }
-
-            .nav-links.open {
-                display: flex !important;
-            }
-
-            .hamburger.open span:nth-child(1) {
-                transform: translateY(6.5px) rotate(45deg);
-            }
-
-            .hamburger.open span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .hamburger.open span:nth-child(3) {
-                transform: translateY(-6.5px) rotate(-45deg);
-            }
-
-            .hero {
-                padding: 8rem 1.5rem 5rem;
-            }
-
-            footer {
-                padding: 3rem 1.5rem 2rem;
-            }
-
-            .footer-top {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .footer-top>div:first-child {
-                grid-column: span 2;
-            }
-
-            .story-inner {
-                grid-template-columns: 1fr;
-            }
-
-            .values-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .story,
-            .values,
-            .stats-section,
-            .mission {
-                padding: 4rem 1.5rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About NM Wireless — Canada&#x27;s Mail-In Device Repair Studio</title>
+  <meta name="description" content="NM Wireless is a premium device repair studio serving customers across Canada by mail, from its workshop at 92 King St West, Brockville, Ontario. Free diagnosis, a quote before any work, OEM-grade parts and a repair guarantee.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='.6' stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%230ea5c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About NM Wireless — Trusted device repair, coast to coast">
+  <meta property="og:description" content="A premium repair studio for all of Canada: free diagnosis, a quote before any work, OEM-grade parts and a repair guarantee. Mail in from any province or territory, or visit our Brockville, Ontario workshop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* about.html — page-specific components (design-system tokens only) */
+    /* Hero: split with a Canada map whose routes converge on the Brockville workshop */
+    .about-hero .page-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+    .about-hero .h1 { font-size: clamp(2.5rem, 5.3vw, 4.4rem); }
+    .about-hero .h1 .grad-text { white-space: nowrap; }
+    .about-hero .hero-badges { margin-top: 2rem; }
+    .ca-map { position: relative; margin: 0; width: 100%; max-width: 640px; justify-self: end; }
+    .ca-map::before { content: ""; position: absolute; inset: 4% 0 -4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(139, 92, 246, 0.3), rgba(34, 211, 238, 0.08) 62%, transparent); filter: blur(30px); pointer-events: none; }
+    .ca-map__plane { position: relative; transform: perspective(1600px) rotateX(14deg) rotateZ(-1.5deg); transform-origin: 50% 70%; }
+    .ca-map__svg { width: 100%; height: auto; overflow: visible; }
+    .ca-edge-glow { fill: none; stroke: rgba(139, 92, 246, 0.75); stroke-width: 10; opacity: .55; }
+    .ca-land { fill: url(#caLand); }
+    .ca-grain { opacity: .42; }
+    .ca-coast { fill: none; stroke: rgba(196, 161, 255, 0.72); stroke-width: 1.5; stroke-linejoin: round; }
+    .ca-arc { fill: none; stroke: rgba(184, 127, 255, 0.5); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.9s var(--ease) calc(.45s + var(--i, 0) * .09s); }
+    .js .ca-map:not(.is-visible) .ca-arc { stroke-dashoffset: 1; }
+    .ca-pulses { transition: opacity .8s 1.6s; }
+    .js .ca-map:not(.is-visible) .ca-pulses { opacity: 0; }
+    .ca-pulse { fill: none; stroke: #e9ddff; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: .07 1.4; stroke-dashoffset: .07; animation: ca-flow 4.4s cubic-bezier(.45, 0, .3, 1) infinite; animation-delay: calc(var(--i, 0) * -.63s); }
+    .ca-pulse.is-cyan { stroke: #b5f3ff; }
+    @keyframes ca-flow { to { stroke-dashoffset: -1; } }
+    .ca-dot { fill: var(--violet-2); }
+    .ca-dot.is-cyan, .ca-halo.is-cyan { fill: var(--cyan); }
+    .ca-halo { fill: var(--violet-2); transform-box: fill-box; transform-origin: center; animation: ca-ping 3.2s var(--ease) infinite; animation-delay: calc(var(--i, 0) * -.4s); }
+    @keyframes ca-ping { 0% { opacity: .7; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(3.4); } }
+    :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(2) { --i: 1; }  :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(3) { --i: 2; }
+    :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(4) { --i: 3; }  :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(5) { --i: 4; }
+    :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(6) { --i: 5; }  :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(7) { --i: 6; }
+    :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(8) { --i: 7; }  :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(9) { --i: 8; }
+    :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(10) { --i: 9; } :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(11) { --i: 10; }
+    :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(12) { --i: 11; } :is(.ca-arcs, .ca-pulses, .ca-halos, .ca-dots) > :nth-child(13) { --i: 12; }
+    .ca-hq__glow { animation: breathe 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .ca-hq__ring { fill: none; stroke: var(--cyan); stroke-width: 2.4; transform-box: fill-box; transform-origin: center; animation: ca-ring 2.8s var(--ease) infinite; }
+    .ca-hq__ring.is-late { animation-delay: -1.4s; }
+    @keyframes ca-ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(4.2); } }
+    .ca-hq__core { fill: #fff; stroke: var(--cyan); stroke-width: 4; }
+    .ca-map__hq { position: absolute; right: calc(28.5% + 22px); top: 90.4%; transform: translateY(-50%); display: grid; gap: 1px; padding: 9px 14px 9px 16px; border-radius: 14px; text-align: right; white-space: nowrap; background: rgba(12, 12, 23, 0.82); border: 1px solid rgba(34, 211, 238, 0.4); box-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.9), 0 0 30px -10px rgba(34, 211, 238, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .ca-map__hq::after { content: ""; position: absolute; left: 100%; top: 50%; width: 20px; height: 1px; background: linear-gradient(90deg, rgba(34, 211, 238, 0.8), transparent); }
+    .ca-map__hq b { font: 600 .98rem/1.2 var(--font-display); color: #fff; }
+    .ca-map__hq small { font-size: .66rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); }
+    .ca-map .float-chip--a { top: -4%; left: 0; }
+    .ca-map .float-chip--b { top: 9%; bottom: auto; right: -3%; }
+    /* Statement: big type that fills with light as it scrolls through the viewport */
+    .statement { max-width: 1060px; margin: 0 auto; text-align: center; }
+    .statement__text { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3.6rem); line-height: 1.12; letter-spacing: -0.03em; color: var(--text); text-wrap: balance; }
+    .statement__sign { display: inline-flex; align-items: center; gap: 12px; margin-top: 2rem; color: var(--muted); font-size: .9rem; letter-spacing: .04em; }
+    .statement__sign::before { content: ""; width: 36px; height: 1px; background: var(--grad); }
+    @supports (animation-timeline: view()) {
+      .statement__fill { background: linear-gradient(90deg, var(--text) 0 50%, rgba(244, 243, 251, 0.2) 50% 100%) 100% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; animation: statement-fill linear both; animation-timeline: view(); animation-range: entry 35% cover 52%; }
+      @keyframes statement-fill { to { background-position: 0 0; } }
+    }
+    /* Story visual caption */
+    .story-visual { position: relative; }
+    .js .story-visual:not(.is-visible) .hero3d { --explode: 0; } /* the teardown opens when the section scrolls in */
+    .story-visual__cap { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: .4rem; color: var(--muted); font-size: .9rem; text-align: center; }
+    .story-visual__cap svg { width: 16px; height: 16px; color: var(--green); flex: none; }
+    /* Standards bento */
+    .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); }
+    .bento__tile { display: flex; flex-direction: column; min-height: 230px; }
+    .bento__tile .icon-badge { margin-bottom: 1.5rem; }
+    .bento__no { position: absolute; top: 24px; right: 26px; font: 600 .76rem var(--font-display); letter-spacing: .2em; color: var(--muted); }
+    .bento__tile--hero { grid-column: span 2; grid-row: span 2; min-height: 480px; }
+    .bento__tile--hero h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-top: 0; }
+    .bento__tile--hero p { font-size: 1.05rem; max-width: 46ch; }
+    .bento__tile--wide { grid-column: span 2; min-height: 0; }
+    .shield-stage { position: relative; flex: 1 0 auto; min-height: 250px; display: grid; place-items: center; margin: .5rem 0 1.4rem; }
+    .shield-draw { position: relative; width: min(190px, 48%); height: auto; overflow: visible; filter: drop-shadow(0 18px 40px rgba(139, 92, 246, 0.55)); }
+    .shield-draw__fill { fill: rgba(139, 92, 246, 0.12); }
+    .shield-draw__line, .shield-draw__check { fill: none; stroke: url(#shieldGrad); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .shield-draw__line { stroke-width: 3.5; transition: stroke-dashoffset 2s var(--ease) .3s; }
+    .shield-draw__check { stroke-width: 7; transition: stroke-dashoffset .9s var(--ease) 1.7s; }
+    .js .bento__tile--hero:not(.is-visible) :is(.shield-draw__line, .shield-draw__check) { stroke-dashoffset: 1; }
+    .shield-orbit { position: absolute; inset: 0; margin: auto; width: 280px; height: 280px; border-radius: 50%; border: 1px dashed rgba(184, 127, 255, 0.28); animation: orbit-rot 40s linear infinite; pointer-events: none; }
+    @keyframes orbit-rot { to { rotate: 360deg; } }
+    .shield-orbit::before, .shield-orbit::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); top: -5px; left: calc(50% - 5px); }
+    .shield-orbit::after { top: auto; bottom: -5px; background: var(--violet-2); box-shadow: 0 0 14px var(--violet-2); }
+    /* Values: editorial numbered list */
+    .values { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+    .values__head { position: sticky; top: calc(var(--header-h) + 48px); }
+    .values__list { list-style: none; border-bottom: 1px solid var(--border); }
+    .values__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: baseline; padding: clamp(24px, 3.2vw, 36px) 0; border-top: 1px solid var(--border); }
+    .values__no { min-width: 2.1ch; font: 700 clamp(2.8rem, 5.6vw, 4.6rem)/.9 var(--font-display); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(184, 127, 255, 0.6); transition: -webkit-text-stroke-color .4s; }
+    .values__list li:hover .values__no { -webkit-text-stroke-color: transparent; background: var(--grad); -webkit-background-clip: text; background-clip: text; }
+    .values__list h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: .45rem; }
+    .values__list p { color: var(--text-2); max-width: 54ch; }
+    /* Trust */
+    .trust-list { margin-top: 2rem; gap: 20px; }
+    .trust-list a { color: #fff; text-decoration: underline; text-decoration-color: var(--violet-2); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .trust-list a:hover { text-decoration-color: var(--cyan); }
+    @media (max-width: 1100px) {
+      .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento__tile--hero { grid-row: auto; min-height: 440px; }
+    }
+    @media (max-width: 960px) {
+      .about-hero .page-hero-grid { grid-template-columns: 1fr; }
+      .ca-map { justify-self: center; max-width: 600px; margin-top: 8px; }
+      .values { grid-template-columns: 1fr; }
+      .values__head { position: static; }
+    }
+    @media (max-width: 640px) {
+      .bento { grid-template-columns: 1fr; }
+      .bento__tile--hero, .bento__tile--wide { grid-column: auto; }
+      .bento__tile { min-height: 0; }
+      .bento__tile--hero { min-height: 0; }
+      .shield-stage { min-height: 210px; margin-top: 1.2rem; }
+      .shield-orbit { width: 200px; height: 200px; }
+      .shield-draw { width: 120px; }
+      .ca-map .float-chip { display: none; }
+      .ca-map__hq { padding: 6px 10px 6px 11px; border-radius: 10px; }
+      .ca-map__hq b { font-size: .8rem; }
+      .ca-map__hq small { font-size: .56rem; letter-spacing: .14em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ca-pulses { display: none; }
+      .ca-halo, .ca-hq__ring { animation: none !important; opacity: 0; }
+      .statement__fill { animation: none !important; background: none; color: var(--text); }
+      .shield-orbit { animation: none !important; }
+      .ca-arc, .shield-draw__line, .shield-draw__check { transition-delay: 0s !important; }
+    }
+  </style>
 </head>
-
 <body>
-    <nav id="nav">
-        <a href="index.html" class="nav-logo">
-            <svg width="28" height="16" viewBox="0 0 72 38" fill="none">
-                <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.82)"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1"
-                    stroke-linecap="round" />
-                <circle cx="36" cy="4" r="3.5" fill="rgba(220,190,255,1)" />
-                <circle cx="4" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-                <circle cx="68" cy="10" r="2.2" fill="rgba(184,127,255,0.65)" />
-            </svg>
-            <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-        </a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="custom-cases.html">Custom Cases</a></li>
-            <li><a href="store.html">Store</a></li>
-            <li><a href="about.html" class="active">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="booking.html" class="nav-book">Book a Repair</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger"
-            onclick="toggleMobile()"><span></span><span></span><span></span></button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER (shared — keep identical on every page) ============ -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="NM Wireless — home">
+        <span class="brand-mark" aria-hidden="true">NM</span>
+        <span>NM Wireless<small>Repair Studio</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mail-in.html">Mail-In Repair<span class="nav-new">New</span></a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="parts.html">Parts</a></li>
+        <li><a href="store.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:+16135721015" aria-label="Call (613) 572-1015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="nav-phone-text">(613) 572-1015</span></a>
+        <a class="btn btn--primary btn--sm" href="booking.html" data-magnetic>Book Appointment</a>
+        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
     </nav>
+  </header>
 
-    <section class="hero">
-        <div class="hero-grid"></div>
-        <div class="hero-orb"></div>
-        <div class="hero-orb2"></div>
-        <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span
-                class="breadcrumb-cur">About</span></div>
-        <div class="hero-eyebrow">Our Story</div>
-        <h1 class="hero-title">Built for<br><em>Brockville.</em></h1>
-        <p class="hero-sub">We started NM Wireless because we were tired of seeing people get overcharged and
-            underserved. This city deserves better.</p>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero about-hero">
+      <div class="orb orb--violet" aria-hidden="true"></div>
+      <div class="orb orb--cyan" aria-hidden="true"></div>
+      <div class="container page-hero-grid">
+        <div>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb" data-reveal>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">About</li>
+            </ol>
+          </nav>
+          <span class="eyebrow" data-reveal>About NM Wireless</span>
+          <h1 class="h1" data-split>Trusted repair. <span class="grad-text">Coast to coast.</span></h1>
+          <p class="lead" data-reveal data-delay=".35">NM Wireless is a premium device repair studio for all of Canada. From our workshop in Brockville, Ontario, we repair phones, tablets, laptops and consoles for walk-in clients, and by mail for customers in every province and territory.</p>
+          <div class="hero-actions" data-reveal data-delay=".5">
+            <a class="btn btn--primary btn--lg" href="mail-in.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start a mail-in repair</a>
+            <a class="btn btn--ghost btn--lg" href="#standards" data-magnetic>Our standards</a>
+          </div>
+          <div class="hero-badges" data-reveal data-delay=".65">
+            <span><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Mail-in from anywhere in Canada</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Workshop &amp; HQ in Brockville, ON</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Repair guarantee</span>
+          </div>
+        </div>
+        <figure class="ca-map" data-reveal="zoom" data-delay=".2" role="img" aria-label="Map of Canada with routes from all ten provinces and three territories converging on the NM Wireless workshop in Brockville, Ontario">
+          <div class="ca-map__tilt" data-tilt="6">
+            <div class="ca-map__plane">
+              <svg class="ca-map__svg" viewBox="0 0 1000 862" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="caLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1d4f"/><stop offset=".55" stop-color="#171230"/><stop offset="1" stop-color="#0b2030"/></linearGradient>
+                  <pattern id="caDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.7" fill="#c4a1ff"/></pattern>
+                  <radialGradient id="caDotFade" cx="72%" cy="88%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></radialGradient>
+                  <mask id="caDotMask"><rect width="1000" height="862" fill="url(#caDotFade)"/></mask>
+                  <radialGradient id="caHqGlow"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset=".45" stop-color="#8b5cf6" stop-opacity=".22"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+                  <filter id="caBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+                  <filter id="caGlowF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  <path id="caShape" d="M8 454 14 464 7 466 21 464 8 476 3 475 1 470 4 472 4 459ZM9 479 7 485 3 483 6 490 2 501 1 475ZM22 547 44 573 43 592 50 603 50 623 43 619 32 604 38 601 40 598 37 601 29 598 29 587 22 583 24 579 30 581 21 570 22 564 15 560 18 554 22 558 24 555 17 552 16 546ZM48 460 60 442 49 422 58 382 58 347 49 344 41 349 31 347 34 317 38 314 29 310 23 302 156 165 164 176 166 194 174 208 174 200 180 196 189 199 192 196 192 201 187 204 224 207 222 210 195 210 187 214 187 216 203 211 208 214 205 218 216 213 226 214 224 218 237 213 238 207 240 237 254 226 248 241 253 243 260 237 266 240 290 272 302 276 309 290 299 293 296 298 314 308 334 307 346 326 341 328 347 345 346 332 350 335 349 315 369 304 352 309 346 304 350 299 367 297 376 316 383 317 391 326 417 330 421 328 420 323 428 333 430 328 423 326 420 317 430 315 433 320 437 320 434 325 440 321 436 336 443 346 435 345 439 354 438 348 443 348 444 341 444 326 449 325 459 314 457 306 455 311 451 310 454 300 459 298 457 302 459 297 442 289 439 281 444 274 440 269 441 260 447 258 445 253 453 245 459 250 464 269 473 283 468 281 470 286 464 293 481 297 476 301 484 322 490 301 498 308 502 319 498 320 498 327 507 343 512 336 517 311 523 309 516 287 536 288 540 296 547 297 544 303 549 307 541 313 553 333 545 350 539 356 527 344 525 347 529 346 537 359 532 361 522 354 513 355 520 363 508 380 489 369 475 369 487 372 496 380 512 383 504 404 498 408 495 406 495 409 487 405 487 415 481 417 455 405 456 411 468 415 466 417 471 415 479 420 482 427 475 433 467 432 470 437 465 438 465 446 458 442 461 445 455 450 457 454 442 479 439 508 445 515 445 524 447 515 457 516 465 544 461 553 482 546 504 553 521 569 544 577 549 581 547 586 551 582 564 580 582 582 590 624 600 635 598 639 616 648 618 653 614 660 623 655 635 663 628 656 632 646 639 653 640 647 635 642 640 631 626 604 626 597 615 585 635 568 644 547 634 518 612 502 615 480 620 481 612 457 606 459 609 442 600 429 606 422 622 426 625 423 633 425 639 415 651 419 652 425 657 424 658 428 663 426 662 430 668 434 680 432 684 435 687 430 692 449 683 454 693 452 697 463 701 463 702 472 696 476 710 468 714 470 719 481 714 489 719 483 720 473 722 480 723 474 727 482 734 461 740 466 736 459 741 452 737 450 737 445 741 444 734 439 738 437 736 426 739 426 739 432 743 429 752 436 752 440 758 441 754 446 761 442 768 448 765 457 773 450 770 462 777 456 784 457 787 463 783 468 789 466 790 470 798 471 801 477 789 480 804 483 802 487 806 485 807 490 820 488 825 492 824 502 831 493 835 493 835 502 837 492 846 496 854 490 862 492 855 505 855 509 840 526 845 528 845 533 862 504 857 504 867 499 874 504 871 510 875 511 881 500 892 504 900 516 896 521 903 518 901 521 907 524 900 544 885 557 878 587 860 600 846 602 801 624 797 646 786 653 776 680 756 681 775 682 769 706 744 734 740 746 729 754 735 756 718 774 703 803 674 809 668 814 673 828 619 862 611 853 619 841 622 820 610 783 593 776 592 769 587 771 583 761 577 764 572 755 520 730 505 737 484 733 476 736 455 724 446 726 433 721 429 708 426 708 426 715 382 712 260 691 160 659 59 614 60 607 63 609 65 607 60 606 64 600 57 603 54 596 55 594 56 598 60 597 57 595 61 587 52 591 49 583 50 574 54 572 57 567 51 573 47 567 44 570 39 566 36 562 43 564 36 560 40 553 32 553 28 543 36 537 45 541 38 536 32 538 32 533 39 524 44 524 49 534 48 524 54 520 40 523 31 529 32 521 41 517 35 518 44 510 40 510 39 492 44 491 42 493 49 505 45 495 49 491 45 488 32 494 30 481 37 476 43 477 38 475 37 468 57 456 56 453ZM397 97 397 104 381 99 394 94ZM379 107 395 108 388 112 389 119 379 119ZM365 114 360 117 358 126 349 132 346 128 350 121 339 131 339 127 333 135 332 127 328 129 322 127 326 120 349 109 359 112 362 109ZM389 151 394 160 397 154 402 156 396 173 389 175 381 170 358 177 352 174 351 168 367 167 371 163 357 162 360 156 358 155 353 160 346 160 339 152 342 148 354 148 344 144 356 144 349 139 353 136 359 139 355 135 361 132 364 140 369 142 373 157 383 161 382 142 391 135ZM335 209 348 205 354 213 349 220 360 216 360 208 363 210 368 220 369 240 374 236 374 209 377 206 385 211 389 220 388 256 392 266 408 279 407 288 399 284 395 289 389 286 390 295 399 291 398 301 390 303 378 300 366 285 358 293 342 295 315 291 316 276 299 264 299 251 337 259 326 247 301 239 300 229 322 228 305 223 309 219 302 214 314 200 340 193 341 200ZM318 168 322 168 321 171 326 168 331 171 336 190 299 202 290 214 272 214 273 201 265 190 294 164 296 151 313 156ZM525 2 538 1 535 9 542 0 558 8 556 19 545 37 555 28 550 56 544 54 548 60 543 64 548 63 548 71 536 72 542 79 529 82 539 85 540 90 524 92 542 95 542 100 536 102 542 105 540 112 532 115 531 128 523 131 517 127 519 131 516 132 528 132 532 138 535 135 537 144 526 154 524 148 516 144 518 149 510 151 508 146 508 153 504 155 497 149 497 154 492 150 493 154 488 154 487 146 487 153 483 153 482 145 495 137 488 125 494 123 504 132 509 130 512 120 508 128 503 130 499 121 504 115 501 108 498 117 496 118 496 112 490 116 492 104 499 100 506 102 512 97 501 98 504 96 492 81 491 72 501 72 510 82 515 83 503 69 522 53 515 53 519 42 509 61 503 64 504 59 497 65 491 65 492 57 500 52 485 63 480 58 489 55 494 49 479 56 478 50 485 45 476 48 478 43 472 42 483 33 492 34 487 30 491 24 509 35 498 24 501 15 508 16 503 12 510 11 516 18 510 8 517 6 524 11 521 4 527 6ZM455 125 465 126 463 132 452 131ZM456 170 462 190 456 191 446 182ZM425 202 429 207 441 207 439 215 432 224 436 223 443 233 441 248 434 251 430 246 427 257 405 224 409 218 414 226 421 223 420 217 424 217 415 211 418 209 420 212 419 205 424 205ZM530 380 533 375 556 389 560 401 569 398 574 404 569 411 556 408 547 400 537 419 530 423 526 412 514 415 521 403 520 375 523 367ZM443 152 440 179 426 180 425 172 434 167 416 168 419 161 423 164 425 164 421 152 424 150 431 162 433 157 428 149 433 147 437 151 438 146ZM426 89 427 98 432 95 439 106 439 122 434 122 425 109 416 108 417 104 422 105 424 101 422 95 418 98 417 89ZM471 54 482 74 485 76 483 69 486 70 489 87 494 88 495 85 498 92 489 106 487 99 484 117 479 108 481 117 469 114 467 111 471 109 465 108 462 101 473 92 458 93 456 88 461 84 456 85 453 79 453 75 461 77 462 74 455 71 458 70 457 62 464 66 459 60 466 55 463 50ZM452 140 465 147 463 153 474 148 478 152 473 153 484 156 473 158 484 167 483 172 486 174 488 169 502 174 511 164 530 165 536 172 532 177 538 179 533 180 535 186 521 190 516 183 517 189 512 191 490 193 489 187 484 192 476 187 473 191 465 155 454 157 453 150 447 146ZM444 103 458 112 458 119 448 124ZM464 201 480 208 470 230 457 230 461 237 457 245 451 245 449 210 455 211 453 203ZM427 288 446 310 437 316 415 304 424 297 424 293 427 295ZM908 673 910 671 911 677 914 674 914 661 922 661 924 664 917 677 905 680 902 671 906 649 912 663ZM844 724 830 727 826 719 820 719 809 692 801 689 793 695 787 692 780 744 773 746 773 752 727 766 741 753 743 739 754 724 773 707 780 683 791 664 821 637 840 637 837 640 842 641 843 647 835 660 825 660 816 668 828 665 833 669 839 662 844 662 842 678 849 676 860 690 889 690 897 680 908 682 909 687 915 685 886 714 888 718 881 717 878 721 880 725 870 749 859 747 855 741 856 730 853 733 869 707 876 711 875 707 883 699 863 709 866 696 861 696 862 703 850 718 847 715ZM916 533 912 540 918 544 922 576 924 563 926 566 933 560 930 571 932 568 932 574 942 570 942 566 945 575 950 561 953 564 962 558 965 560 962 571 969 570 967 577 977 565 975 582 977 580 977 586 981 587 985 572 989 585 990 578 994 580 1000 600 994 604 988 595 984 604 982 592 973 587 975 598 973 595 970 613 965 617 962 616 968 595 961 600 961 605 954 609 953 601 945 612 914 629 910 624 916 606 906 611 908 606 911 608 909 597 915 596 908 590 912 585 908 582 905 553 910 536ZM506 264 512 261 518 263 517 250 509 244 512 238 519 242 509 229 511 224 517 226 509 221 515 213 528 205 541 223 537 233 540 230 540 241 546 235 545 229 555 239 553 230 561 232 553 227 557 221 570 221 575 226 573 238 577 229 582 230 577 237 580 237 581 247 585 234 585 242 587 237 592 242 592 234 604 237 598 250 609 242 606 256 609 254 611 261 611 251 615 244 628 247 620 260 627 253 630 258 631 250 638 253 641 258 629 268 643 264 649 268 637 271 634 275 642 273 644 278 633 281 654 281 656 289 659 283 661 292 663 286 670 292 670 284 672 288 682 289 682 293 678 296 690 292 689 302 699 292 707 296 702 300 709 303 701 306 709 310 704 313 707 320 700 319 706 336 699 335 697 330 697 336 686 327 688 314 680 324 680 320 678 323 667 316 667 323 661 322 669 331 658 328 657 330 662 330 668 339 675 339 683 349 682 346 688 349 689 345 696 348 695 351 699 351 696 355 711 362 712 371 704 364 715 377 711 379 714 384 696 378 697 382 682 374 685 379 673 378 710 396 711 402 687 404 674 398 657 397 649 392 653 387 642 386 630 377 631 373 625 378 618 372 619 378 611 380 602 388 591 385 589 377 593 365 606 366 611 373 606 365 623 356 613 345 623 319 609 300 605 301 603 294 601 298 595 294 595 289 583 299 582 293 587 291 586 286 580 284 581 280 575 282 568 271 557 265 556 270 561 278 542 279 548 285 543 282 538 285 513 284 508 275 499 280 492 276 487 264 503 264 485 256 484 237 490 216 495 209 505 206 511 208 503 229 507 246 516 256ZM868 619 852 624 828 620 850 614 866 615ZM867 681 868 678 891 670 887 678 889 682 881 684 880 679 878 683 872 684 858 681 859 671ZM562 423 558 434 548 441 546 435 549 425ZM586 429 590 437 587 446 581 437ZM585 308 597 307 600 321 587 329 583 315ZM535 204 556 205 565 216 544 221ZM610 626 605 626 593 623 603 618ZM617 551 616 559 615 553 613 560 610 562 611 555 607 561 610 547 611 554 612 545ZM391 218 384 205 386 201 394 201 397 206ZM419 158 413 162 415 159 410 158 409 153 418 152ZM39 506 35 514 30 517 35 508 32 509 33 502 38 497Z"/>
+                  <clipPath id="caClip"><use href="#caShape"/></clipPath>
+                </defs>
+                <use class="ca-edge-glow" href="#caShape" filter="url(#caBlur)"/>
+                <use class="ca-land" href="#caShape"/>
+                <rect class="ca-grain" width="1000" height="862" fill="url(#caDots)" clip-path="url(#caClip)" mask="url(#caDotMask)"/>
+                <use class="ca-coast" href="#caShape"/>
+                <g class="ca-arcs">
+                  <path class="ca-arc" pathLength="1" d="M50 622Q417 554 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M74 335Q479 433 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M211 577Q515 547 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M264 403Q585 475 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M303 669Q537 617 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M400 695Q579 655 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M676 376Q800 567 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M664 811Q674 771 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M765 714Q723 733 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M834 708Q756 712 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M878 681Q771 687 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M887 714Q784 702 715 779"/>
+                  <path class="ca-arc" pathLength="1" d="M994 581Q803 607 715 779"/>
+                </g>
+                <g class="ca-pulses" filter="url(#caGlowF)">
+                  <path class="ca-pulse" pathLength="1" d="M50 622Q417 554 715 779"/>
+                  <path class="ca-pulse is-cyan" pathLength="1" d="M74 335Q479 433 715 779"/>
+                  <path class="ca-pulse" pathLength="1" d="M211 577Q515 547 715 779"/>
+                  <path class="ca-pulse is-cyan" pathLength="1" d="M264 403Q585 475 715 779"/>
+                  <path class="ca-pulse" pathLength="1" d="M303 669Q537 617 715 779"/>
+                  <path class="ca-pulse is-cyan" pathLength="1" d="M400 695Q579 655 715 779"/>
+                  <path class="ca-pulse" pathLength="1" d="M676 376Q800 567 715 779"/>
+                  <path class="ca-pulse is-cyan" pathLength="1" d="M664 811Q674 771 715 779"/>
+                  <path class="ca-pulse" pathLength="1" d="M765 714Q723 733 715 779"/>
+                  <path class="ca-pulse is-cyan" pathLength="1" d="M834 708Q756 712 715 779"/>
+                  <path class="ca-pulse" pathLength="1" d="M878 681Q771 687 715 779"/>
+                  <path class="ca-pulse is-cyan" pathLength="1" d="M887 714Q784 702 715 779"/>
+                  <path class="ca-pulse" pathLength="1" d="M994 581Q803 607 715 779"/>
+                </g>
+                <g class="ca-halos">
+                  <circle class="ca-halo" cx="50" cy="622" r="5"/>
+                  <circle class="ca-halo is-cyan" cx="74" cy="335" r="5"/>
+                  <circle class="ca-halo" cx="211" cy="577" r="5"/>
+                  <circle class="ca-halo is-cyan" cx="264" cy="403" r="5"/>
+                  <circle class="ca-halo" cx="303" cy="669" r="5"/>
+                  <circle class="ca-halo is-cyan" cx="400" cy="695" r="5"/>
+                  <circle class="ca-halo" cx="676" cy="376" r="5"/>
+                  <circle class="ca-halo is-cyan" cx="664" cy="811" r="5"/>
+                  <circle class="ca-halo" cx="765" cy="714" r="5"/>
+                  <circle class="ca-halo is-cyan" cx="834" cy="708" r="5"/>
+                  <circle class="ca-halo" cx="878" cy="681" r="5"/>
+                  <circle class="ca-halo is-cyan" cx="887" cy="714" r="5"/>
+                  <circle class="ca-halo" cx="994" cy="581" r="5"/>
+                </g>
+                <g class="ca-dots">
+                  <circle class="ca-dot" cx="50" cy="622" r="5"/>
+                  <circle class="ca-dot is-cyan" cx="74" cy="335" r="5"/>
+                  <circle class="ca-dot" cx="211" cy="577" r="5"/>
+                  <circle class="ca-dot is-cyan" cx="264" cy="403" r="5"/>
+                  <circle class="ca-dot" cx="303" cy="669" r="5"/>
+                  <circle class="ca-dot is-cyan" cx="400" cy="695" r="5"/>
+                  <circle class="ca-dot" cx="676" cy="376" r="5"/>
+                  <circle class="ca-dot is-cyan" cx="664" cy="811" r="5"/>
+                  <circle class="ca-dot" cx="765" cy="714" r="5"/>
+                  <circle class="ca-dot is-cyan" cx="834" cy="708" r="5"/>
+                  <circle class="ca-dot" cx="878" cy="681" r="5"/>
+                  <circle class="ca-dot is-cyan" cx="887" cy="714" r="5"/>
+                  <circle class="ca-dot" cx="994" cy="581" r="5"/>
+                </g>
+                <g class="ca-hq">
+                  <circle class="ca-hq__glow" cx="715" cy="779" r="86" fill="url(#caHqGlow)"/>
+                  <circle class="ca-hq__ring" cx="715" cy="779" r="14"/>
+                  <circle class="ca-hq__ring is-late" cx="715" cy="779" r="14"/>
+                  <circle class="ca-hq__core" cx="715" cy="779" r="9"/>
+                </g>
+              </svg>
+              <span class="ca-map__hq" aria-hidden="true"><b>Brockville, ON</b><small>Workshop &amp; HQ</small></span>
+            </div>
+            <div class="float-chip float-chip--a" aria-hidden="true">
+              <span class="fc-icon"><svg class="i"><use href="#i-globe"/></svg></span>
+              <span><b>Coast to coast</b><small>Every province &amp; territory</small></span>
+            </div>
+            <div class="float-chip float-chip--b" aria-hidden="true">
+              <span class="fc-icon"><svg class="i"><use href="#i-search"/></svg></span>
+              <span><b>Free diagnosis</b><small>Quote before any work</small></span>
+            </div>
+          </div>
+        </figure>
+      </div>
     </section>
 
-    <section class="story">
-        <div class="story-inner">
-            <div class="reveal">
-                <div class="sec-label">Who We Are</div>
-                <h2 class="sec-title">A Repair Shop That<br>Actually Cares.</h2>
-                <div class="story-body">
-                    <p>NM Wireless was built out of frustration. Too many people in Brockville were driving hours to
-                        the city for repairs, or paying big-box prices for mediocre work done by someone who'd never see
-                        them again.</p>
-                    <p>We wanted to change that. A local shop with premium-grade parts, real technical skills, and a
-                        guarantee you can actually hold us to — because we're your neighbours.</p>
-                    <div class="story-quote">"We treat every device like it's our own.<span> That's the
-                            standard.</span>"</div>
-                    <p>From cracked screens to water-damaged phones that everyone else gave up on — we handle it all,
-                        and we do it right the first time.</p>
-                </div>
-            </div>
-            <div class="reveal">
-                <div
-                    style="background:var(--card);border:1px solid var(--border);padding:3rem;position:relative;overflow:hidden;">
-                    <div
-                        style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(ellipse,rgba(184,127,255,.08),transparent 70%);pointer-events:none;">
-                    </div>
-                    <div
-                        style="font-size:.92rem;font-weight:300;letter-spacing:.25em;text-transform:uppercase;color:var(--violet);margin-bottom:2.5rem;">
-                        What Sets Us Apart</div>
-                    <div style="display:flex;flex-direction:column;gap:0;">
-                        <div
-                            style="display:flex;gap:1.2rem;align-items:flex-start;padding:1.4rem 0;border-bottom:1px solid var(--border);">
-                            <div
-                                style="width:40px;height:40px;min-width:40px;background:var(--vglow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.05rem;">
-                                ⚡</div>
-                            <div>
-                                <div
-                                    style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:.3rem;">
-                                    Same-Day Repairs</div>
-                                <div style="font-size:1rem;color:var(--gray);font-weight:300;line-height:1.65;">Most
-                                    fixes done in 1–2 hours while you wait.</div>
-                            </div>
-                        </div>
-                        <div
-                            style="display:flex;gap:1.2rem;align-items:flex-start;padding:1.4rem 0;border-bottom:1px solid var(--border);">
-                            <div
-                                style="width:40px;height:40px;min-width:40px;background:var(--vglow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.05rem;">
-                                💎</div>
-                            <div>
-                                <div
-                                    style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:.3rem;">
-                                    Premium Parts Only</div>
-                                <div style="font-size:1rem;color:var(--gray);font-weight:300;line-height:1.65;">No
-                                    cheap knockoffs. OEM and OEM-equivalent only.</div>
-                            </div>
-                        </div>
-                        <div
-                            style="display:flex;gap:1.2rem;align-items:flex-start;padding:1.4rem 0;border-bottom:1px solid var(--border);">
-                            <div
-                                style="width:40px;height:40px;min-width:40px;background:var(--vglow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.05rem;">
-                                🛡️</div>
-                            <div>
-                                <div
-                                    style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:.3rem;">
-                                    Repair Guarantee</div>
-                                <div style="font-size:1rem;color:var(--gray);font-weight:300;line-height:1.65;">If
-                                    something's not right, we make it right. No questions.</div>
-                            </div>
-                        </div>
-                        <div style="display:flex;gap:1.2rem;align-items:flex-start;padding:1.4rem 0;">
-                            <div
-                                style="width:40px;height:40px;min-width:40px;background:var(--vglow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.05rem;">
-                                🔍</div>
-                            <div>
-                                <div
-                                    style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:.3rem;">
-                                    Free Diagnosis</div>
-                                <div style="font-size:1rem;color:var(--gray);font-weight:300;line-height:1.65;">We
-                                    check it and quote it before we charge you anything.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- ============ STATEMENT ============ -->
+    <section class="section section-glow" aria-label="Our mission">
+      <div class="container">
+        <figure class="statement" data-reveal>
+          <span class="eyebrow">Our mission</span>
+          <blockquote class="statement__text"><span class="statement__fill">Your device holds your work, your memories and the people you love. We repair it like it matters, for every customer, in every corner of Canada.</span></blockquote>
+          <figcaption class="statement__sign">The NM Wireless standard</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="values">
-        <div class="values-head reveal">
-            <div class="sec-label">What We Stand For</div>
-            <h2 class="sec-title">Our Values</h2>
+    <!-- ============ STORY ============ -->
+    <section class="section" aria-labelledby="story-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow" data-reveal>Who we are</span>
+            <h2 class="h2" id="story-title" data-split>Built on a standard, <span class="grad-text">not a postcode.</span></h2>
+            <div class="prose mt-2" data-reveal>
+              <p>NM Wireless began with a simple frustration: too many people were being overcharged and underserved, paying big-box prices for rushed work from someone they would never see again.</p>
+              <p>So we built a studio around a different standard: quality parts, real technical skill, honest quotes and a guarantee you can actually hold us to. Our workshop and headquarters are at 92 King St West in Brockville, Ontario.</p>
+              <p>Today that standard is open to the whole country. Walk through our door or ship your device from the other side of Canada, and it reaches the same bench, the same technicians and the same guarantee.</p>
+            </div>
+            <div class="row mt-2" data-reveal>
+              <a class="btn btn--primary" href="services.html" data-magnetic>Explore our services</a>
+              <a class="link-arrow" href="contact.html">Visit the workshop <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="story-visual" data-reveal="right">
+            <div class="hero3d" data-hero3d="exploded" data-brand="iphone" data-scroll="off" data-labels="screen:Display|port:Logic board|battery:Battery|camera:Cameras|back-glass:Back glass" aria-hidden="true"></div>
+            <p class="story-visual__cap"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Every layer inspected. Every repair tested before it goes back to you.</p>
+          </div>
         </div>
-        <div class="values-grid">
-            <div class="value-card reveal"><span class="value-icon">🎯</span>
-                <div class="value-title">Precision</div>
-                <p class="value-desc">Every repair is done with care and attention to detail. We don't rush, and we
-                    don't cut corners.</p>
-            </div>
-            <div class="value-card reveal"><span class="value-icon">🤝</span>
-                <div class="value-title">Honesty</div>
-                <p class="value-desc">We tell you exactly what's wrong and what it costs — before we do anything. No
-                    surprises on your bill.</p>
-            </div>
-            <div class="value-card reveal"><span class="value-icon">🌱</span>
-                <div class="value-title">Community</div>
-                <p class="value-desc">We're Brockville locals. We care about this city and the people in it. Every
-                    repair supports a local business.</p>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <section class="stats-section">
-        <div class="stats-grid">
-            <div class="stat-card reveal">
-                <div><span class="stat-num" data-target="500">0</span><span class="stat-unit">+</span></div>
-                <div class="stat-label">Devices Repaired</div>
-            </div>
-            <div class="stat-card reveal">
-                <div><span class="stat-num" data-target="100">0</span><span class="stat-unit">%</span></div>
-                <div class="stat-label">Satisfaction Rate</div>
-            </div>
-            <div class="stat-card reveal">
-                <div><span class="stat-num" data-target="1">0</span><span class="stat-unit">–2hr</span></div>
-                <div class="stat-label">Avg Repair Time</div>
-            </div>
-            <div class="stat-card reveal">
-                <div><span class="stat-num">∞</span></div>
-                <div class="stat-label">Guarantee</div>
-            </div>
+    <!-- ============ STANDARDS ============ -->
+    <section class="section section--alt" id="standards" aria-labelledby="standards-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>The NM standard</span>
+          <h2 class="h2" id="standards-title" data-split>One standard. Every repair.</h2>
+          <p class="lead" data-reveal>Whether your device arrives by courier or through our front door, it follows the same process and is held to the same promises.</p>
         </div>
+        <div class="bento" data-stagger=".08">
+          <article class="card card--feature card--highlight bento__tile bento__tile--hero">
+            <span class="bento__no" aria-hidden="true">01</span>
+            <div class="shield-stage" aria-hidden="true">
+              <span class="shield-orbit"></span>
+              <svg class="shield-draw" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+                <defs><linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a1ff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+                <path class="shield-draw__fill" d="M60 6 110 24v42c0 35-22 58-50 70C32 124 10 101 10 66V24z"/>
+                <path class="shield-draw__line" pathLength="1" d="M60 6 110 24v42c0 35-22 58-50 70C32 124 10 101 10 66V24z"/>
+                <path class="shield-draw__check" pathLength="1" d="M38 70l15 15 30-32"/>
+              </svg>
+            </div>
+            <h3>Repair guarantee</h3>
+            <p>If something isn't right with our repair, we make it right. It's the promise behind every device that leaves our bench, wherever in Canada it's headed. The details for your repair are confirmed with your quote.</p>
+          </article>
+          <article class="card bento__tile">
+            <span class="bento__no" aria-hidden="true">02</span>
+            <div class="icon-badge icon-badge--cyan"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3>Free diagnosis</h3>
+            <p>We find the real problem first, at no cost to you.</p>
+          </article>
+          <article class="card bento__tile">
+            <span class="bento__no" aria-hidden="true">03</span>
+            <div class="icon-badge"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></div>
+            <h3>Quote before any work</h3>
+            <p>You approve the price first. Nothing is repaired without your yes.</p>
+          </article>
+          <article class="card bento__tile">
+            <span class="bento__no" aria-hidden="true">04</span>
+            <div class="icon-badge icon-badge--amber"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></div>
+            <h3>OEM &amp; <span class="nowrap">OEM-grade</span> parts</h3>
+            <p>Quality parts only. No cheap knockoffs.</p>
+          </article>
+          <article class="card bento__tile">
+            <span class="bento__no" aria-hidden="true">05</span>
+            <div class="icon-badge icon-badge--green"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h3>Tested before return</h3>
+            <p>Every repair is checked before your device goes back to you.</p>
+          </article>
+          <article class="card bento__tile bento__tile--wide">
+            <span class="bento__no" aria-hidden="true">06</span>
+            <div class="icon-badge icon-badge--pink"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></div>
+            <h3>No fix, no fee</h3>
+            <p>If we can't repair your device, you don't pay for the repair. Simple as that.</p>
+          </article>
+          <article class="card bento__tile bento__tile--wide">
+            <span class="bento__no" aria-hidden="true">07</span>
+            <div class="icon-badge icon-badge--cyan"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></div>
+            <h3>Tracked all the way to our bench</h3>
+            <p>Send it with any carrier using a tracked service, and keep your tracking number. We contact you with your free diagnosis and quote before any work begins, and return shipping is confirmed with your quote.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="mission">
-        <div class="mission-orb"></div>
-        <div class="mission-quote reveal">"Your device is more than a gadget.<br>It's your work, your memories, your
-            life.<br><span>We treat it that way.</span>"</div>
-        <div class="mission-attr reveal">— NM Wireless, Brockville ON</div>
+    <!-- ============ NATIONWIDE MAIL-IN ============ -->
+    <section class="section" aria-labelledby="mailin-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow" data-reveal>Mail-in, nationwide</span>
+            <h2 class="h2" id="mailin-title" data-split>From your door to our bench, <span class="grad-text">and back.</span></h2>
+            <p class="lead" data-reveal>From Victoria to St. John's and Windsor to Iqaluit, you don't need to live near us to get our standard of repair. Start online, ship your device, and we take it from there.</p>
+            <div class="row mt-2" data-reveal>
+              <a class="btn btn--primary" href="mail-in.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start a mail-in repair</a>
+              <a class="link-arrow" href="mail-in.html#how">How mail-in works <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="box3d-stage" data-reveal="zoom" data-tilt="12" aria-hidden="true">
+            <div class="box3d-orbit"></div>
+            <div class="box3d">
+              <div class="box3d__face box3d__face--front"><div class="box3d__label">NM WIRELESS<br>BROCKVILLE, ON<i></i></div></div>
+              <div class="box3d__face box3d__face--back"></div>
+              <div class="box3d__face box3d__face--right"></div>
+              <div class="box3d__face box3d__face--left"></div>
+              <div class="box3d__face box3d__face--top"></div>
+              <div class="box3d__face box3d__face--bottom"></div>
+            </div>
+            <div class="box3d-shadow"></div>
+          </div>
+        </div>
+        <div class="steps steps--5 mt-3" data-stagger=".12">
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></div>
+            <h3>Request online</h3>
+            <p>Tell us about your device. You get a reference number and a printable packing slip.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></div>
+            <h3>Pack &amp; ship</h3>
+            <p>Pack it safely and send it with any carrier, using a tracked service.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3>Free diagnosis</h3>
+            <p>Our technicians inspect your device and find the real problem.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h3>You approve</h3>
+            <p>You get a clear quote. Nothing is repaired until you say yes.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></div>
+            <h3>Tested &amp; returned</h3>
+            <p>We repair it, test it and ship it back to your door.</p>
+          </div>
+        </div>
+      </div>
     </section>
-    <a href="booking.html" class="float-btn">Book Now</a>
 
-    <footer>
-        <div class="footer-top">
-            <div>
-                <a href="index.html" class="nav-logo"><svg width="26" height="15" viewBox="0 0 72 38" fill="none">
-                        <polyline points="4,34 4,10 20,24 36,4 52,24 68,10 68,34" stroke="rgba(184,127,255,0.75)"
-                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                        <line x1="4" y1="34" x2="68" y2="34" stroke="rgba(184,127,255,0.3)" stroke-width="1" />
-                        <circle cx="36" cy="4" r="3" fill="rgba(220,190,255,1)" />
-                        <circle cx="4" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
-                        <circle cx="68" cy="10" r="2" fill="rgba(184,127,255,0.6)" />
-                    </svg>
-                    <div class="nav-logo-text">NM<span>WIRELESS</span></div>
-                </a>
-                <p class="footer-brand-desc">Brockville's premium tech repair studio. Phones, laptops, consoles — fixed
-                    fast, done right.</p>
-                <p class="footer-tagline">Your Device. Elevated.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Services</h4>
-                <ul>
-                    <li><a href="services.html">Phone Repair</a></li>
-                    <li><a href="services.html">Laptop Repair</a></li>
-                    <li><a href="services.html">Console Repair</a></li>
-                    <li><a href="services.html">Data Recovery</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Store</h4>
-                <ul>
-                    <li><a href="custom-cases.html">Custom Cases</a></li>
-                    <li><a href="store.html">Accessories</a></li>
-                    <li><a href="store.html">Screen Protectors</a></li>
-                    <li><a href="store.html">Chargers &amp; Cables</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="booking.html">Book a Repair</a></li>
-                    <li><a href="contact.html">Find Us</a></li>
-                </ul>
-            </div>
+    <!-- ============ WHY CANADIANS TRUST US ============ -->
+    <section class="section section--alt" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow" data-reveal>Why Canadians choose us</span>
+            <h2 class="h2" id="trust-title" data-split>Trust, <span class="grad-text">built in.</span></h2>
+            <ul class="icon-list trust-list" data-stagger=".08">
+              <li><span class="icon-badge"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><div><b>A real workshop you can visit</b><span>92 King St West, Brockville, Ontario, open Monday to Saturday.</span></div></li>
+              <li><span class="icon-badge icon-badge--cyan"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></span><div><b>Transparent from the first message</b><span>Plain-English explanations and a clear quote. No surprises on your bill.</span></div></li>
+              <li><span class="icon-badge icon-badge--green"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span><div><b>One standard for everyone</b><span>Walk-in or mail-in, you get the same technicians, the same parts and the same guarantee.</span></div></li>
+              <li><span class="icon-badge icon-badge--pink"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg></span><div><b>Real people, easy to reach</b><span>Call or text <a href="tel:+16135721015">(613) 572-1015</a>, or email <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>.</span></div></li>
+            </ul>
+          </div>
+          <div class="stats" data-stagger=".1">
+            <div class="stat"><b data-count="13">13</b><span>provinces &amp; territories served by mail</span></div>
+            <div class="stat" data-reveal="zoom"><b>$0</b><span>to diagnose your device</span></div>
+            <div class="stat" data-reveal="zoom"><b>1–2 hr</b><span>for most in-store phone repairs</span></div>
+            <div class="stat"><b data-count="7">7</b><span>days a week, our Brockville studio is open</span></div>
+          </div>
         </div>
-        <div class="footer-bottom">
-            <div class="footer-copy">© 2025 <span>NM Wireless</span>. All rights reserved. Brockville, ON.</div>
-            <div class="footer-copy"><span>Your Device. Elevated.</span></div>
+      </div>
+    </section>
+
+    <!-- ============ VALUES ============ -->
+    <section class="section" aria-labelledby="values-title">
+      <div class="container">
+        <div class="values">
+          <div class="values__head">
+            <span class="eyebrow" data-reveal>What we stand for</span>
+            <h2 class="h2" id="values-title" data-split>The values behind <span class="grad-text">every repair.</span></h2>
+            <p class="lead" data-reveal>Four principles guide how we work, from the first diagnosis to the moment your device is back in your hands.</p>
+          </div>
+          <ol class="values__list" data-stagger=".1">
+            <li><span class="values__no" aria-hidden="true">01</span><div><h3>Precision</h3><p>Every repair is done with care and attention to detail. We don't rush, and we don't cut corners.</p></div></li>
+            <li><span class="values__no" aria-hidden="true">02</span><div><h3>Honesty</h3><p>We tell you exactly what's wrong and what it costs before we do anything. No surprises on your bill.</p></div></li>
+            <li><span class="values__no" aria-hidden="true">03</span><div><h3>Accountability</h3><p>Our guarantee means something. If a repair isn't right, we make it right.</p></div></li>
+            <li><span class="values__no" aria-hidden="true">04</span><div><h3>Community</h3><p>Rooted in Brockville, Ontario, and proud to serve customers right across Canada. We treat every device as if it were our own.</p></div></li>
+          </ol>
         </div>
-    </footer>
-    <script>
-        window.addEventListener('scroll', () => { const n = document.getElementById('nav'); if (n) n.classList.toggle('scrolled', scrollY > 60); });
-        function toggleMobile() { const links = document.querySelector('.nav-links'); const btn = document.getElementById('hamburger'); links.classList.toggle('open'); btn.classList.toggle('open', links.classList.contains('open')); }
-        document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => { document.querySelector('.nav-links').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }); });
-        const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .08 });
-        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      </div>
+    </section>
 
-        const cntObs = new IntersectionObserver(entries => entries.forEach(e => {
-            if (!e.isIntersecting) return;
-            const el = e.target, target = parseInt(el.dataset.target);
-            let v = 0; const step = target / 60;
-            const t = setInterval(() => { v += step; if (v >= target) { el.textContent = target; clearInterval(t); } else el.textContent = Math.floor(v); }, 16);
-            cntObs.unobserve(el);
-        }), { threshold: .5 });
-        document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
+    <!-- ============ CTA ============ -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal="zoom">
+          <span class="eyebrow">Wherever you are in Canada</span>
+          <h2 class="h2">Your device, <span class="grad-text">back at its best.</span></h2>
+          <p class="lead">Start a mail-in repair from anywhere in the country, book a visit to our Brockville workshop, or call or text <a href="tel:+16135721015">(613) 572-1015</a>.</p>
+          <div class="row">
+            <a class="btn btn--light btn--lg" href="mail-in.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Start mail-in repair</a>
+            <a class="btn btn--ghost btn--lg" href="booking.html" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book an appointment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    </script>
+  <!-- ============ FOOTER (shared — keep identical on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">NM</span><span>NM Wireless<small>Repair Studio</small></span></a>
+          <p>Phones, tablets, laptops and consoles repaired fast and done right, in Brockville or by mail from anywhere in Canada.</p>
+          <div class="row mt-2">
+            <a class="btn btn--primary btn--sm" href="mail-in.html">Mail-in repair</a>
+            <a class="btn btn--ghost btn--sm" href="booking.html">Book</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Repair</h4>
+          <ul>
+            <li><a href="mail-in.html">Mail-in repair</a></li>
+            <li><a href="booking.html">Book an appointment</a></li>
+            <li><a href="services.html#phone">Phone &amp; tablet repair</a></li>
+            <li><a href="services.html#laptop">Laptop repair</a></li>
+            <li><a href="services.html#console">Console repair</a></li>
+            <li><a href="services.html#data">Data recovery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="parts.html">Replacement parts</a></li>
+            <li><a href="store.html">Accessories</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit &amp; contact</h4>
+          <address>
+            92 King St West<br>Brockville, ON K6V 3P9<br>Canada<br>
+            <a href="tel:+16135721015">(613) 572-1015</a><br>
+            <a href="mailto:nmwirelessinfo@gmail.com">nmwirelessinfo@gmail.com</a>
+          </address>
+          <ul class="info-list small mt-1">
+            <li data-days="1-5"><b>Mon – Fri</b><span>9AM – 6PM</span></li>
+            <li data-days="6"><b>Saturday</b><span>9AM – 3PM</span></li>
+            <li data-days="0"><b>Sunday</b><span>Closed</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> NM Wireless. All rights reserved. Brockville, Ontario.</span>
+        <span>Your device. Fixed right.</span>
+        <span class="footer-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+        <span class="footer-credit">Aerial imagery: DRAPE 2024 © King’s Printer for Ontario, 2024. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario" target="_blank" rel="noopener">Open Government Licence – Ontario</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile quick-action bar (shared) -->
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a href="tel:+16135721015"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <a href="mail-in.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Mail-in</a>
+    <a class="is-primary" href="booking.html"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Book</a>
+  </nav>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="assets/js/aerialmap.js" defer></script>
 </body>
-
 </html>
