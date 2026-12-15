@@ -1409,3 +1409,27 @@ body.modal-open { overflow: hidden; }
 .storefront__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 1.6rem; }
 @media (max-width: 640px) { .storefront__frame iframe { height: 420px; } .storefront__badge { left: 12px; bottom: 12px; padding: 10px 14px; } }
 @media (prefers-reduced-motion: reduce) { .storefront__dot { animation: none; } }
+
+/* ==========================================================================
+   Phones for sale (store.html #phones): real photos of the actual units
+   ========================================================================== */
+.phone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 2rem; }
+@media (max-width: 960px) { .phone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.phone-card { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)); border: 1px solid var(--border); transition: transform .45s var(--ease), border-color .3s, box-shadow .45s; }
+.phone-card:hover { transform: translateY(-8px); border-color: rgba(184, 127, 255, .4); box-shadow: 0 30px 60px -30px rgba(139, 92, 246, .75); }
+.phone-card__media { position: relative; aspect-ratio: 1 / 1; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eceaf2 55%, #d9d5e4 100%); }
+.phone-card__media img { position: absolute; top: 6%; bottom: 6%; left: 0; right: 0; margin: auto; height: 88%; width: auto; max-width: 90%; object-fit: contain; border-radius: 10px; box-shadow: 0 22px 40px -18px rgba(20, 10, 40, .55); transition: transform .6s var(--ease); }
+.phone-card:hover .phone-card__media img { transform: scale(1.04) rotate(-1.2deg); }
+.phone-badge { position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: rgba(15, 10, 30, .82); backdrop-filter: blur(6px); }
+.phone-badge--new { background: linear-gradient(135deg, #8b5cf6, #22d3ee); }
+.phone-card__body { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; flex: 1; }
+.phone-card__brand { color: var(--cyan, #22d3ee); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.phone-card__name { font-size: 1.15rem; margin: 0; }
+.phone-card__spec { color: var(--muted); font-size: .9rem; margin: 0 0 6px; }
+.phone-card__price { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 14px; background: linear-gradient(90deg, #fff, #b87fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.phone-card__cur { font-size: 1.1rem; vertical-align: .55em; margin-right: 2px; }
+.phone-card .btn { margin-top: auto; }
+.phone-note { margin-top: 1.4rem; color: var(--muted); font-size: .92rem; }
+@media (max-width: 520px) { .phone-card__btn-extra { display: none; } .phone-grid { gap: 12px; } .phone-card__body { padding: 12px; } .phone-card__price { font-size: 1.45rem; } .phone-card__name { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .phone-card, .phone-card__media img { transition: none; } .phone-card:hover, .phone-card:hover .phone-card__media img { transform: none; } }
