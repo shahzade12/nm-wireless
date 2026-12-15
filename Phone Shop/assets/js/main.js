@@ -42,7 +42,7 @@
     timezone: "America/Toronto",
     // 0 = Sunday … 6 = Saturday. [open, close] in 24h hours.
     hours: { 0: null, 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 15] }, // null = closed (Sunday)
-    formEndpoint: ""
+    formEndpoint: "https://formspree.io/f/mdezzdlr"
   };
 
   var NM = (window.NM = window.NM || {});
